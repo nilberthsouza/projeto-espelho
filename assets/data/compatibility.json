@@ -58,7 +58,7 @@
     },
     {
       "id": "aspirations", "label": "Sonhos",
-      "description": "Os temas que apareceram mais de uma vez no módulo de Sonhos.",
+      "description": "Os temas que apareceram pelo menos três vezes no módulo de Sonhos.",
       "items": [
         { "id": "themes", "source": "themes", "label": "Temas de aspiração", "weight": 1, "prompt": "Qual sonho do outro você conhece pouco, e como poderia apoiá-lo?" }
       ]
