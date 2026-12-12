@@ -1,0 +1,45 @@
+{
+  "rules": [
+    {
+      "id": "stability-vs-venture", "priority": 3,
+      "title": "Estabilidade e risco",
+      "when": { "all": [{ "q": "id.stability", "gte": 4 }, { "q": "id.venture", "eq": "yes" }] },
+      "evidence": ["id.stability", "id.venture"],
+      "question": "Você trata estabilidade financeira como prioridade, mas aceitaria três anos sem renda estável. O que precisaria estar garantido para as duas coisas conviverem?"
+    },
+    {
+      "id": "family-vs-hours", "priority": 3,
+      "title": "Família e rotina",
+      "when": {
+        "all": [
+          { "q": "id.family", "gte": 4 },
+          { "q": "id.hours", "eq": "gt60" },
+          { "q": "id.reduce", "in": ["no", "wish"] }
+        ]
+      },
+      "evidence": ["id.family", "id.hours", "id.reduce"],
+      "question": "A família pesa muito nas suas decisões, mas sua rotina parece oferecer pouco espaço para ela. Como você pretende conciliar isso?"
+    },
+    {
+      "id": "autonomy-vs-instructions", "priority": 1,
+      "title": "Autonomia e direção",
+      "when": { "all": [{ "q": "id.autonomy", "gte": 4 }, { "q": "id.rules", "gte": 4 }] },
+      "evidence": ["id.autonomy", "id.rules"],
+      "question": "Você rende mais decidindo como fazer, mas também prefere instruções claras. Em que situações vale cada uma?"
+    },
+    {
+      "id": "ambition-vs-follow-through", "priority": 2,
+      "title": "Ambição e constância",
+      "when": { "all": [{ "q": "id.ambition", "gte": 8 }, { "q": "id.discipline", "eq": "dropped" }] },
+      "evidence": ["id.ambition", "id.discipline"],
+      "question": "Você quer ir longe, e o último plano longo ficou pelo caminho. O que seria diferente na próxima tentativa?"
+    },
+    {
+      "id": "venture-without-runway", "priority": 2,
+      "title": "Vontade e reserva",
+      "when": { "all": [{ "q": "id.venture", "eq": "yes" }, { "q": "id.runway", "eq": "none" }] },
+      "evidence": ["id.venture", "id.runway"],
+      "question": "Você aceitaria três anos de incerteza, mas hoje se manteria por menos de três meses. De onde viria o fôlego?"
+    }
+  ]
+}

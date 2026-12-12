@@ -1,0 +1,417 @@
+// Interface e navegação. Toda regra de negócio está nos motores.
+import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
+import { findContradictions, RESOLUTIONS } from './decision-engine.js';
+import { buildReport, toMarkdown, CONFIDENCE_LABELS, STATUS_LABELS } from './report-generator.js';
+import { createStorage, emptyState } from './storage-manager.js';
+
+const MODULES = ['identity', 'dreams'];
+const main = document.getElementById('conteudo');
+
+function localBackend() {
+  try {
+    return window.localStorage;
+  } catch {
+    return null;
+  }
+}
+
+const storage = createStorage(localBackend());
+let state = storage.load();
+let modules = [];
+let rules = [];
+
+/** Cria elementos sem innerHTML: texto do usuário nunca vira marcação. */
+function h(tag, props = {}, ...children) {
+  const element = document.createElement(tag);
+  for (const [key, value] of Object.entries(props)) {
+    if (value === undefined || value === null || value === false) continue;
+    if (key.startsWith('on')) element.addEventListener(key.slice(2), value);
+    else if (key in element && key !== 'list') element[key] = value;
+    else element.setAttribute(key, value);
+  }
+  element.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
+  return element;
+}
+
+const persist = () => storage.save(state);
+const go = (route) => {
+  if (location.hash === `#${route}`) render();
+  else location.hash = route;
+};
+
+function bank() {
+  const chosen = modules.filter((m) => state.modules.includes(m.id));
+  return {
+    questions: chosen.flatMap((m) => m.questions),
+    indicators: Object.assign({}, ...chosen.map((m) => m.indicators)),
+    themes: Object.assign({}, ...chosen.map((m) => m.themes)),
+    rules
+  };
+}
+
+const button = (label, onclick, variant = '') =>
+  h('button', { type: 'button', className: `btn ${variant}`, onclick }, label);
+
+/* ---------- Telas ---------- */
+
+function home() {
+  const started = Object.keys(state.answers).length > 0;
+  return [
+    h('section', { className: 'hero' },
+      h('div', { className: 'mirror', 'aria-hidden': 'true' }),
+      h('h1', {}, 'O que você diz querer e o que você faz combinam?'),
+      h('p', { className: 'lead' },
+        'O Espelho é uma investigação sobre a sua própria vida. As perguntas mudam conforme as respostas, e ele aponta o que parece não fechar.'),
+      h('div', { className: 'actions' },
+        button(started ? 'Continuar de onde parei' : 'Começar', () => go(started && state.consent ? 'perguntas' : 'privacidade'), 'primary'),
+        started ? button('Ver relatório', () => go('relatorio')) : null)),
+    h('ul', { className: 'facts' },
+      h('li', {}, h('strong', {}, 'Sem cadastro'), 'Nada de conta, e-mail ou senha.'),
+      h('li', {}, h('strong', {}, 'Sem servidor'), 'As respostas são processadas só no seu navegador.'),
+      h('li', {}, h('strong', {}, 'Sem veredito'), 'Toda conclusão mostra em que se baseou e pode ser contestada.'))
+  ];
+}
+
+function privacy() {
+  const save = h('input', { type: 'checkbox', checked: state.save });
+  return [
+    h('h1', {}, 'Antes de começar'),
+    h('p', { className: 'notice' },
+      'Suas respostas são processadas exclusivamente no seu navegador. O proprietário deste site não recebe, armazena ou consulta suas respostas pessoais. Não existe cadastro ou banco de dados centralizado.'),
+    h('p', {}, 'A hospedagem (GitHub Pages) ainda pode registrar dados técnicos de acesso, como endereço IP e horário.'),
+    h('label', { className: 'check' }, save,
+      h('span', {}, 'Salvar meu progresso neste navegador. Em computador compartilhado, deixe desmarcado.')),
+    h('div', { className: 'actions' },
+      button('Entendi, continuar', () => {
+        state.consent = true;
+        state.save = save.checked;
+        persist();
+        go('modulos');
+      }, 'primary'))
+  ];
+}
+
+function moduleSelection() {
+  const boxes = modules.map((m) => ({ module: m, input: h('input', { type: 'checkbox', checked: state.modules.includes(m.id) }) }));
+  const error = h('p', { className: 'error', role: 'alert' });
+  return [
+    h('h1', {}, 'Por onde investigar?'),
+    h('p', {}, 'Responda com o que é verdade hoje, não com o que gostaria que fosse. Você pode voltar e mudar.'),
+    h('div', { className: 'cards' }, boxes.map(({ module, input }) =>
+      h('label', { className: 'card choice' }, input,
+        h('span', {}, h('strong', {}, module.title), h('small', {}, module.description))))),
+    error,
+    h('div', { className: 'actions' },
+      button('Iniciar investigação', () => {
+        const chosen = boxes.filter((b) => b.input.checked).map((b) => b.module.id);
+        if (!chosen.length) {
+          error.textContent = 'Escolha pelo menos um módulo.';
+          return;
+        }
+        state.modules = chosen;
+        state.index = 0;
+        persist();
+        go('perguntas');
+      }, 'primary'))
+  ];
+}
+
+function answerField(question, current, set) {
+  const option = (type, value, label, checked, onchange) =>
+    h('label', { className: 'option' },
+      h('input', { type, name: question.id, value: String(value), checked, onchange }),
+      h('span', {}, label));
+
+  switch (question.type) {
+    case 'single':
+    case 'comparison':
+      return h('div', { className: question.type === 'comparison' ? 'options scenarios' : 'options' },
+        question.options.map((o) => option('radio', o.value, o.label, current === o.value, () => set(o.value))));
+
+    case 'multiple': {
+      const selected = new Set(current ?? []);
+      return h('div', { className: 'options' }, question.options.map((o) =>
+        option('checkbox', o.value, o.label, selected.has(o.value), (event) => {
+          if (!event.target.checked) selected.delete(o.value);
+          else if (question.max && selected.size >= question.max) event.target.checked = false;
+          else selected.add(o.value);
+          set([...selected]);
+        })));
+    }
+
+    case 'scale':
+    case 'agreement': {
+      const { min, max } = scaleRange(question);
+      const numbers = Array.from({ length: max - min + 1 }, (_, i) => min + i);
+      const [low, high] = question.type === 'agreement'
+        ? ['Discordo totalmente', 'Concordo totalmente']
+        : [question.scale.minLabel, question.scale.maxLabel];
+      return h('div', {},
+        h('div', { className: 'scale' },
+          numbers.map((n) => option('radio', n, String(n), current === n, () => set(n)))),
+        h('div', { className: 'scale-labels' }, h('span', {}, low), h('span', {}, high)));
+    }
+
+    case 'ranking': {
+      const order = current ? [...current] : question.options.map((o) => o.value);
+      const labels = new Map(question.options.map((o) => [o.value, o.label]));
+      set(order);
+      const list = h('ol', { className: 'ranking' });
+      const draw = (focus) => {
+        list.replaceChildren(...order.map((value, i) => {
+          const move = (delta, symbol, name) => h('button', {
+            type: 'button', className: 'btn small', disabled: i + delta < 0 || i + delta >= order.length,
+            'aria-label': `${name} ${labels.get(value)}`, 'data-key': `${value}${delta}`,
+            onclick: () => {
+              [order[i], order[i + delta]] = [order[i + delta], order[i]];
+              set([...order]);
+              draw(`${value}${delta}`);
+            }
+          }, symbol);
+          return h('li', {}, h('span', {}, labels.get(value)), move(-1, '↑', 'Subir'), move(1, '↓', 'Descer'));
+        }));
+        if (focus) {
+          const target = list.querySelector(`[data-key="${focus}"]`);
+          (target?.disabled ? target.parentElement.querySelector('button:not(:disabled)') : target)?.focus();
+        }
+      };
+      draw();
+      return list;
+    }
+
+    default:
+      return h('textarea', {
+        rows: 4, maxLength: TEXT_LIMIT, value: current ?? '', 'aria-label': question.text,
+        placeholder: 'Opcional. Fica só com você.', oninput: (event) => set(event.target.value)
+      });
+  }
+}
+
+function quiz() {
+  const { questions } = bank();
+  const { path } = resolvePath(questions, state.answers);
+  state.index = Math.min(Math.max(0, state.index), path.length - 1);
+  const question = path[state.index];
+  const error = h('p', { className: 'error', role: 'alert' });
+  const percent = Math.round((state.index / path.length) * 100);
+  const bar = h('span');
+  bar.style.width = `${percent}%`;
+
+  const set = (value) => {
+    state.answers[question.id] = value;
+    error.textContent = '';
+    persist();
+  };
+
+  const forward = (event) => {
+    event.preventDefault();
+    if (!validateAnswer(question, state.answers[question.id])) {
+      error.textContent = 'Escolha uma resposta para continuar.';
+      return;
+    }
+    // O caminho é recalculado porque a resposta pode ter aberto um ramo.
+    const updated = resolvePath(questions, state.answers).path;
+    const next = updated.findIndex((q) => q.id === question.id) + 1;
+    if (next < updated.length) {
+      state.index = next;
+      persist();
+      render();
+      return;
+    }
+    persist();
+    const { answers } = resolvePath(questions, state.answers);
+    go(findContradictions(rules, answers).length ? 'contradicoes' : 'relatorio');
+  };
+
+  return [
+    h('div', { className: 'progress', role: 'progressbar', 'aria-label': 'Progresso', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': percent }, bar),
+    h('p', { className: 'step' }, `Pergunta ${state.index + 1} · o caminho pode crescer ou encurtar`),
+    h('form', { className: 'question', onsubmit: forward, noValidate: true },
+      h('fieldset', {},
+        h('legend', {}, h('h1', {}, question.text)),
+        answerField(question, state.answers[question.id], set)),
+      error,
+      h('div', { className: 'actions' },
+        button('Voltar', () => {
+          if (state.index === 0) return go('modulos');
+          state.index -= 1;
+          persist();
+          render();
+        }),
+        h('button', { type: 'submit', className: 'btn primary' }, isAnswered(state.answers[question.id]) || question.required ? 'Continuar' : 'Continuar (pode pular)')))
+  ];
+}
+
+function contradictions() {
+  const { answers } = resolvePath(bank().questions, state.answers);
+  const found = findContradictions(rules, answers);
+  if (!found.length) {
+    return [h('h1', {}, 'Nada a investigar por agora'), h('div', { className: 'actions' }, button('Ver relatório', () => go('relatorio'), 'primary'))];
+  }
+  return [
+    h('h1', {}, 'Algumas coisas parecem não fechar'),
+    h('p', {}, 'Uma resposta não anula a outra, e você não precisa mudar de prioridade. A ideia é deixar o custo das escolhas visível.'),
+    found.map((rule) => {
+      const resolution = (state.resolutions[rule.id] ??= {});
+      return h('fieldset', { className: 'card' },
+        h('legend', {}, rule.title),
+        h('p', {}, rule.question),
+        h('div', { className: 'options' }, RESOLUTIONS.map((r) =>
+          h('label', { className: 'option' },
+            h('input', { type: 'radio', name: rule.id, checked: resolution.choice === r.value, onchange: () => { resolution.choice = r.value; persist(); } }),
+            h('span', {}, r.label)))),
+        h('textarea', {
+          rows: 2, maxLength: TEXT_LIMIT, value: resolution.note ?? '', 'aria-label': `Anotação sobre ${rule.title}`,
+          placeholder: 'Quer registrar o porquê? (opcional)',
+          oninput: (event) => { resolution.note = event.target.value; persist(); }
+        }));
+    }),
+    h('div', { className: 'actions' },
+      button('Voltar às perguntas', () => go('perguntas')),
+      button('Ver relatório', () => go('relatorio'), 'primary'))
+  ];
+}
+
+function download(name, content, type) {
+  const url = URL.createObjectURL(new Blob([content], { type }));
+  h('a', { href: url, download: name }).click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+const exportData = () => download('espelho-perfil.json', JSON.stringify(state, null, 2), 'application/json');
+
+const badge = (text, kind) => h('span', { className: `badge ${kind}` }, text);
+
+const evidenceList = (evidence) => h('details', {},
+  h('summary', {}, 'Por que isso apareceu'),
+  h('ul', {}, evidence.map((e) => h('li', {}, e.question, ' ', h('strong', {}, e.answer)))));
+
+function report() {
+  const data = buildReport(bank(), state);
+  if (!data.answeredCount) {
+    return [
+      h('h1', {}, 'Ainda não há o que refletir'),
+      h('p', {}, 'Responda algumas perguntas para gerar o relatório.'),
+      h('div', { className: 'actions' }, button('Começar', () => go('privacidade'), 'primary'))
+    ];
+  }
+
+  const indicator = (item) => {
+    const fill = h('span');
+    fill.style.width = `${item.score ?? 0}%`;
+    return h('li', { className: 'indicator' },
+      h('div', { className: 'indicator-head' },
+        h('span', {}, item.label),
+        item.score === null
+          ? badge('Dados insuficientes', 'muted')
+          : h('span', {}, badge(item.status === 'contradictory' ? 'Sinais contraditórios' : CONFIDENCE_LABELS[item.confidence], item.status === 'contradictory' ? 'warn' : item.confidence), ` ${item.score}/100`)),
+      h('div', { className: 'meter', 'aria-hidden': 'true' }, fill));
+  };
+
+  const feedback = (hypothesis, value, label) => h('button', {
+    type: 'button', className: 'btn small', 'aria-pressed': String(hypothesis.feedback === value),
+    onclick: () => { state.feedback[hypothesis.id] = value; persist(); render(false); }
+  }, label);
+
+  return [
+    h('h1', {}, 'Seu reflexo até aqui'),
+    h('p', {}, `${data.answeredCount} de ${data.totalCount} perguntas respondidas. Os números descrevem suas respostas, não o seu valor.`),
+    data.priorities.length ? h('section', {},
+      h('h2', {}, 'Prioridades declaradas ', badge('Certo', 'certain')),
+      h('ol', {}, data.priorities.map((p) => h('li', {}, p)))) : null,
+    data.hypotheses.length ? h('section', {},
+      h('h2', {}, 'Hipóteses para você testar'),
+      data.hypotheses.map((hypothesis) => h('article', { className: 'card' },
+        h('h3', {}, hypothesis.label, ' ', badge(CONFIDENCE_LABELS[hypothesis.confidence], hypothesis.confidence)),
+        h('p', {}, hypothesis.text),
+        h('div', { className: 'actions' }, feedback(hypothesis, 'yes', 'Faz sentido'), feedback(hypothesis, 'no', 'Não faz sentido')),
+        evidenceList(hypothesis.evidence)))) : null,
+    data.contradictions.length ? h('section', {},
+      h('h2', {}, 'Possíveis contradições'),
+      data.contradictions.map((c) => h('article', { className: 'card' },
+        h('h3', {}, c.title, ' ', badge(STATUS_LABELS[c.status], c.status === 'explained' ? 'probable' : 'warn')),
+        h('p', {}, c.question),
+        c.note ? h('p', { className: 'quote' }, c.note) : null,
+        evidenceList(c.evidence))),
+      button('Revisar contradições', () => go('contradicoes'))) : null,
+    h('section', {}, h('h2', {}, 'Indicadores'), h('ul', { className: 'indicators' }, data.indicators.map(indicator))),
+    data.words.length ? h('section', {},
+      h('h2', {}, 'Nas suas palavras'),
+      data.words.map((w) => h('article', { className: 'card' }, h('h3', {}, w.question), h('p', { className: 'quote' }, w.answer)))) : null,
+    h('div', { className: 'actions' },
+      button('Exportar relatório (.md)', () => download('espelho-relatorio.md', toMarkdown(data), 'text/markdown'), 'primary'),
+      button('Exportar respostas (.json)', exportData),
+      button('Rever respostas', () => { state.index = 0; go('perguntas'); }))
+  ];
+}
+
+function settings() {
+  const save = h('input', { type: 'checkbox', checked: state.save, onchange: () => { state.save = save.checked; persist(); } });
+  const status = h('p', { role: 'status' });
+  return [
+    h('h1', {}, 'Meus dados'),
+    h('p', {}, `${Object.keys(state.answers).length} respostas nesta sessão.`),
+    h('label', { className: 'check' }, save, h('span', {}, 'Manter o progresso salvo neste navegador. Desmarcar apaga a cópia salva.')),
+    h('div', { className: 'actions' },
+      button('Exportar meu perfil', exportData),
+      button('Apagar tudo', () => {
+        if (!window.confirm('Apagar todas as respostas deste navegador? Não há como desfazer.')) return;
+        storage.clear();
+        state = emptyState();
+        status.textContent = 'Tudo apagado.';
+      }, 'danger')),
+    status
+  ];
+}
+
+const ROUTES = {
+  inicio: home,
+  privacidade: privacy,
+  modulos: moduleSelection,
+  perguntas: quiz,
+  contradicoes: contradictions,
+  relatorio: report,
+  dados: settings
+};
+
+function render(moveFocus = true) {
+  let route = location.hash.slice(1) || 'inicio';
+  if (!ROUTES[route]) route = 'inicio';
+  if (['modulos', 'perguntas', 'contradicoes'].includes(route) && !state.consent) route = 'privacidade';
+  const scroll = window.scrollY;
+  main.replaceChildren(...[ROUTES[route]()].flat(2).filter(Boolean));
+  if (moveFocus) {
+    main.focus({ preventScroll: true });
+    window.scrollTo(0, 0);
+  } else {
+    window.scrollTo(0, scroll);
+  }
+}
+
+async function loadJson(name) {
+  const response = await fetch(`assets/data/${name}.json`);
+  if (!response.ok) throw new Error(`${name}: ${response.status}`);
+  return response.json();
+}
+
+async function start() {
+  try {
+    const [decisions, ...loaded] = await Promise.all(['decisions', ...MODULES].map(loadJson));
+    rules = decisions.rules;
+    modules = loaded;
+    const errors = validateQuestions(modules.flatMap((m) => m.questions));
+    if (errors.length) throw new Error(errors.join('; '));
+  } catch (error) {
+    console.error(error);
+    main.replaceChildren(h('p', { className: 'error' }, 'Não foi possível carregar as perguntas. Se abriu o arquivo direto do disco, use um servidor local (npm start).'));
+    return;
+  }
+  document.querySelector('[data-skip]').addEventListener('click', (event) => {
+    event.preventDefault();
+    main.focus();
+  });
+  window.addEventListener('hashchange', () => render());
+  render(false);
+}
+
+start();

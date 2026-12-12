@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- connect-src 'self': o navegador bloqueia qualquer envio para outro servidor. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Projeto Espelho: uma investigação sobre quem você é, o que deseja e as decisões que está tomando. Tudo processado no seu navegador.">
+  <title>Projeto Espelho</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cellipse cx='16' cy='16' rx='10' ry='14' fill='none' stroke='%231f6f6b' stroke-width='3'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="assets/css/themes.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <script type="module" src="assets/js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#conteudo" data-skip>Pular para o conteúdo</a>
+  <header class="top">
+    <a class="brand" href="#inicio">Espelho</a>
+    <nav aria-label="Principal">
+      <a href="#relatorio">Meu relatório</a>
+      <a href="#dados">Meus dados</a>
+    </nav>
+  </header>
+  <main id="conteudo" tabindex="-1">
+    <noscript><p>O Projeto Espelho precisa de JavaScript: todo o processamento acontece no seu navegador.</p></noscript>
+  </main>
+  <footer class="foot">Nenhuma resposta sai do seu navegador. Isto não é diagnóstico clínico.</footer>
+</body>
+</html>

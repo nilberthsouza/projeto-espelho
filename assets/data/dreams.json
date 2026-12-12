@@ -1,0 +1,115 @@
+{
+  "id": "dreams",
+  "title": "Sonhos e propósito",
+  "description": "Pistas indiretas sobre o que você quer, mesmo que ainda não saiba.",
+  "themes": {
+    "build": { "label": "Construir algo próprio", "hypothesis": "Há sinais recorrentes de vontade de criar. Talvez seu objetivo não seja só ganhar mais, e sim construir algo que leve sua assinatura." },
+    "freedom": { "label": "Liberdade sobre o próprio tempo", "hypothesis": "Suas escolhas voltam à autonomia. O que você chama de sonho pode ser, antes de tudo, decidir como usar seus dias." },
+    "knowledge": { "label": "Entender e descobrir", "hypothesis": "A investigação aparece em vários pontos. Aprender a fundo pode ser um fim para você, e não apenas um meio." },
+    "help": { "label": "Fazer diferença para alguém", "hypothesis": "Você volta a pessoas e ao impacto sobre elas. Uma vida boa talvez precise incluir ser útil de forma visível." },
+    "express": { "label": "Criar e se expressar", "hypothesis": "Há um fio criativo nas suas respostas. Vale perguntar se ele está tendo espaço na sua rotina." },
+    "explore": { "label": "Viver experiências", "hypothesis": "Novidade e movimento se repetem. Pode haver uma aspiração de ampliar o mundo que você conhece." }
+  },
+  "questions": [
+    {
+      "id": "dr.search", "type": "multiple", "required": true, "max": 3,
+      "text": "O que você pesquisa sem ninguém pedir? Escolha até três.",
+      "options": [
+        { "value": "business", "label": "Negócios e dinheiro", "themes": ["build", "freedom"] },
+        { "value": "tech", "label": "Tecnologia e como as coisas funcionam", "themes": ["knowledge", "build"] },
+        { "value": "travel", "label": "Lugares e viagens", "themes": ["explore", "freedom"] },
+        { "value": "people", "label": "Comportamento e histórias de pessoas", "themes": ["help", "knowledge"] },
+        { "value": "art", "label": "Arte, design, música, escrita", "themes": ["express"] }
+      ]
+    },
+    {
+      "id": "dr.envy", "type": "single", "required": true,
+      "text": "Qual notícia de um conhecido te daria uma pontinha de inveja?",
+      "options": [
+        { "value": "company", "label": "“Abri minha empresa”", "themes": ["build"] },
+        { "value": "remote", "label": "“Agora trabalho de onde quero”", "themes": ["freedom", "explore"] },
+        { "value": "published", "label": "“Lancei algo que criei”", "themes": ["express", "build"] },
+        { "value": "research", "label": "“Fui reconhecido pelo que descobri”", "themes": ["knowledge"] },
+        { "value": "impact", "label": "“Mudei a vida de muita gente”", "themes": ["help"] }
+      ]
+    },
+    {
+      "id": "dr.money", "type": "single", "required": true,
+      "text": "Se dinheiro não fosse um problema, o que ocuparia a maior parte da sua semana?",
+      "options": [
+        { "value": "project", "label": "Um projeto meu", "themes": ["build"] },
+        { "value": "study", "label": "Estudar o que me intriga", "themes": ["knowledge"] },
+        { "value": "world", "label": "Conhecer o mundo", "themes": ["explore", "freedom"] },
+        { "value": "care", "label": "Cuidar e ensinar pessoas", "themes": ["help"] },
+        { "value": "make", "label": "Fazer coisas com as mãos ou com a imaginação", "themes": ["express"] },
+        { "value": "rest", "label": "Descansar e viver sem pressa", "themes": ["freedom"], "next": ["dr.after"] }
+      ]
+    },
+    {
+      "id": "dr.after", "type": "text", "followUp": true,
+      "text": "Depois de um ano descansado, o que você começaria a sentir falta de fazer?"
+    },
+    {
+      "id": "dr.flow", "type": "single", "required": true,
+      "text": "Qual atividade mais faz você perder a noção do tempo?",
+      "options": [
+        { "value": "solve", "label": "Resolver um problema difícil", "themes": ["knowledge"] },
+        { "value": "compose", "label": "Criar algo do zero", "themes": ["express", "build"] },
+        { "value": "talk", "label": "Uma conversa em que ajudo alguém", "themes": ["help"] },
+        { "value": "move", "label": "Estar em um lugar novo", "themes": ["explore"] },
+        { "value": "none", "label": "Faz tempo que nada faz isso", "next": ["dr.childhood"] }
+      ]
+    },
+    {
+      "id": "dr.childhood", "type": "text", "followUp": true,
+      "text": "Quando foi a última vez que aconteceu, e o que você estava fazendo?"
+    },
+    {
+      "id": "dr.abandoned", "type": "single", "required": true,
+      "text": "Existe um projeto ou desejo que você deixou para trás?",
+      "options": [
+        { "value": "yes", "label": "Sim, e ainda penso nele", "next": ["dr.which", "dr.why"] },
+        { "value": "gone", "label": "Sim, mas perdeu a graça" },
+        { "value": "no", "label": "Não me lembro de nenhum" }
+      ]
+    },
+    { "id": "dr.which", "type": "text", "followUp": true, "text": "Qual era?" },
+    {
+      "id": "dr.why", "type": "single", "followUp": true, "required": true,
+      "text": "O que mais pesou para deixá-lo?",
+      "options": [
+        { "value": "money", "label": "Dinheiro" },
+        { "value": "time", "label": "Tempo" },
+        { "value": "judgment", "label": "Medo do julgamento" },
+        { "value": "doubt", "label": "Dúvida se eu era capaz" }
+      ]
+    },
+    {
+      "id": "dr.judged", "type": "single", "required": true,
+      "text": "Se ninguém pudesse julgar sua escolha, o que você tentaria?",
+      "options": [
+        { "value": "risk", "label": "Largar o certo para empreender", "themes": ["build", "freedom"] },
+        { "value": "artist", "label": "Mostrar o que eu crio", "themes": ["express"] },
+        { "value": "nomad", "label": "Mudar de país ou viver viajando", "themes": ["explore"] },
+        { "value": "restart", "label": "Voltar a estudar outra área", "themes": ["knowledge"] },
+        { "value": "cause", "label": "Dedicar-me a uma causa", "themes": ["help"] },
+        { "value": "nothing", "label": "Nada mudaria" }
+      ]
+    },
+    {
+      "id": "dr.remember", "type": "single", "required": true,
+      "text": "O que você mais gostaria que lembrassem sobre você?",
+      "options": [
+        { "value": "built", "label": "O que construí", "themes": ["build"] },
+        { "value": "helped", "label": "Quem ajudei", "themes": ["help"] },
+        { "value": "knew", "label": "O que compreendi e ensinei", "themes": ["knowledge"] },
+        { "value": "lived", "label": "O quanto vivi", "themes": ["explore", "freedom"] },
+        { "value": "created", "label": "O que criei de belo", "themes": ["express"] }
+      ]
+    },
+    {
+      "id": "dr.missing", "type": "text",
+      "text": "O que você sente que está deixando de fazer?"
+    }
+  ]
+}

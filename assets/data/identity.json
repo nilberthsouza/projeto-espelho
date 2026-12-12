@@ -1,0 +1,187 @@
+{
+  "id": "identity",
+  "title": "Identidade",
+  "description": "Valores, prioridades e o jeito como você decide.",
+  "indicators": {
+    "autonomy": { "label": "Necessidade de autonomia", "dimension": "identity" },
+    "risk": { "label": "Tolerância a riscos", "dimension": "identity" },
+    "stability": { "label": "Preferência por estabilidade", "dimension": "identity" },
+    "ambition": { "label": "Ambição", "dimension": "identity" },
+    "discipline": { "label": "Disciplina e organização", "dimension": "identity" },
+    "curiosity": { "label": "Curiosidade intelectual", "dimension": "identity" },
+    "sociability": { "label": "Sociabilidade", "dimension": "identity" },
+    "recognition": { "label": "Necessidade de reconhecimento", "dimension": "identity" },
+    "family": { "label": "Centralidade da família", "dimension": "identity" }
+  },
+  "questions": [
+    {
+      "id": "id.direction", "type": "single", "required": true,
+      "text": "Você considera que sua vida está caminhando na direção que gostaria?",
+      "options": [
+        { "value": "yes", "label": "Sim", "next": ["id.keep", "id.future"] },
+        { "value": "no", "label": "Não", "next": ["id.problem", "id.change"] },
+        { "value": "unsure", "label": "Não sei", "next": ["id.scenario"] }
+      ]
+    },
+    {
+      "id": "id.keep", "type": "multiple", "followUp": true, "required": true,
+      "text": "O que você faria questão de preservar?",
+      "options": [
+        { "value": "relations", "label": "Minhas relações", "effects": { "family": 0.8, "sociability": 0.7 } },
+        { "value": "security", "label": "A segurança que conquistei", "effects": { "stability": 0.9 } },
+        { "value": "freedom", "label": "Minha liberdade de escolha", "effects": { "autonomy": 0.9 } },
+        { "value": "growth", "label": "O ritmo de crescimento", "effects": { "ambition": 0.9 } }
+      ]
+    },
+    {
+      "id": "id.future", "type": "single", "followUp": true, "required": true,
+      "text": "Daqui a cinco anos, o que seria decepcionante?",
+      "options": [
+        { "value": "same", "label": "Estar exatamente no mesmo lugar", "effects": { "ambition": 0.9 } },
+        { "value": "lost", "label": "Ter perdido o que tenho hoje", "effects": { "ambition": 0.3, "stability": 0.8 } },
+        { "value": "distant", "label": "Ter me afastado de quem amo", "effects": { "family": 0.9 } }
+      ]
+    },
+    {
+      "id": "id.problem", "type": "multiple", "followUp": true, "required": true,
+      "text": "Onde está o incômodo?",
+      "options": [
+        { "value": "work", "label": "Trabalho ou estudos" },
+        { "value": "money", "label": "Dinheiro" },
+        { "value": "relations", "label": "Relacionamentos" },
+        { "value": "time", "label": "Falta de tempo" },
+        { "value": "purpose", "label": "Falta de sentido" }
+      ]
+    },
+    {
+      "id": "id.change", "type": "single", "followUp": true, "required": true,
+      "text": "Se pudesse mudar uma coisa nos próximos seis meses, o que seria?",
+      "options": [
+        { "value": "job", "label": "O que eu faço", "effects": { "risk": 0.7, "ambition": 0.7 } },
+        { "value": "routine", "label": "Como organizo meus dias", "effects": { "autonomy": 0.7 } },
+        { "value": "place", "label": "Onde eu vivo", "effects": { "risk": 0.8 } },
+        { "value": "calm", "label": "Ter mais previsibilidade", "effects": { "stability": 0.9 } }
+      ]
+    },
+    {
+      "id": "id.scenario", "type": "comparison", "followUp": true, "required": true,
+      "text": "Sem pensar muito: qual destes dias comuns te atrai mais?",
+      "options": [
+        { "value": "steady", "label": "Horário definido, tarefas claras e a noite livre", "effects": { "stability": 0.9, "autonomy": 0.2 } },
+        { "value": "open", "label": "Agenda própria, sem garantia de que vai dar certo", "effects": { "stability": 0.1, "autonomy": 0.9, "risk": 0.8 } }
+      ]
+    },
+    {
+      "id": "id.values", "type": "ranking", "role": "priorities", "required": true,
+      "text": "Ordene do que mais importa para o que menos importa hoje.",
+      "options": [
+        { "value": "family", "label": "Família" },
+        { "value": "stability", "label": "Estabilidade financeira" },
+        { "value": "freedom", "label": "Liberdade" },
+        { "value": "achievement", "label": "Realização profissional" },
+        { "value": "health", "label": "Saúde" }
+      ]
+    },
+    {
+      "id": "id.stability", "type": "agreement", "required": true,
+      "text": "Estabilidade financeira é uma prioridade para mim.",
+      "indicators": { "stability": 1 }, "weight": 2
+    },
+    {
+      "id": "id.venture", "type": "single", "required": true,
+      "text": "Você aceitaria ficar três anos sem renda estável para construir algo seu?",
+      "weight": 2,
+      "options": [
+        { "value": "yes", "label": "Sim, aceitaria", "effects": { "risk": 1, "stability": 0.1, "autonomy": 0.9 }, "next": ["id.runway"] },
+        { "value": "maybe", "label": "Talvez, com condições", "effects": { "risk": 0.6, "stability": 0.5 }, "next": ["id.runway"] },
+        { "value": "no", "label": "Não", "effects": { "risk": 0.15, "stability": 0.9 } }
+      ]
+    },
+    {
+      "id": "id.runway", "type": "single", "followUp": true, "required": true,
+      "text": "Hoje, por quantos meses você se manteria sem renda?",
+      "options": [
+        { "value": "none", "label": "Menos de 3 meses" },
+        { "value": "some", "label": "De 3 a 12 meses" },
+        { "value": "long", "label": "Mais de um ano" }
+      ]
+    },
+    {
+      "id": "id.hours", "type": "single", "required": true,
+      "text": "Somando trabalho e estudo, quantas horas sua semana consome?",
+      "options": [
+        { "value": "lt30", "label": "Menos de 30" },
+        { "value": "30to45", "label": "De 30 a 45" },
+        { "value": "46to60", "label": "De 46 a 60" },
+        { "value": "gt60", "label": "Mais de 60", "next": ["id.reduce"] }
+      ]
+    },
+    {
+      "id": "id.reduce", "type": "single", "followUp": true, "required": true,
+      "text": "Você pretende reduzir essa carga no próximo ano?",
+      "options": [
+        { "value": "yes", "label": "Sim, já tenho um plano" },
+        { "value": "wish", "label": "Gostaria, mas não vejo como" },
+        { "value": "no", "label": "Não pretendo" }
+      ]
+    },
+    {
+      "id": "id.autonomy", "type": "agreement", "required": true,
+      "text": "Eu rendo mais quando decido sozinho como fazer as coisas.",
+      "indicators": { "autonomy": 1 }
+    },
+    {
+      "id": "id.rules", "type": "agreement", "required": true,
+      "text": "Prefiro receber instruções claras a ter que descobrir o caminho.",
+      "indicators": { "autonomy": -1, "stability": 1 }
+    },
+    {
+      "id": "id.ambition", "type": "scale", "required": true,
+      "text": "O quanto você quer ir além do que as pessoas ao seu redor alcançaram?",
+      "scale": { "min": 0, "max": 10, "minLabel": "Nada", "maxLabel": "Muito" },
+      "indicators": { "ambition": 1 }
+    },
+    {
+      "id": "id.discipline", "type": "single", "required": true,
+      "text": "Pense no último plano de longo prazo que você começou. O que aconteceu?",
+      "options": [
+        { "value": "done", "label": "Concluí ou sigo firme", "effects": { "discipline": 0.9 } },
+        { "value": "irregular", "label": "Avanço aos trancos", "effects": { "discipline": 0.5 } },
+        { "value": "dropped", "label": "Abandonei", "effects": { "discipline": 0.15 } }
+      ]
+    },
+    {
+      "id": "id.organize", "type": "agreement", "required": true,
+      "text": "Costumo saber o que preciso fazer na semana antes de ela começar.",
+      "indicators": { "discipline": 1 }
+    },
+    {
+      "id": "id.curiosity", "type": "single", "required": true,
+      "text": "Você encontra um assunto que não entende. O que costuma acontecer?",
+      "options": [
+        { "value": "dig", "label": "Vou fundo até entender", "effects": { "curiosity": 0.95 } },
+        { "value": "need", "label": "Aprendo se precisar usar", "effects": { "curiosity": 0.5 } },
+        { "value": "skip", "label": "Deixo passar", "effects": { "curiosity": 0.15 } }
+      ]
+    },
+    {
+      "id": "id.social", "type": "single", "required": true,
+      "text": "Depois de uma semana cansativa, o que te recupera?",
+      "options": [
+        { "value": "alone", "label": "Ficar sozinho", "effects": { "sociability": 0.15 } },
+        { "value": "few", "label": "Poucas pessoas próximas", "effects": { "sociability": 0.5, "family": 0.7 } },
+        { "value": "many", "label": "Gente, movimento, conversa", "effects": { "sociability": 0.95 } }
+      ]
+    },
+    {
+      "id": "id.recognition", "type": "agreement", "required": true,
+      "text": "Um bom trabalho que ninguém nota me frustra.",
+      "indicators": { "recognition": 1 }
+    },
+    {
+      "id": "id.family", "type": "agreement", "required": true,
+      "text": "Minhas grandes decisões passam primeiro pelo efeito na minha família.",
+      "indicators": { "family": 1 }
+    }
+  ]
+}
