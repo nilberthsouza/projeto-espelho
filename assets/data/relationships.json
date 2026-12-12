@@ -135,6 +135,31 @@
       "text": "Posso contar com essa pessoa quando as coisas vão mal."
     },
     {
+      "id": "re.satisfaction",
+      "type": "agreement",
+      "required": true,
+      "showIf": {
+        "q": "re.status",
+        "neq": "none"
+      },
+      "text": "Estou satisfeito com a relação como ela está hoje."
+    },
+    {
+      "id": "re.betrayal",
+      "type": "scale",
+      "showIf": {
+        "q": "re.status",
+        "neq": "none"
+      },
+      "text": "Na sua percepção, você já foi traído ou traída nesta relação? Se preferir, pule.",
+      "scale": {
+        "min": 1,
+        "max": 5,
+        "minLabel": "Tenho certeza de que não",
+        "maxLabel": "Tenho certeza de que sim"
+      }
+    },
+    {
       "id": "re.together", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Você quer construir um futuro com essa pessoa?",
@@ -299,6 +324,66 @@
         {"value": "shared", "label": "Dividimos de um jeito justo"},
         {"value": "me", "label": "Fica quase tudo comigo"},
         {"value": "other", "label": "Fica quase tudo com a outra pessoa"}
+      ]
+    },
+    {
+      "id": "re.shared",
+      "type": "multiple",
+      "required": true,
+      "showIf": {
+        "q": "re.status",
+        "neq": "none"
+      },
+      "text": "O que vocês já construíram juntos?",
+      "options": [
+        {
+          "value": "home",
+          "label": "Uma casa ou moradia em comum"
+        },
+        {
+          "value": "money",
+          "label": "Conta, reserva ou investimento em conjunto"
+        },
+        {
+          "value": "asset",
+          "label": "Um bem ou um negócio dos dois"
+        },
+        {
+          "value": "children",
+          "label": "Filhos"
+        },
+        {
+          "value": "plans",
+          "label": "Planos com data marcada"
+        },
+        {
+          "value": "none",
+          "label": "Nada disso ainda"
+        }
+      ]
+    },
+    {
+      "id": "re.seeing",
+      "type": "single",
+      "required": true,
+      "showIf": {
+        "q": "re.distance",
+        "eq": "no"
+      },
+      "text": "Com que frequência vocês se veem de verdade?",
+      "options": [
+        {
+          "value": "often",
+          "label": "Várias vezes por semana"
+        },
+        {
+          "value": "weekly",
+          "label": "Cerca de uma vez por semana"
+        },
+        {
+          "value": "rarely",
+          "label": "Bem menos que isso, por causa da rotina"
+        }
       ]
     },
     {

@@ -278,6 +278,34 @@
       "when": {"all": [{"q": "ca.income", "gte": 1}, {"q": "ca.pension", "eq": "no"}, {"q": "ca.savings", "eq": "none"}]},
       "evidence": ["ca.income", "ca.pension", "ca.savings"],
       "question": "Você tem renda, mas não contribui para a previdência nem tem dinheiro guardado. O que sustentaria você numa doença, numa perda de renda ou quando parar de trabalhar?"
+    },
+    {
+      "id": "couple-children-vs-distance", "priority": 3, "topic": "relationship",
+      "title": "Filhos e distância sem data",
+      "when": {"all": [{"q": "re.children", "eq": "yes"}, {"q": "re.reunion", "in": ["intention", "none", "choice"]}]},
+      "evidence": ["re.children", "re.reunion"],
+      "question": "Você quer ter filhos e vive um namoro à distância sem previsão de quando vão dividir a vida. Em que prazo você imagina ter filhos, e o que precisaria acontecer antes disso?"
+    },
+    {
+      "id": "couple-unsatisfied-nothing-built", "priority": 3, "topic": "relationship",
+      "title": "Insatisfação sem nada em comum",
+      "when": {"all": [{"q": "re.satisfaction", "lte": 2}, {"q": "re.shared", "includes": "none"}, {"q": "re.duration", "gte": 1}]},
+      "evidence": ["re.satisfaction", "re.shared", "re.duration"],
+      "question": "Você não está satisfeito com a relação e, depois de um ano ou mais, ainda não há nada construído em comum. O que faz você continuar, e o que precisaria mudar nos próximos meses para isso fazer sentido?"
+    },
+    {
+      "id": "couple-future-without-base", "priority": 2, "topic": "relationship",
+      "title": "Futuro sem base em comum",
+      "when": {"all": [{"q": "re.together", "eq": "yes"}, {"q": "re.shared", "includes": "none"}, {"q": "re.duration", "gte": 1}, {"any": [{"q": "re.seeing", "eq": "rarely"}, {"q": "re.visits", "in": ["some", "rarely"]}]}]},
+      "evidence": ["re.together", "re.shared", "re.seeing", "re.visits"],
+      "question": "Você quer um futuro com essa pessoa, mas vocês se veem pouco e ainda não construíram nada em comum. Qual seria o primeiro passo concreto, e a outra pessoa quer dar esse passo?"
+    },
+    {
+      "id": "couple-doubt", "priority": 3, "topic": "relationship",
+      "title": "Desconfiança de traição",
+      "when": {"all": [{"q": "re.betrayal", "gte": 4}]},
+      "evidence": ["re.betrayal", "re.satisfaction"],
+      "question": "Você acredita que pode ter sido traído ou traída. Isso é uma percepção sua, e o Espelho não tem como saber o que aconteceu. Já foi conversado? O que você precisaria para voltar a confiar, e isso é possível?"
     }
   ]
 }

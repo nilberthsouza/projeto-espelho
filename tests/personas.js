@@ -30,6 +30,7 @@ const together = (answers) => ({
   're.marriage': 'yes', 're.marriage_partner': 'yes', 're.finances': 'talking', 're.location': 'aligned',
   're.abroad': 'no', 're.partner_abroad': 'would', 're.partner_education': 'degree', 're.partner_language': 'learning',
   're.partner_move': 'yes', 're.partner_plans': 'supports', 're.faith': 'aligned', 're.parents': 'agreed', 're.chores': 'shared',
+  're.satisfaction': 4, 're.betrayal': 1, 're.shared': ['plans'], 're.seeing': 'weekly',
   're.reunion': 'date', 're.mover': 'agreed', 're.visits': 'often', 're.contact': 4, 're.good': '',
   ...answers
 });
@@ -170,6 +171,23 @@ export const personas = [
       'ca.move': 'stay', 'ca.mode': 'hybrid', 'ca.nature': ['lead'], 'ca.interests': ['people'], 'ca.study': 2,
       'ca.risk': 'low', 'ca.barriers': ['money'],
       ...single({})
+    }
+  },
+  {
+    name: 'João, 30, quer filhos, namora à distância, insatisfeito e desconfiado',
+    answers: {
+      ...money({}),
+      ...identity({ 'id.hours': '46to60' }),
+      ...dreams({}),
+      'ca.situation': 'working', 'ca.education': 5, 'ca.course_area': 'engineering', 'ca.course': 'Engenharia',
+      'ca.profession': 'Engenheiro', 'ca.field': 'engineering', 'ca.experience': 3, 'ca.bond': 'clt',
+      'ca.income': 3, 'ca.location': 'metro', 'ca.mobility': 'no', 'ca.income_goal': 3, 'ca.income_min': 2,
+      'ca.move': 'stay', 'ca.mode': 'onsite', 'ca.nature': ['analyze'], 'ca.interests': ['science'],
+      'ca.study': 1, 'ca.risk': 'low', 'ca.barriers': ['time'],
+      ...together({
+        're.distance': 'yes', 're.duration': 3, 're.children': 'yes', 're.satisfaction': 2, 're.betrayal': 4,
+        're.shared': ['none'], 're.reunion': 'none', 're.mover': 'never', 're.visits': 'rarely', 're.contact': 2
+      })
     }
   }
 ];

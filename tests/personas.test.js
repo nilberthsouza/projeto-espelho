@@ -96,3 +96,20 @@ test('as incoerências de dinheiro não disparam fora da situação descrita', (
   // Carteira assinada já contribui: a pergunta nem aparece.
   assert.ok(!resolvePath(bank.questions, person('Iara').answers).path.some((q) => q.id === 'ca.pension'));
 });
+
+test('insatisfação, distância e falta de base aparecem juntas, sem afirmar traição', () => {
+  const found = conflicts('João');
+  for (const id of ['couple-children-vs-distance', 'couple-unsatisfied-nothing-built', 'couple-future-without-base', 'couple-doubt']) {
+    assert.ok(found.includes(id), id);
+  }
+  assert.match(toMarkdown(reportOf('João')), /percepção sua/);
+  const profile = JSON.stringify(profileOf('João'));
+  assert.doesNotMatch(profile, /betrayal|satisfaction|shared/);
+});
+
+test('percepção de traição pode ser pulada, e com ameaça nada disso é cobrado', () => {
+  const skipped = { ...person('João').answers, 're.betrayal': undefined };
+  assert.ok(!buildReport(bank, { answers: skipped }).contradictions.some((c) => c.id === 'couple-doubt'));
+  const unsafe = { ...person('João').answers, 're.fear': 'often' };
+  assert.ok(!buildReport(bank, { answers: unsafe }).contradictions.some((c) => c.id.startsWith('couple-')));
+});
