@@ -15,3 +15,6 @@ export function loadBank() {
 }
 
 export const loadCompatibility = () => read('compatibility');
+
+export const loadFutures = () => read('futures');
+export const loadModule = (name) => read(name);

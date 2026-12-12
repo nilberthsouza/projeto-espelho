@@ -124,6 +124,62 @@
       "when": { "all": [{ "q": "re.together", "eq": "yes" }, { "q": "re.reunion", "eq": "none" }] },
       "evidence": ["re.together", "re.reunion"],
       "question": "Você quer construir um futuro junto, mas não há plano para a distância acabar. Que primeiro passo seria possível?"
+    },
+    {
+      "id": "cross-stability-vs-career-risk", "priority": 3, "cross": true,
+      "title": "Estabilidade e aposta no trabalho",
+      "when": {"all": [{"q": "id.stability", "gte": 4}, {"q": "ca.risk", "eq": "high"}]},
+      "evidence": ["id.stability", "ca.risk"],
+      "question": "Você põe a estabilidade entre as prioridades e, na carreira, diz que largaria o que tem para apostar. Em que condições as duas respostas valem?"
+    },
+    {
+      "id": "cross-venture-vs-caution", "priority": 2, "cross": true,
+      "title": "Coragem e garantia",
+      "when": {"all": [{"q": "id.venture", "eq": "yes"}, {"q": "ca.risk", "eq": "low"}]},
+      "evidence": ["id.venture", "ca.risk"],
+      "question": "Você aceitaria três anos sem renda estável por algo seu, mas no trabalho só troca com o próximo passo garantido. O que torna um risco aceitável e o outro não?"
+    },
+    {
+      "id": "cross-hours-vs-study", "priority": 3, "cross": true,
+      "title": "Semana cheia e estudo",
+      "when": {"all": [{"q": "id.hours", "eq": "gt60"}, {"q": "ca.study", "gte": 2}]},
+      "evidence": ["id.hours", "ca.study"],
+      "question": "Sua semana já passa de 60 horas e você conta com mais de 5 horas de estudo. De onde elas saem?"
+    },
+    {
+      "id": "cross-discipline-vs-deadline", "priority": 2, "cross": true,
+      "title": "Prazo curto e constância",
+      "when": {"all": [{"q": "id.discipline", "eq": "dropped"}, {"q": "ca.deadline", "lte": 3}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}]},
+      "evidence": ["id.discipline", "ca.deadline", "ca.income", "ca.income_goal"],
+      "question": "O objetivo pede um salto de renda em poucos anos, e o último plano longo ficou pelo caminho. Que apoio ou formato ajudaria a sustentar este?"
+    },
+    {
+      "id": "cross-family-vs-moving", "priority": 2, "cross": true,
+      "title": "Família e mudança",
+      "when": {"all": [{"q": "id.family", "gte": 4}, {"q": "ca.mobility", "eq": "yes"}]},
+      "evidence": ["id.family", "ca.mobility"],
+      "question": "Suas decisões passam primeiro pela família, e você se mudaria por trabalho. A mudança incluiria a família, ou ela ficaria longe?"
+    },
+    {
+      "id": "cross-dream-vs-caution", "priority": 1, "cross": true,
+      "title": "Sonho e cautela",
+      "when": {"all": [{"q": "dr.envy", "eq": "company"}, {"q": "id.venture", "eq": "no"}]},
+      "evidence": ["dr.envy", "id.venture"],
+      "question": "Saber que alguém abriu uma empresa mexe com você, mas três anos de incerteza não são uma opção. Existe uma forma menor de testar essa vontade?"
+    },
+    {
+      "id": "cross-children-vs-hours", "priority": 2, "cross": true,
+      "title": "Filhos e rotina",
+      "when": {"all": [{"q": "re.children", "eq": "yes"}, {"q": "id.hours", "eq": "gt60"}, {"q": "id.reduce", "in": ["no", "wish"]}]},
+      "evidence": ["re.children", "id.hours", "id.reduce"],
+      "question": "Você quer filhos e sua semana passa de 60 horas sem redução à vista. Como imagina o cuidado no dia a dia?"
+    },
+    {
+      "id": "cross-distance-vs-staying", "priority": 2, "topic": "relationship", "cross": true,
+      "title": "Distância e mudança",
+      "when": {"all": [{"q": "re.together", "eq": "yes"}, {"q": "re.reunion", "in": ["intention", "none"]}, {"q": "ca.mobility", "eq": "no"}]},
+      "evidence": ["re.together", "re.reunion", "ca.mobility"],
+      "question": "Você quer um futuro com essa pessoa, a distância não tem data para acabar e você não se mudaria por trabalho. E pela relação, o que mudaria?"
     }
   ]
 }

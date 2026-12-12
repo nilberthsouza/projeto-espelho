@@ -1,0 +1,72 @@
+{
+  "scenarios": [
+    {
+      "id": "study-more", "label": "Abrir de 5 a 10 horas de estudo por semana",
+      "when": { "q": "ca.study", "lte": 1 }, "changes": { "ca.study": 2 },
+      "gain": "Uma formação ou um projeto passam a caber no calendário.",
+      "cost": "Essas horas saem do descanso, do lazer ou das pessoas.",
+      "needs": "Um horário fixo que resista às semanas ruins."
+    },
+    {
+      "id": "more-time", "label": "Dar de 3 a 5 anos ao objetivo de renda",
+      "when": { "q": "ca.deadline", "lte": 3 }, "changes": { "ca.deadline": 5 },
+      "gain": "Sobra espaço para aprender, errar e corrigir a rota.",
+      "cost": "O que depende dessa renda também espera.",
+      "needs": "Marcos intermediários, para não confundir prazo longo com adiamento."
+    },
+    {
+      "id": "move-city", "label": "Aceitar mudar de cidade pelo trabalho",
+      "when": { "q": "ca.mobility", "neq": "yes" }, "changes": { "ca.mobility": "yes" },
+      "gain": "O leque de oportunidades deixa de depender de onde você está.",
+      "cost": "Custo de mudança e distância de quem fica.",
+      "needs": "Reserva para os primeiros meses e conversa com quem a mudança afeta."
+    },
+    {
+      "id": "remote", "label": "Buscar trabalho remoto",
+      "when": { "q": "ca.mode", "neq": "remote" }, "changes": { "ca.mode": "remote" },
+      "gain": "Vagas de outros lugares sem precisar se mudar.",
+      "cost": "Mais concorrência e menos convívio.",
+      "needs": "Uma atividade que possa ser entregue a distância."
+    },
+    {
+      "id": "change-field", "label": "Decidir mudar de área",
+      "when": { "q": "ca.move", "in": ["stay", "unsure"] }, "changes": { "ca.move": "change" },
+      "gain": "A chance de trabalhar com o que hoje só observa.",
+      "cost": "Recomeçar em um nível abaixo do atual.",
+      "needs": "Um teste pequeno da nova área antes de largar a anterior."
+    },
+    {
+      "id": "degree", "label": "Concluir uma formação superior",
+      "when": { "q": "ca.education", "lte": 4 }, "changes": { "ca.education": 5, "ca.course_area": "other" },
+      "gain": "Funções que exigem diploma passam a ser possíveis.",
+      "cost": "Anos de dedicação e, muitas vezes, mensalidade.",
+      "needs": "Escolher o curso a partir de vagas reais e conseguir terminar."
+    },
+    {
+      "id": "safer", "label": "Só trocar de trabalho com o próximo passo garantido",
+      "when": { "q": "ca.risk", "neq": "low" }, "changes": { "ca.risk": "low" },
+      "gain": "A renda fica protegida durante a transição.",
+      "cost": "Mudanças ficam mais lentas e algumas portas se fecham.",
+      "needs": "Paciência e um plano que avance em paralelo."
+    },
+    {
+      "id": "bolder", "label": "Aceitar ganhar menos por um tempo",
+      "when": { "q": "ca.risk", "eq": "low" }, "changes": { "ca.risk": "medium" },
+      "gain": "Caminhos que começam pagando pouco entram na mesa.",
+      "cost": "Um período de orçamento apertado.",
+      "needs": "Saber quanto tempo sua reserva aguenta."
+    },
+    {
+      "id": "fewer-hours", "label": "Reduzir a semana para menos de 46 horas",
+      "when": { "q": "id.hours", "in": ["46to60", "gt60"] }, "changes": { "id.hours": "30to45" },
+      "gain": "Tempo para família, saúde e projetos.",
+      "cost": "Pode custar renda, cargo ou ritmo de crescimento.",
+      "needs": "Que o trabalho ou o estudo permitam essa redução."
+    }
+  ],
+  "limitations": [
+    "Cada cenário só troca respostas suas e reaplica as regras do Espelho. Não é previsão do que vai acontecer.",
+    "Ganhos e custos são possibilidades gerais, que podem não valer para o seu caso.",
+    "Nada do que você simula é salvo ou altera suas respostas."
+  ]
+}

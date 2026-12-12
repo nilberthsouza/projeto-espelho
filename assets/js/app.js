@@ -1,6 +1,7 @@
 // Interface e navegação. Toda regra de negócio está nos motores.
 import { h, button, badge, download } from './dom.js';
 import { compatibilityScreen, resetCompatibility } from './compatibility-view.js';
+import { futuresScreen, resetFutures } from './future-view.js';
 import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
 import { RESOLUTIONS } from './decision-engine.js';
 import { assessSafety, relationshipContradictions } from './relationship-engine.js';
@@ -23,6 +24,7 @@ let state = storage.load();
 let modules = [];
 let rules = [];
 let compatibility;
+let futures;
 
 const persist = () => storage.save(state);
 const go = (route) => {
@@ -42,12 +44,15 @@ function bank() {
   };
 }
 
-/** Compatibilidade olha todas as respostas, não só os módulos marcados. */
+/** Compatibilidade e simulador olham todas as respostas, não só os módulos marcados. */
 function fullBank() {
   return {
     questions: modules.flatMap((m) => m.questions),
     indicators: Object.assign({}, ...modules.map((m) => m.indicators)),
-    themes: Object.assign({}, ...modules.map((m) => m.themes))
+    themes: Object.assign({}, ...modules.map((m) => m.themes)),
+    career: modules.find((m) => m.career).career,
+    relationships: modules.find((m) => m.relationships).relationships,
+    rules
   };
 }
 
@@ -58,6 +63,7 @@ function eraseAll() {
   storage.clear();
   state = emptyState();
   resetCompatibility();
+  resetFutures();
   return true;
 }
 
@@ -169,8 +175,13 @@ function answerField(question, current, set) {
         : [question.scale.minLabel, question.scale.maxLabel];
       return h('div', {},
         h('div', { className: 'scale' },
-          numbers.map((n) => option('radio', n, String(n), current === n, () => set(n)))),
-        h('div', { className: 'scale-labels' }, h('span', {}, low), h('span', {}, high)));
+          numbers.map((n) => {
+            const item = option('radio', n, String(n), current === n, () => set(n));
+            const end = n === min ? low : n === max ? high : null;
+            if (end) item.firstChild.setAttribute('aria-label', `${n}, ${end}`);
+            return item;
+          })),
+        h('div', { className: 'scale-labels', 'aria-hidden': 'true' }, h('span', {}, low), h('span', {}, high)));
     }
 
     case 'ranking': {
@@ -178,6 +189,7 @@ function answerField(question, current, set) {
       const labels = new Map(question.options.map((o) => [o.value, o.label]));
       set(order);
       const list = h('ol', { className: 'ranking' });
+      const status = h('p', { className: 'sr-only', role: 'status' });
       const draw = (focus) => {
         list.replaceChildren(...order.map((value, i) => {
           const move = (delta, symbol, name) => h('button', {
@@ -187,6 +199,7 @@ function answerField(question, current, set) {
               [order[i], order[i + delta]] = [order[i + delta], order[i]];
               set([...order]);
               draw(`${value}${delta}`);
+              status.textContent = `${labels.get(value)} agora na posição ${order.indexOf(value) + 1} de ${order.length}.`;
             }
           }, symbol);
           return h('li', {}, h('span', {}, labels.get(value)), move(-1, '↑', 'Subir'), move(1, '↓', 'Descer'));
@@ -197,7 +210,7 @@ function answerField(question, current, set) {
         }
       };
       draw();
-      return list;
+      return h('div', {}, list, status);
     }
 
     default:
@@ -391,7 +404,11 @@ function report() {
 
   const feedback = (hypothesis, value, label) => h('button', {
     type: 'button', className: 'btn small', 'aria-pressed': String(hypothesis.feedback === value),
-    onclick: () => { state.feedback[hypothesis.id] = value; persist(); render(false); }
+    onclick: (event) => {
+      state.feedback[hypothesis.id] = value;
+      persist();
+      for (const other of event.target.parentElement.children) other.setAttribute('aria-pressed', String(other === event.target));
+    }
   }, label);
 
   const unsafe = data.relationship?.safety.active;
@@ -427,6 +444,7 @@ function report() {
     h('div', { className: 'actions' },
       button('Exportar relatório (.md)', () => download('espelho-relatorio.md', toMarkdown(data), 'text/markdown'), 'primary'),
       button('Exportar respostas (.json)', exportData),
+      button('Simular futuros', () => go('futuros')),
       button('Compatibilidade', () => go('compatibilidade')),
       button('Rever respostas', () => { state.index = 0; go('perguntas'); }),
       button('Escolher módulos', () => go('modulos')))
@@ -439,6 +457,8 @@ function compatibilityRoute() {
   const safety = assessSafety(config, resolvePath(all.questions, state.answers).answers);
   return compatibilityScreen(compatibility, all, state.answers, safety.active ? safetyBlock(safety) : null);
 }
+
+const futuresRoute = () => futuresScreen(futures, fullBank(), state.answers);
 
 function settings() {
   const save = h('input', { type: 'checkbox', checked: state.save, onchange: () => { state.save = save.checked; persist(); } });
@@ -465,6 +485,7 @@ const ROUTES = {
   contradicoes: contradictions,
   relatorio: report,
   compatibilidade: compatibilityRoute,
+  futuros: futuresRoute,
   dados: settings
 };
 
@@ -474,8 +495,16 @@ function render(moveFocus = true) {
   if (['modulos', 'perguntas', 'contradicoes'].includes(route) && !state.consent) route = 'privacidade';
   const scroll = window.scrollY;
   main.replaceChildren(...[ROUTES[route]()].flat(2).filter(Boolean));
+  const heading = main.querySelector('h1');
+  document.title = route === 'inicio' || !heading ? 'Projeto Espelho' : `${heading.textContent} — Projeto Espelho`;
+  for (const link of document.querySelectorAll('.top nav a')) {
+    if (link.hash === `#${route}`) link.setAttribute('aria-current', 'page');
+    else link.removeAttribute('aria-current');
+  }
   if (moveFocus) {
-    main.focus({ preventScroll: true });
+    // O leitor de tela começa pelo título da nova tela (na investigação, a pergunta).
+    if (heading) heading.tabIndex = -1;
+    (heading ?? main).focus({ preventScroll: true });
     window.scrollTo(0, 0);
   } else {
     window.scrollTo(0, scroll);
@@ -490,9 +519,10 @@ async function loadJson(name) {
 
 async function start() {
   try {
-    const [decisions, shared, ...loaded] = await Promise.all(['decisions', 'compatibility', ...MODULES].map(loadJson));
+    const [decisions, shared, scenarios, ...loaded] = await Promise.all(['decisions', 'compatibility', 'futures', ...MODULES].map(loadJson));
     rules = decisions.rules;
     compatibility = shared;
+    futures = scenarios;
     modules = loaded;
     const errors = validateQuestions(modules.flatMap((m) => m.questions));
     if (errors.length) throw new Error(errors.join('; '));

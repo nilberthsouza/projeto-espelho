@@ -96,15 +96,15 @@ Itens concluídos ficam riscados.
 
 ## Etapa 6 — Inteligência do sistema
 
-- Contradições entre módulos ([#22](https://github.com/nilberthsouza/projeto-espelho/issues/22))
-  - Regras cruzando identidade, carreira e relacionamentos
-- Simulador de futuros ([#23](https://github.com/nilberthsouza/projeto-espelho/issues/23))
-  - Cenários condicionais, sem previsão
-- Expandir as bases de perguntas ([#24](https://github.com/nilberthsouza/projeto-espelho/issues/24))
-  - Identidade: dinheiro, trabalho e visão de futuro
-  - Sonhos: admirados, hobbies e experiências desejadas
-  - Perguntas de aprofundamento e validação
-  - Medir cobertura de trajetórias pelo grafo
+- ~~Contradições entre módulos~~ ([#22](https://github.com/nilberthsouza/projeto-espelho/issues/22))
+  - ~~Regras cruzando identidade, carreira e relacionamentos~~
+- ~~Simulador de futuros~~ ([#23](https://github.com/nilberthsouza/projeto-espelho/issues/23))
+  - ~~Cenários condicionais, sem previsão~~
+- ~~Expandir as bases de perguntas~~ ([#24](https://github.com/nilberthsouza/projeto-espelho/issues/24))
+  - ~~Identidade: dinheiro, trabalho e visão de futuro~~
+  - ~~Sonhos: admirados, hobbies e experiências desejadas~~
+  - ~~Perguntas de aprofundamento e validação~~
+  - ~~Medir cobertura de trajetórias pelo grafo~~
 - Revisão de acessibilidade com leitor de tela ([#25](https://github.com/nilberthsouza/projeto-espelho/issues/25))
   - Teclado e leitor de tela em todas as telas
-  - Contraste nos dois temas
+  - ~~Contraste nos dois temas~~

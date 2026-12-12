@@ -108,6 +108,69 @@
       ]
     },
     {
+      "id": "dr.admire", "type": "single", "required": true,
+      "text": "Quem você mais admira costuma ser alguém que…",
+      "next": ["dr.admire_what"],
+      "options": [
+        { "value": "built", "label": "Construiu algo do próprio jeito", "themes": ["build", "freedom"] },
+        { "value": "served", "label": "Cuida de outras pessoas", "themes": ["help"] },
+        { "value": "knows", "label": "Sabe muito sobre o que faz", "themes": ["knowledge"] },
+        { "value": "creates", "label": "Cria coisas com identidade própria", "themes": ["express"] },
+        { "value": "lives", "label": "Vive de um jeito fora do comum", "themes": ["explore", "freedom"] }
+      ]
+    },
+    {
+      "id": "dr.admire_what", "type": "text", "followUp": true,
+      "text": "O que essa pessoa faz que você gostaria de fazer também?"
+    },
+    {
+      "id": "dr.hobby", "type": "multiple", "required": true, "max": 3,
+      "text": "No tempo livre, o que você faz só por gosto? Escolha até três.",
+      "options": [
+        { "value": "make", "label": "Faço ou conserto coisas, desenho, toco, escrevo", "themes": ["express", "build"] },
+        { "value": "learn", "label": "Leio, pesquiso, faço cursos", "themes": ["knowledge"] },
+        { "value": "go", "label": "Saio, viajo, pratico algo ao ar livre", "themes": ["explore"] },
+        { "value": "care", "label": "Ajudo gente ou participo de um grupo", "themes": ["help"] },
+        { "value": "venture", "label": "Toco um projeto ou um bico por conta própria", "themes": ["build", "freedom"] },
+        { "value": "none", "label": "Quase não tenho feito nada por gosto", "next": ["dr.hobby_gap"] }
+      ]
+    },
+    {
+      "id": "dr.hobby_gap", "type": "single", "followUp": true, "required": true,
+      "text": "O que mais tem tirado esse espaço?",
+      "options": [
+        { "value": "time", "label": "Falta de tempo" },
+        { "value": "energy", "label": "Cansaço" },
+        { "value": "money", "label": "Dinheiro" },
+        { "value": "unsure", "label": "Não sei do que gosto" }
+      ]
+    },
+    {
+      "id": "dr.experience", "type": "multiple", "required": true, "max": 3,
+      "text": "Que experiências você não gostaria de deixar de viver? Escolha até três.",
+      "options": [
+        { "value": "abroad", "label": "Morar em outro lugar por um tempo", "themes": ["explore"] },
+        { "value": "launch", "label": "Lançar um negócio ou produto", "themes": ["build"] },
+        { "value": "show", "label": "Apresentar uma obra minha ao público", "themes": ["express"] },
+        { "value": "study", "label": "Me aprofundar de verdade em um assunto", "themes": ["knowledge"] },
+        { "value": "volunteer", "label": "Participar de algo que mude a vida de outras pessoas", "themes": ["help"] },
+        { "value": "sabbatical", "label": "Ter alguns meses com o tempo só para mim", "themes": ["freedom"] }
+      ]
+    },
+    {
+      "id": "dr.step", "type": "single", "required": true,
+      "text": "Nos últimos doze meses, você fez algo concreto na direção de um desses desejos?",
+      "options": [
+        { "value": "yes", "label": "Sim, algo que avançou" },
+        { "value": "small", "label": "Só um primeiro passo" },
+        { "value": "no", "label": "Ainda não", "next": ["dr.step_why"] }
+      ]
+    },
+    {
+      "id": "dr.step_why", "type": "text", "followUp": true,
+      "text": "Qual seria o menor passo possível no próximo mês?"
+    },
+    {
       "id": "dr.missing", "type": "text",
       "text": "O que você sente que está deixando de fazer?"
     }
