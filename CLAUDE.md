@@ -9,8 +9,8 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 - Project: https://github.com/users/nilberthsouza/projects/5
 
 ## Última tarefa
-2026-12-12: Etapa 4 (Relacionamentos) publicada, com protocolo de segurança e testes; issues #14–#17 fechadas.
-Próximo: Etapa 5 (Compatibilidade).
+2026-12-12: Etapa 5 (Compatibilidade) publicada, com testes; issues #18–#21 fechadas.
+Próximo: Etapa 6 (Inteligência do sistema).
 
 ## Comandos
 - `npm start` (http://localhost:4173) e `npm test`

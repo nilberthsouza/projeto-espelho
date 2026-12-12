@@ -1,4 +1,6 @@
 // Interface e navegação. Toda regra de negócio está nos motores.
+import { h, button, badge, download } from './dom.js';
+import { compatibilityScreen, resetCompatibility } from './compatibility-view.js';
 import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
 import { RESOLUTIONS } from './decision-engine.js';
 import { assessSafety, relationshipContradictions } from './relationship-engine.js';
@@ -20,19 +22,7 @@ const storage = createStorage(localBackend());
 let state = storage.load();
 let modules = [];
 let rules = [];
-
-/** Cria elementos sem innerHTML: texto do usuário nunca vira marcação. */
-function h(tag, props = {}, ...children) {
-  const element = document.createElement(tag);
-  for (const [key, value] of Object.entries(props)) {
-    if (value === undefined || value === null || value === false) continue;
-    if (key.startsWith('on')) element.addEventListener(key.slice(2), value);
-    else if (key in element && key !== 'list') element[key] = value;
-    else element.setAttribute(key, value);
-  }
-  element.append(...children.flat().filter((c) => c !== null && c !== undefined && c !== false));
-  return element;
-}
+let compatibility;
 
 const persist = () => storage.save(state);
 const go = (route) => {
@@ -52,8 +42,14 @@ function bank() {
   };
 }
 
-const button = (label, onclick, variant = '') =>
-  h('button', { type: 'button', className: `btn ${variant}`, onclick }, label);
+/** Compatibilidade olha todas as respostas, não só os módulos marcados. */
+function fullBank() {
+  return {
+    questions: modules.flatMap((m) => m.questions),
+    indicators: Object.assign({}, ...modules.map((m) => m.indicators)),
+    themes: Object.assign({}, ...modules.map((m) => m.themes))
+  };
+}
 
 const contradictionsFor = (answers) => relationshipContradictions(bank().relationships, rules, answers);
 
@@ -61,6 +57,7 @@ function eraseAll() {
   if (!window.confirm('Apagar todas as respostas deste navegador? Não há como desfazer.')) return false;
   storage.clear();
   state = emptyState();
+  resetCompatibility();
   return true;
 }
 
@@ -300,15 +297,7 @@ function contradictions() {
   ];
 }
 
-function download(name, content, type) {
-  const url = URL.createObjectURL(new Blob([content], { type }));
-  h('a', { href: url, download: name }).click();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
 const exportData = () => download('espelho-perfil.json', JSON.stringify(state, null, 2), 'application/json');
-
-const badge = (text, kind) => h('span', { className: `badge ${kind}` }, text);
 
 const evidenceList = (evidence) => h('details', {},
   h('summary', {}, 'Por que isso apareceu'),
@@ -438,9 +427,17 @@ function report() {
     h('div', { className: 'actions' },
       button('Exportar relatório (.md)', () => download('espelho-relatorio.md', toMarkdown(data), 'text/markdown'), 'primary'),
       button('Exportar respostas (.json)', exportData),
+      button('Compatibilidade', () => go('compatibilidade')),
       button('Rever respostas', () => { state.index = 0; go('perguntas'); }),
       button('Escolher módulos', () => go('modulos')))
   ];
+}
+
+function compatibilityRoute() {
+  const config = modules.find((m) => m.relationships).relationships;
+  const all = fullBank();
+  const safety = assessSafety(config, resolvePath(all.questions, state.answers).answers);
+  return compatibilityScreen(compatibility, all, state.answers, safety.active ? safetyBlock(safety) : null);
 }
 
 function settings() {
@@ -467,6 +464,7 @@ const ROUTES = {
   perguntas: quiz,
   contradicoes: contradictions,
   relatorio: report,
+  compatibilidade: compatibilityRoute,
   dados: settings
 };
 
@@ -492,8 +490,9 @@ async function loadJson(name) {
 
 async function start() {
   try {
-    const [decisions, ...loaded] = await Promise.all(['decisions', ...MODULES].map(loadJson));
+    const [decisions, shared, ...loaded] = await Promise.all(['decisions', 'compatibility', ...MODULES].map(loadJson));
     rules = decisions.rules;
+    compatibility = shared;
     modules = loaded;
     const errors = validateQuestions(modules.flatMap((m) => m.questions));
     if (errors.length) throw new Error(errors.join('; '));

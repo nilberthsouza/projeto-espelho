@@ -76,23 +76,23 @@ Itens concluídos ficam riscados.
   - ~~Justificativa, limites e confiança~~
   - ~~Nunca recomendar término por uma única variável~~
 
-## Etapa 5 — Compatibilidade
+## ~~Etapa 5 — Compatibilidade~~
 
-- Perfil estruturado e Profile Encoder ([#18](https://github.com/nilberthsouza/projeto-espelho/issues/18))
-  - Código versionado sem texto livre nem identificadores
-  - Integridade com SHA-256
-  - Testes de corrupção, versão e tamanho
-- Controle das dimensões compartilhadas ([#19](https://github.com/nilberthsouza/projeto-espelho/issues/19))
-  - Escolher o que entra no código
-  - Avisar que quem tem o código lê o conteúdo
-- Compatibility Engine ([#20](https://github.com/nilberthsouza/projeto-espelho/issues/20))
-  - Vetores, normalização e pesos
-  - Regras para incompatibilidades importantes
-  - Testes com perfis idênticos, divergentes e incompletos
-- Relatório comparativo e termômetro ([#21](https://github.com/nilberthsouza/projeto-espelho/issues/21))
-  - Convergências e divergências por dimensão
-  - Perguntas para o casal discutir
-  - Sem tratar como probabilidade de sucesso
+- ~~Perfil estruturado e Profile Encoder~~ ([#18](https://github.com/nilberthsouza/projeto-espelho/issues/18))
+  - ~~Código versionado sem texto livre nem identificadores~~
+  - ~~Integridade com SHA-256~~
+  - ~~Testes de corrupção, versão e tamanho~~
+- ~~Controle das dimensões compartilhadas~~ ([#19](https://github.com/nilberthsouza/projeto-espelho/issues/19))
+  - ~~Escolher o que entra no código~~
+  - ~~Avisar que quem tem o código lê o conteúdo~~
+- ~~Compatibility Engine~~ ([#20](https://github.com/nilberthsouza/projeto-espelho/issues/20))
+  - ~~Vetores, normalização e pesos~~
+  - ~~Regras para incompatibilidades importantes~~
+  - ~~Testes com perfis idênticos, divergentes e incompletos~~
+- ~~Relatório comparativo e termômetro~~ ([#21](https://github.com/nilberthsouza/projeto-espelho/issues/21))
+  - ~~Convergências e divergências por dimensão~~
+  - ~~Perguntas para o casal discutir~~
+  - ~~Sem tratar como probabilidade de sucesso~~
 
 ## Etapa 6 — Inteligência do sistema
 

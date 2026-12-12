@@ -196,3 +196,28 @@ export function toMarkdown(report) {
   lines.push('', '> Este relatório não é diagnóstico psicológico nem previsão. Conteste o que não fizer sentido.', '');
   return lines.join('\n');
 }
+
+export const PROXIMITY_LABELS = {
+  near: 'Próximos',
+  some: 'Há diferenças',
+  far: 'Bem diferentes',
+  insufficient: 'Dados insuficientes'
+};
+
+const pairLine = (d) => `- ${d.label}. Você: ${d.mine}. Outra pessoa: ${d.theirs}.`;
+
+export function comparisonMarkdown(result) {
+  const lines = ['# Projeto Espelho — comparação', '',
+    `Itens comparados: ${result.comparedCount} de ${result.totalCount}. Não existe nota geral.`];
+  if (result.important.length) lines.push('', '## Conversem sobre isto primeiro', '', ...result.important.map(pairLine));
+  for (const g of result.groups) {
+    const score = g.score === null ? '' : ` (${g.score}/100 de proximidade)`;
+    lines.push('', `## ${g.label}: ${PROXIMITY_LABELS[g.status]}${score}`);
+    if (g.fewData) lines.push('', `Poucos dados: só ${g.compared} de ${g.total} itens.`);
+    if (g.converge.length) lines.push('', '### Convergências', '', ...g.converge.map(pairLine));
+    if (g.diverge.length) lines.push('', '### Divergências', '', ...g.diverge.map(pairLine));
+  }
+  if (result.questions.length) lines.push('', '## Perguntas para conversarem', '', ...result.questions.map((q) => `- ${q}`));
+  lines.push('', '## Limites desta comparação', '', ...result.limitations.map((item) => `- ${item}`), '');
+  return lines.join('\n');
+}

@@ -18,9 +18,10 @@ Aplicação web estática de autoconhecimento. As perguntas mudam conforme as re
 - Hipóteses de aspiração com as evidências usadas e opção de contestar.
 - Carreira: coerência entre formação, experiência, renda, setor, localização, estudo e risco, com caminhos possíveis, competências e limites.
 - Relacionamentos: reciprocidade, confiança, respeito, comunicação, projeto de vida e distância, com limites e confiança. Sinais de violência ou coerção acionam um protocolo de segurança com canais de ajuda.
+- Compatibilidade: código com os grupos que você escolher (sem texto livre, renda ou dados sobre a relação atual) e comparação por dimensão no navegador, sem nota geral. O código não é criptografado: quem o tiver lê o conteúdo.
 - Salvamento local opcional, exportação em Markdown e JSON, apagar tudo.
 
-Compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
+Contradições entre módulos e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
 
 ## Privacidade
 
@@ -38,7 +39,7 @@ npm test    # motores e integridade das perguntas
 ## Estrutura
 
 ```
-assets/js/    motores (perguntas, decisão, pontuação, carreira, relacionamentos, relatório, armazenamento) e interface
+assets/js/    motores (perguntas, decisão, pontuação, carreira, relacionamentos, compatibilidade, relatório, armazenamento) e interface
 assets/data/  perguntas e regras em JSON
 tests/        testes com o executor nativo do Node
 docs/         especificação e plano

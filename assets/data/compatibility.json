@@ -1,0 +1,67 @@
+{
+  "groups": [
+    {
+      "id": "life", "label": "Filhos e casamento",
+      "description": "O que você quer sobre filhos e união formal.",
+      "items": [
+        {
+          "id": "children", "source": "choice", "question": "re.children", "label": "Filhos", "weight": 3,
+          "order": ["yes", "unsure", "no"], "importantAt": 0,
+          "prompt": "O que cada um imagina sobre filhos, e o que nessa resposta não é negociável?"
+        },
+        {
+          "id": "marriage", "source": "choice", "question": "re.marriage", "label": "Casamento", "weight": 2,
+          "order": ["yes", "unsure", "no"], "importantAt": 0,
+          "prompt": "O que o casamento representa para cada um: o rito, o contrato ou o compromisso?"
+        }
+      ]
+    },
+    {
+      "id": "priorities", "label": "Prioridades",
+      "description": "A ordem que você deu ao que mais importa hoje.",
+      "items": [
+        {
+          "id": "priorities", "source": "ranking", "question": "id.values", "label": "Ordem de prioridades", "weight": 1,
+          "prompt": "O que cada um colocou em primeiro lugar, e como isso aparece numa semana comum?"
+        }
+      ]
+    },
+    {
+      "id": "traits", "label": "Jeito de ser e decidir",
+      "description": "Os indicadores do módulo de Identidade, em números de 0 a 100.",
+      "items": [
+        { "id": "trait.stability", "source": "indicator", "indicator": "stability", "label": "Preferência por estabilidade", "weight": 2, "importantAt": 0.4, "prompt": "Quanto de incerteza financeira cada um aguenta antes de se sentir inseguro?" },
+        { "id": "trait.risk", "source": "indicator", "indicator": "risk", "label": "Tolerância a riscos", "weight": 2, "importantAt": 0.4, "prompt": "Que aposta um faria e o outro não faria? Quem decide quando o risco é dos dois?" },
+        { "id": "trait.family", "source": "indicator", "indicator": "family", "label": "Centralidade da família", "weight": 2, "prompt": "Que lugar as famílias de origem devem ter nas decisões de vocês?" },
+        { "id": "trait.autonomy", "source": "indicator", "indicator": "autonomy", "label": "Necessidade de autonomia", "weight": 1, "prompt": "Que decisões cada um quer tomar sozinho, sem precisar combinar?" },
+        { "id": "trait.ambition", "source": "indicator", "indicator": "ambition", "label": "Ambição", "weight": 1, "prompt": "O que cada um quer conquistar, e o que aceita adiar pelo plano do outro?" },
+        { "id": "trait.sociability", "source": "indicator", "indicator": "sociability", "label": "Sociabilidade", "weight": 1, "prompt": "Como é um fim de semana bom para cada um?" },
+        { "id": "trait.discipline", "source": "indicator", "indicator": "discipline", "label": "Disciplina e organização", "weight": 1, "prompt": "Como dividir o que exige planejamento sem que um vire o fiscal do outro?" },
+        { "id": "trait.curiosity", "source": "indicator", "indicator": "curiosity", "label": "Curiosidade intelectual", "weight": 1, "prompt": "O que cada um gosta de descobrir, e o que vocês podem explorar juntos?" },
+        { "id": "trait.recognition", "source": "indicator", "indicator": "recognition", "label": "Necessidade de reconhecimento", "weight": 1, "prompt": "Como cada um prefere perceber que o esforço foi visto?" }
+      ]
+    },
+    {
+      "id": "routine", "label": "Trabalho e rotina",
+      "description": "Modalidade, mudança de cidade, risco profissional e horas da semana. Renda, profissão e escolaridade nunca entram.",
+      "items": [
+        { "id": "mobility", "source": "choice", "question": "ca.mobility", "label": "Mudar de cidade pelo trabalho", "weight": 2, "order": ["yes", "maybe", "no"], "prompt": "Se surgir uma oportunidade em outra cidade para um, o que acontece com o outro?" },
+        { "id": "hours", "source": "choice", "question": "id.hours", "label": "Horas de trabalho e estudo por semana", "weight": 1, "order": ["lt30", "30to45", "46to60", "gt60"], "prompt": "Quanto tempo livre em comum vocês precisam, e de onde ele sai?" },
+        { "id": "risk", "source": "choice", "question": "ca.risk", "label": "Risco para mudar de trabalho", "weight": 1, "order": ["low", "medium", "high"], "prompt": "Se um quiser apostar numa mudança de trabalho, que garantias o outro precisa?" },
+        { "id": "mode", "source": "choice", "question": "ca.mode", "label": "Modalidade de trabalho preferida", "weight": 1, "order": ["remote", "hybrid", "onsite"], "wildcard": "any", "prompt": "Como a modalidade de cada um afeta onde e como vocês vivem?" }
+      ]
+    },
+    {
+      "id": "aspirations", "label": "Sonhos",
+      "description": "Os temas que apareceram mais de uma vez no módulo de Sonhos.",
+      "items": [
+        { "id": "themes", "source": "themes", "label": "Temas de aspiração", "weight": 1, "prompt": "Qual sonho do outro você conhece pouco, e como poderia apoiá-lo?" }
+      ]
+    }
+  ],
+  "limitations": [
+    "A proximidade compara respostas declaradas. Não é chance de o relacionamento dar certo.",
+    "Diferenças podem conviver bem, e semelhanças não garantem nada.",
+    "Cada código é um retrato do dia em que foi gerado, e pode ter sido editado por quem o enviou."
+  ]
+}

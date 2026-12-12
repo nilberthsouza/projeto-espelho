@@ -13,3 +13,5 @@ export function loadBank() {
     rules: read('decisions').rules
   };
 }
+
+export const loadCompatibility = () => read('compatibility');
