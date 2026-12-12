@@ -6,6 +6,7 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 - Especificação: `docs/ESPECIFICACAO.md`
 - Plano: `docs/PLANO.md`
 - Repositório público: nilberthsouza/projeto-espelho
+- Project: https://github.com/users/nilberthsouza/projects/5
 
 ## Última tarefa
 2026-12-12: MVP (Etapas 1 e 2) publicado, com testes, milestones, issues e Project no GitHub.

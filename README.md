@@ -18,7 +18,7 @@ Aplicação web estática de autoconhecimento. As perguntas mudam conforme as re
 - Hipóteses de aspiração com as evidências usadas e opção de contestar.
 - Salvamento local opcional, exportação em Markdown e JSON, apagar tudo.
 
-Carreira, relacionamentos, compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md).
+Carreira, relacionamentos, compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
 
 ## Privacidade
 
