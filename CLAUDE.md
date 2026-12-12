@@ -9,7 +9,7 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 - Project: https://github.com/users/nilberthsouza/projects/5
 
 ## Última tarefa
-2026-12-12: testes com personas (`tests/personas.js`) e correções publicados; novas incoerências de casal e de dinheiro.
+2026-12-12: personas em `tests/personas.js`; incoerências de casal, dinheiro, profissão, família e tempo em telas publicadas.
 Pendente: #25, testar com leitor de tela (NVDA ou Narrador) e teclado em todas as telas.
 
 ## Comandos

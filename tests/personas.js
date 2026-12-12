@@ -37,7 +37,8 @@ const together = (answers) => ({
 
 const money = (answers) => ({
   'ca.satisfaction': 'ok', 'ca.housing': 'alone', 'ca.alone': 'tight', 'ca.vehicle': 'no', 'ca.license': 'yes',
-  'ca.installments': ['none'], 'ca.pension': 'yes', 'ca.savings': 'reserve',
+  'ca.installments': ['none'], 'ca.pension': 'yes', 'ca.savings': 'reserve', 'ca.trade': 'yes',
+  'ca.family_relation': 'good', 'ca.leave_home': 'intention', 'ca.screen': 1, 'ca.screen_excess': 'no',
   ...answers
 });
 
@@ -171,6 +172,35 @@ export const personas = [
       'ca.move': 'stay', 'ca.mode': 'hybrid', 'ca.nature': ['lead'], 'ca.interests': ['people'], 'ca.study': 2,
       'ca.risk': 'low', 'ca.barriers': ['money'],
       ...single({})
+    }
+  },
+  {
+    name: 'Kátia, 26, atendente por contrato, sem profissão',
+    answers: {
+      ...money({
+        'ca.trade': 'no', 'ca.savings': 'none', 'ca.pension': 'yes', 'ca.housing': 'family', 'ca.alone': 'no',
+        'ca.family_relation': 'disapprove', 'ca.leave_home': 'none', 'ca.installments': ['phone', 'computer'], 'ca.vehicle': 'financed'
+      }),
+      ...identity({}),
+      ...dreams({}),
+      'ca.situation': 'working', 'ca.education': 2, 'ca.profession': 'Atendente', 'ca.field': 'business',
+      'ca.experience': 3, 'ca.bond': 'contract', 'ca.income': 1, 'ca.location': 'city', 'ca.mobility': 'maybe',
+      'ca.income_goal': 3, 'ca.income_min': 1, 'ca.deadline': 3, 'ca.move': 'unsure', 'ca.mode': 'onsite',
+      'ca.nature': ['care'], 'ca.interests': ['people'], 'ca.study': 1, 'ca.risk': 'low', 'ca.barriers': ['knowledge'],
+      ...single({})
+    }
+  },
+  {
+    name: 'Lucas, 23, sonha alto e passa as noites jogando',
+    answers: {
+      ...money({ 'ca.trade': 'no', 'ca.housing': 'family', 'ca.alone': 'no', 'ca.screen': 3, 'ca.screen_excess': 'yes' }),
+      ...identity({ 'id.ambition': 9, 'id.discipline': 'dropped' }),
+      ...dreams({}),
+      'ca.situation': 'working', 'ca.education': 2, 'ca.profession': 'Repositor', 'ca.field': 'business',
+      'ca.experience': 1, 'ca.bond': 'clt', 'ca.income': 1, 'ca.location': 'metro', 'ca.mobility': 'maybe',
+      'ca.income_goal': 4, 'ca.income_min': 2, 'ca.deadline': 3, 'ca.move': 'unsure', 'ca.mode': 'remote',
+      'ca.nature': ['create'], 'ca.interests': ['gadgets'], 'ca.study': 1, 'ca.risk': 'medium', 'ca.barriers': ['unclear'],
+      ...together({ 're.status': 'casual', 're.satisfaction': 2 })
     }
   },
   {

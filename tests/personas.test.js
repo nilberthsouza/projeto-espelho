@@ -113,3 +113,37 @@ test('percepção de traição pode ser pulada, e com ameaça nada disso é cobr
   const unsafe = { ...person('João').answers, 're.fear': 'often' };
   assert.ok(!buildReport(bank, { answers: unsafe }).contradictions.some((c) => c.id.startsWith('couple-')));
 });
+
+test('contrato sem profissão é apontado como risco de ficar sem renda', () => {
+  const report = reportOf('Kátia');
+  const [first] = report.contradictions;
+  assert.equal(first.id, 'trade-contract-without-profession');
+  assert.equal(report.career.dimensions.find((d) => d.id === 'trade').status, 'tension');
+  assert.ok(report.career.paths.some((p) => p.id === 'qualify'));
+  const has = (changes) => buildReport(bank, { answers: { ...person('Kátia').answers, ...changes } }).contradictions.some((c) => c.id === first.id);
+  assert.ok(!has({ 'ca.bond': 'clt' }));
+  assert.ok(!has({ 'ca.trade': 'yes' }));
+  assert.ok(!has({ 'ca.trade': 'learning' }));
+});
+
+test('atrito em casa soma-se à falta de profissão, de prazo e às parcelas', () => {
+  const found = conflicts('Kátia');
+  assert.ok(found.includes('trade-family-without-profession'));
+  assert.ok(found.includes('money-installments-vs-leaving'));
+  const has = (changes, id) => buildReport(bank, { answers: { ...person('Kátia').answers, ...changes } }).contradictions.some((c) => c.id === id);
+  assert.ok(!has({ 'ca.family_relation': 'good' }, 'trade-family-without-profession'));
+  assert.ok(!has({ 'ca.leave_home': 'date' }, 'money-installments-vs-leaving'));
+  assert.ok(!has({ 'ca.installments': ['none'], 'ca.vehicle': 'paid' }, 'money-installments-vs-leaving'));
+  assert.ok(has({ 'ca.installments': ['none'] }, 'money-installments-vs-leaving'));
+});
+
+test('sonho de renda alta é confrontado com o tempo em telas e a base atual', () => {
+  const found = conflicts('Lucas');
+  assert.ok(found.includes('study-screen-vs-ambition'));
+  assert.ok(found.includes('cross-ambition-without-base'));
+  const has = (changes) => buildReport(bank, { answers: { ...person('Lucas').answers, ...changes } }).contradictions.some((c) => c.id === 'study-screen-vs-ambition');
+  // Quem considera o lazer na medida certa não é cobrado.
+  assert.ok(!has({ 'ca.screen_excess': 'no' }));
+  assert.ok(!has({ 'ca.screen': 1 }));
+  assert.ok(!has({ 'ca.income_goal': 2 }));
+});

@@ -306,6 +306,48 @@
       "when": {"all": [{"q": "re.betrayal", "gte": 4}]},
       "evidence": ["re.betrayal", "re.satisfaction"],
       "question": "Você acredita que pode ter sido traído ou traída. Isso é uma percepção sua, e o Espelho não tem como saber o que aconteceu. Já foi conversado? O que você precisaria para voltar a confiar, e isso é possível?"
+    },
+    {
+      "id": "trade-contract-without-profession", "priority": 4, "dimension": "trade",
+      "title": "Vínculo frágil e sem profissão",
+      "when": {"all": [{"q": "ca.trade", "eq": "no"}, {"q": "ca.bond", "in": ["contract", "informal", "self"]}]},
+      "evidence": ["ca.bond", "ca.trade"],
+      "question": "Seu trabalho não é CLT sem prazo e você ainda não tem uma profissão para levar a outro lugar. Se for dispensado ou o contrato acabar no mês que vem, de onde vem a renda? Que ofício daria para começar a aprender enquanto ainda há salário?"
+    },
+    {
+      "id": "trade-goal-without-profession", "priority": 2, "dimension": "trade",
+      "title": "Objetivo sem profissão definida",
+      "when": {"all": [{"q": "ca.trade", "eq": "no"}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}]},
+      "evidence": ["ca.trade", "ca.income", "ca.income_goal"],
+      "question": "Você quer subir pelo menos duas faixas de renda e ainda não tem uma profissão definida. Qual ofício sustentaria essa renda, e quanto tempo leva para aprendê-lo?"
+    },
+    {
+      "id": "trade-family-without-profession", "priority": 3, "dimension": "trade",
+      "title": "Casa da família em atrito e sem profissão",
+      "when": {"all": [{"q": "ca.trade", "eq": "no"}, {"q": "ca.family_relation", "in": ["tense", "disapprove"]}]},
+      "evidence": ["ca.trade", "ca.family_relation"],
+      "question": "Há atrito ou desaprovação em casa e você ainda não tem uma profissão para se sustentar fora dela. Se a convivência piorar, para onde iria e com que renda? Que ofício daria mais autonomia a você?"
+    },
+    {
+      "id": "money-installments-vs-leaving", "priority": 3, "dimension": "money",
+      "title": "Parcelas e nenhuma saída à vista",
+      "when": {"all": [{"q": "ca.family_relation", "in": ["tense", "disapprove"]}, {"q": "ca.leave_home", "in": ["none", "intention"]}, {"any": [{"q": "ca.installments", "includes": "phone"}, {"q": "ca.installments", "includes": "computer"}, {"q": "ca.installments", "includes": "other"}, {"q": "ca.vehicle", "eq": "financed"}]}]},
+      "evidence": ["ca.family_relation", "ca.leave_home", "ca.installments", "ca.vehicle"],
+      "question": "A convivência em casa pesa, não há prazo para morar por conta própria e há parcelas em andamento. Quanto da renda elas consomem, quando terminam, e o que esse valor faria por uma saída com data?"
+    },
+    {
+      "id": "study-screen-vs-ambition", "priority": 3, "dimension": "study",
+      "title": "Sonho grande e tempo em telas",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.screen", "gte": 2}, {"q": "ca.screen_excess", "in": ["yes", "some"]}, {"any": [{"q": "ca.trade", "eq": "no"}, {"q": "ca.study", "lte": 1}]}]},
+      "evidence": ["ca.income", "ca.income_goal", "ca.screen", "ca.screen_excess", "ca.trade", "ca.study"],
+      "question": "Você quer ganhar bem mais e diz passar mais tempo do que deveria em jogos ou séries. Descansar é necessário; quantas dessas horas poderiam ir para uma profissão ou um estudo, e qual seria o primeiro passo desta semana?"
+    },
+    {
+      "id": "cross-ambition-without-base", "priority": 2, "topic": "relationship", "cross": true,
+      "title": "Planos grandes, bases instáveis",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.trade", "eq": "no"}, {"any": [{"q": "re.status", "eq": "casual"}, {"q": "re.satisfaction", "lte": 2}]}]},
+      "evidence": ["ca.income_goal", "ca.trade", "re.status", "re.satisfaction"],
+      "question": "Você sonha com uma renda alta, ainda não tem profissão e a vida afetiva também está sem base firme. É difícil avançar em tudo de uma vez: qual dessas frentes, se andasse, ajudaria as outras?"
     }
   ]
 }

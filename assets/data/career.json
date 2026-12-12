@@ -49,7 +49,16 @@
     },
     {
       "id": "ca.profession", "type": "text",
-      "text": "Qual é a sua profissão ou ocupação, atual ou mais recente? Não precisa citar empresa."
+      "text": "Qual é a sua profissão ou o seu cargo, atual ou mais recente? Não precisa citar empresa."
+    },
+    {
+      "id": "ca.trade", "type": "single", "required": true,
+      "text": "Trabalhar é diferente de ter profissão. Você tem um ofício que consegue levar para qualquer lugar, como cabeleireiro, técnico, eletricista, enfermeiro ou programador?",
+      "options": [
+        { "value": "yes", "label": "Sim, tenho uma profissão ou um ofício" },
+        { "value": "learning", "label": "Ainda não, mas estou me formando em um" },
+        { "value": "no", "label": "Não: minhas funções se aprendem no próprio serviço, como atendimento ou serviço de mesa" }
+      ]
     },
     {
       "id": "ca.field", "type": "single", "required": true,
@@ -82,7 +91,8 @@
       "showIf": { "q": "ca.situation", "in": ["working", "both"] },
       "text": "Qual é o seu vínculo de trabalho?",
       "options": [
-        { "value": "clt", "label": "Carteira assinada" },
+        { "value": "clt", "label": "Carteira assinada (CLT) sem prazo para acabar" },
+        { "value": "contract", "label": "Contrato temporário ou por prazo determinado" },
         { "value": "public", "label": "Servidor público" },
         { "value": "self", "label": "Autônomo ou pessoa jurídica" },
         { "value": "business", "label": "Negócio próprio" },
@@ -133,6 +143,28 @@
       ]
     },
     {
+      "id": "ca.family_relation", "type": "single", "required": true,
+      "showIf": {"q": "ca.housing", "eq": "family"},
+      "text": "Como seus pais ou familiares veem as suas escolhas?",
+      "options": [
+        { "value": "good", "label": "Apoiam ou respeitam" },
+        { "value": "tense", "label": "Há atritos frequentes" },
+        { "value": "disapprove", "label": "Desaprovam, e isso pesa na convivência" },
+        { "value": "skip", "label": "Prefiro não responder" }
+      ]
+    },
+    {
+      "id": "ca.leave_home", "type": "single", "required": true,
+      "showIf": {"q": "ca.housing", "eq": "family"},
+      "text": "Você tem previsão de morar por conta própria?",
+      "options": [
+        { "value": "date", "label": "Sim, com prazo" },
+        { "value": "intention", "label": "Quero, mas sem prazo" },
+        { "value": "none", "label": "Não tenho nenhuma expectativa" },
+        { "value": "stay", "label": "Prefiro continuar morando com a família" }
+      ]
+    },
+    {
       "id": "ca.vehicle", "type": "single", "required": true,
       "text": "Você tem carro ou moto?",
       "options": [
@@ -163,7 +195,7 @@
     },
     {
       "id": "ca.pension", "type": "single", "required": true,
-      "showIf": {"any": [{"q": "ca.bond", "in": ["self", "business", "intern", "informal"]}, {"q": "ca.situation", "in": ["studying", "searching", "away"]}]},
+      "showIf": {"any": [{"q": "ca.bond", "in": ["contract", "self", "business", "intern", "informal"]}, {"q": "ca.situation", "in": ["studying", "searching", "away"]}]},
       "text": "Você contribui para a previdência (INSS ou outro plano)?",
       "options": [
         {"value": "yes", "label": "Sim"},
@@ -303,6 +335,26 @@
       ]
     },
     {
+      "id": "ca.screen", "type": "single", "required": true,
+      "text": "Num dia comum, quanto tempo vai para jogos online, séries ou vídeos?",
+      "options": [
+        { "value": 0, "label": "Menos de 1 hora" },
+        { "value": 1, "label": "De 1 a 2 horas" },
+        { "value": 2, "label": "De 2 a 4 horas" },
+        { "value": 3, "label": "Mais de 4 horas" }
+      ]
+    },
+    {
+      "id": "ca.screen_excess", "type": "single", "required": true,
+      "showIf": { "q": "ca.screen", "gte": 2 },
+      "text": "Para você, isso é mais do que deveria?",
+      "options": [
+        { "value": "yes", "label": "Sim" },
+        { "value": "some", "label": "Às vezes passa do ponto" },
+        { "value": "no", "label": "Não, é um descanso que cabe na minha rotina" }
+      ]
+    },
+    {
       "id": "ca.risk", "type": "single", "required": true,
       "text": "Para chegar onde quer no trabalho, que risco você aceita?",
       "options": [
@@ -333,6 +385,7 @@
       { "id": "location", "label": "Localização", "needs": ["ca.location", "ca.mobility", "ca.mode"] },
       { "id": "study", "label": "Tempo de estudo", "needs": ["ca.study", "ca.income", "ca.income_goal"] },
       { "id": "risk", "label": "Risco", "needs": ["ca.risk", "ca.income", "ca.income_min"] },
+      { "id": "trade", "label": "Profissão e vínculo", "needs": ["ca.trade", "ca.bond"], "optionalWhen": { "ca.bond": { "q": "ca.situation", "in": ["studying", "searching", "away"] } } },
       { "id": "money", "label": "Dinheiro no dia a dia", "needs": ["ca.savings", "ca.vehicle", "ca.license", "ca.installments"] }
     ],
     "sectors": {
@@ -397,6 +450,7 @@
         "id": "qualify", "label": "Formação antes do salto",
         "when": { "any": [
           { "all": [{ "q": "ca.education", "lte": 2 }, { "q": "ca.income_goal", "minus": "ca.income", "gte": 1 }] },
+          { "all": [{ "q": "ca.trade", "eq": "no" }, { "q": "ca.income_goal", "minus": "ca.income", "gte": 1 }] },
           { "all": [{ "q": "ca.income_goal", "minus": "ca.income", "gte": 2 }, { "q": "ca.study", "gte": 1 }] }
         ] },
         "basedOn": ["ca.education", "ca.study", "ca.income", "ca.income_goal"],
