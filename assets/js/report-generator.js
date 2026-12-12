@@ -2,6 +2,7 @@
 import { resolvePath } from './question-engine.js';
 import { computeIndicators, detectThemes } from './scoring-engine.js';
 import { findContradictions, resolutionStatus, RESOLUTIONS } from './decision-engine.js';
+import { analyzeCareer } from './career-engine.js';
 
 export const CONFIDENCE_LABELS = { certain: 'Certo', probable: 'Provável', hypothesis: 'Hipótese' };
 export const STATUS_LABELS = {
@@ -10,6 +11,20 @@ export const STATUS_LABELS = {
   open: 'Em aberto',
   pending: 'Ainda não investigada'
 };
+
+const DIMENSION_LABELS = {
+  tension: 'em tensão',
+  clear: 'sem conflito aparente',
+  insufficient: 'dados insuficientes'
+};
+
+export function distanceText({ bands, current, goal, deadline }) {
+  if (bands === null) return 'Sem a renda atual e a desejada, não dá para medir a distância até o objetivo.';
+  const size = bands > 0
+    ? `${bands} ${bands === 1 ? 'faixa' : 'faixas'} de renda acima da atual`
+    : 'o objetivo não está acima da sua faixa atual';
+  return `Hoje: ${current}. Objetivo: ${goal}${deadline ? `, no prazo “${deadline.toLowerCase()}”` : ''}. Distância: ${size}.`;
+}
 
 export function answerLabel(question, value) {
   if (question.options) {
@@ -59,7 +74,12 @@ export function buildReport(bank, state) {
     };
   });
 
+  const careerStarted = bank.career && answered.some((q) => q.id.startsWith('ca.'));
+  const career = careerStarted ? analyzeCareer(bank.career, bank.rules, path, answers) : null;
+  for (const item of career?.paths ?? []) item.evidence = item.sources.map(declared);
+
   return {
+    career,
     answeredCount: answered.length,
     totalCount: path.length,
     priorities,
@@ -71,6 +91,38 @@ export function buildReport(bank, state) {
   };
 }
 
+function careerMarkdown(career) {
+  const lines = ['', '## Carreira', '', distanceText(career.distance), '', '### O plano fecha?', ''];
+  for (const d of career.dimensions) {
+    const tensions = d.tensions.length ? ` (${d.tensions.join('; ')})` : '';
+    lines.push(`- ${d.label}: ${DIMENSION_LABELS[d.status]}${tensions}`);
+  }
+  lines.push('', '### Caminhos possíveis', '');
+  if (!career.paths.length) lines.push('Dados insuficientes para sugerir caminhos.');
+  for (const p of career.paths) {
+    lines.push(
+      `#### ${p.label} (${CONFIDENCE_LABELS[p.confidence]})`, '',
+      p.summary, '',
+      `- Cenário: ${p.scenario}`,
+      `- Competências: ${p.skills.join('; ')}`,
+      `- Barreiras: ${p.barriers.join('; ')}`,
+      `- Formação: ${p.training}`,
+      `- Transição: ${p.transition}`,
+      `- Riscos: ${p.risks.join('; ')}`, ''
+    );
+  }
+  if (career.sectors.length) {
+    lines.push('### Competências por setor', '');
+    for (const s of career.sectors) lines.push(`- **${s.label}**: ${s.skills.join('; ')}. ${s.training}`);
+  }
+  if (career.barriers.length) {
+    lines.push('', '### O que te trava', '');
+    for (const b of career.barriers) lines.push(`- ${b.label}: ${b.advice}`);
+  }
+  lines.push('', '### Limites desta leitura', '', ...career.limitations.map((item) => `- ${item}`));
+  return lines;
+}
+
 export function toMarkdown(report) {
   const lines = ['# Projeto Espelho — meu relatório', ''];
   lines.push(`Perguntas respondidas: ${report.answeredCount} de ${report.totalCount}.`, '');
@@ -79,7 +131,7 @@ export function toMarkdown(report) {
     report.priorities.forEach((p, i) => lines.push(`${i + 1}. ${p}`));
     lines.push('');
   }
-  lines.push('## Indicadores', '');
+  if (report.indicators.length) lines.push('## Indicadores', '');
   for (const i of report.indicators) {
     lines.push(i.score === null
       ? `- ${i.label}: dados insuficientes`
@@ -99,6 +151,7 @@ export function toMarkdown(report) {
       if (c.note) lines.push(`  - Sua anotação: ${c.note}`);
     }
   }
+  if (report.career) lines.push(...careerMarkdown(report.career));
   if (report.words.length) {
     lines.push('', '## Nas suas palavras', '');
     for (const w of report.words) lines.push(`- ${w.question} — ${w.answer}`);

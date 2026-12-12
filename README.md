@@ -10,15 +10,16 @@ Aplicação web estática de autoconhecimento. As perguntas mudam conforme as re
 | --- | --- |
 | ![Pergunta](docs/img/pergunta.png) | ![Relatório](docs/img/relatorio.png) |
 
-## O que o MVP faz
+## O que já faz
 
-- Questionário adaptativo com os módulos **Identidade** e **Sonhos e propósito**.
+- Questionário adaptativo com os módulos **Identidade**, **Sonhos e propósito** e **Carreira**.
 - Detector de contradições, com investigação antes do relatório.
 - Indicadores por dimensão com nível de confiança (Certo, Provável, Hipótese) ou "dados insuficientes".
 - Hipóteses de aspiração com as evidências usadas e opção de contestar.
+- Carreira: coerência entre formação, experiência, renda, setor, localização, estudo e risco, com caminhos possíveis, competências e limites.
 - Salvamento local opcional, exportação em Markdown e JSON, apagar tudo.
 
-Carreira, relacionamentos, compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
+Relacionamentos, compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
 
 ## Privacidade
 
@@ -36,7 +37,7 @@ npm test    # motores e integridade das perguntas
 ## Estrutura
 
 ```
-assets/js/    motores (perguntas, decisão, pontuação, relatório, armazenamento) e interface
+assets/js/    motores (perguntas, decisão, pontuação, carreira, relatório, armazenamento) e interface
 assets/data/  perguntas e regras em JSON
 tests/        testes com o executor nativo do Node
 docs/         especificação e plano

@@ -41,24 +41,24 @@ Itens concluídos ficam riscados.
   - ~~Repositório público~~
   - ~~README com capturas de tela~~
 
-## Etapa 3 — Carreira
+## ~~Etapa 3 — Carreira~~
 
-- Carreira: questionário da situação atual ([#10](https://github.com/nilberthsouza/projeto-espelho/issues/10))
-  - Escolaridade, formação e curso
-  - Profissão, experiência, renda e vínculo
-  - Região
-- Carreira: ambições financeiras e preferências ([#11](https://github.com/nilberthsouza/projeto-espelho/issues/11))
-  - Renda desejada, mínima e prazo
-  - Setores, modalidade e natureza do trabalho
-  - Interesses pessoais
-- Carreira: motor de coerência profissional ([#12](https://github.com/nilberthsouza/projeto-espelho/issues/12))
-  - Comparar formação, renda, setor, localização, estudo e risco
-  - Distância entre situação atual e objetivo
-  - Testes de regras combinadas e dados ausentes
-- Carreira: caminhos e recomendações no relatório ([#13](https://github.com/nilberthsouza/projeto-espelho/issues/13))
-  - Caminhos alternativos e competências
-  - Barreiras, transição e riscos
-  - Confiança e limitações
+- ~~Carreira: questionário da situação atual~~ ([#10](https://github.com/nilberthsouza/projeto-espelho/issues/10))
+  - ~~Escolaridade, formação e curso~~
+  - ~~Profissão, experiência, renda e vínculo~~
+  - ~~Região~~
+- ~~Carreira: ambições financeiras e preferências~~ ([#11](https://github.com/nilberthsouza/projeto-espelho/issues/11))
+  - ~~Renda desejada, mínima e prazo~~
+  - ~~Setores, modalidade e natureza do trabalho~~
+  - ~~Interesses pessoais~~
+- ~~Carreira: motor de coerência profissional~~ ([#12](https://github.com/nilberthsouza/projeto-espelho/issues/12))
+  - ~~Comparar formação, renda, setor, localização, estudo e risco~~
+  - ~~Distância entre situação atual e objetivo~~
+  - ~~Testes de regras combinadas e dados ausentes~~
+- ~~Carreira: caminhos e recomendações no relatório~~ ([#13](https://github.com/nilberthsouza/projeto-espelho/issues/13))
+  - ~~Caminhos alternativos e competências~~
+  - ~~Barreiras, transição e riscos~~
+  - ~~Confiança e limitações~~
 
 ## Etapa 4 — Relacionamentos
 

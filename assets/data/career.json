@@ -1,0 +1,374 @@
+{
+  "id": "career",
+  "title": "Carreira",
+  "description": "Onde você está, onde quer chegar e se o plano fecha.",
+  "indicators": {},
+  "questions": [
+    {
+      "id": "ca.situation", "type": "single", "required": true,
+      "text": "Qual é a sua situação hoje?",
+      "options": [
+        { "value": "working", "label": "Trabalhando" },
+        { "value": "both", "label": "Trabalhando e estudando" },
+        { "value": "studying", "label": "Estudando, sem trabalhar" },
+        { "value": "searching", "label": "Procurando trabalho" },
+        { "value": "away", "label": "Fora do mercado por enquanto" }
+      ]
+    },
+    {
+      "id": "ca.education", "type": "single", "required": true,
+      "text": "Qual é a sua maior escolaridade?",
+      "options": [
+        { "value": 1, "label": "Ensino fundamental" },
+        { "value": 2, "label": "Ensino médio" },
+        { "value": 3, "label": "Curso técnico" },
+        { "value": 4, "label": "Superior em andamento ou incompleto" },
+        { "value": 5, "label": "Superior completo" },
+        { "value": 6, "label": "Pós-graduação" }
+      ]
+    },
+    {
+      "id": "ca.course_area", "type": "single", "required": true,
+      "showIf": { "q": "ca.education", "gte": 3 },
+      "text": "Em que área é essa formação?",
+      "options": [
+        { "value": "tech", "label": "Tecnologia" },
+        { "value": "health", "label": "Saúde" },
+        { "value": "business", "label": "Negócios e administração" },
+        { "value": "law", "label": "Direito" },
+        { "value": "education", "label": "Educação" },
+        { "value": "engineering", "label": "Engenharia e indústria" },
+        { "value": "arts", "label": "Comunicação, design e artes" },
+        { "value": "other", "label": "Outra" }
+      ]
+    },
+    {
+      "id": "ca.course", "type": "text",
+      "showIf": { "q": "ca.education", "gte": 3 },
+      "text": "Qual curso?"
+    },
+    {
+      "id": "ca.profession", "type": "text",
+      "text": "Qual é a sua profissão ou ocupação, atual ou mais recente? Não precisa citar empresa."
+    },
+    {
+      "id": "ca.field", "type": "single", "required": true,
+      "text": "Em que área você atua ou atuou por último?",
+      "options": [
+        { "value": "tech", "label": "Tecnologia" },
+        { "value": "health", "label": "Saúde" },
+        { "value": "business", "label": "Negócios, comércio e administração" },
+        { "value": "law", "label": "Direito" },
+        { "value": "education", "label": "Educação" },
+        { "value": "engineering", "label": "Engenharia e indústria" },
+        { "value": "arts", "label": "Comunicação, design e artes" },
+        { "value": "other", "label": "Outra" },
+        { "value": "none", "label": "Ainda não atuo em nenhuma" }
+      ]
+    },
+    {
+      "id": "ca.experience", "type": "single", "required": true,
+      "showIf": { "q": "ca.field", "neq": "none" },
+      "text": "Quanto tempo de experiência você tem nessa área?",
+      "options": [
+        { "value": 0, "label": "Menos de 1 ano" },
+        { "value": 1, "label": "De 1 a 3 anos" },
+        { "value": 3, "label": "De 3 a 7 anos" },
+        { "value": 7, "label": "Mais de 7 anos" }
+      ]
+    },
+    {
+      "id": "ca.bond", "type": "single", "required": true,
+      "showIf": { "q": "ca.situation", "in": ["working", "both"] },
+      "text": "Qual é o seu vínculo de trabalho?",
+      "options": [
+        { "value": "clt", "label": "Carteira assinada" },
+        { "value": "public", "label": "Servidor público" },
+        { "value": "self", "label": "Autônomo ou pessoa jurídica" },
+        { "value": "business", "label": "Negócio próprio" },
+        { "value": "intern", "label": "Estágio, aprendiz ou bolsa" },
+        { "value": "informal", "label": "Informal" }
+      ]
+    },
+    {
+      "id": "ca.income", "type": "single", "required": true,
+      "text": "Em que faixa está sua renda mensal hoje, em salários mínimos (SM)?",
+      "options": [
+        { "value": 0, "label": "Sem renda própria" },
+        { "value": 1, "label": "Até 2 SM" },
+        { "value": 2, "label": "De 2 a 4 SM" },
+        { "value": 3, "label": "De 4 a 8 SM" },
+        { "value": 4, "label": "De 8 a 15 SM" },
+        { "value": 5, "label": "Acima de 15 SM" }
+      ]
+    },
+    {
+      "id": "ca.location", "type": "single", "required": true,
+      "text": "Onde você mora hoje?",
+      "options": [
+        { "value": "metro", "label": "Capital ou região metropolitana" },
+        { "value": "city", "label": "Cidade média do interior" },
+        { "value": "town", "label": "Cidade pequena" },
+        { "value": "rural", "label": "Zona rural" },
+        { "value": "abroad", "label": "Fora do Brasil" }
+      ]
+    },
+    {
+      "id": "ca.mobility", "type": "single", "required": true,
+      "text": "Você se mudaria por uma oportunidade de trabalho?",
+      "options": [
+        { "value": "yes", "label": "Sim" },
+        { "value": "maybe", "label": "Talvez, se valer muito a pena" },
+        { "value": "no", "label": "Não" }
+      ]
+    },
+    {
+      "id": "ca.income_goal", "type": "single", "required": true,
+      "text": "Que renda mensal você gostaria de alcançar?",
+      "options": [
+        { "value": 1, "label": "Até 2 SM" },
+        { "value": 2, "label": "De 2 a 4 SM" },
+        { "value": 3, "label": "De 4 a 8 SM" },
+        { "value": 4, "label": "De 8 a 15 SM" },
+        { "value": 5, "label": "Acima de 15 SM" }
+      ]
+    },
+    {
+      "id": "ca.income_min", "type": "single", "required": true,
+      "text": "E qual é o mínimo de que você precisa para viver com tranquilidade?",
+      "options": [
+        { "value": 1, "label": "Até 2 SM" },
+        { "value": 2, "label": "De 2 a 4 SM" },
+        { "value": 3, "label": "De 4 a 8 SM" },
+        { "value": 4, "label": "De 8 a 15 SM" },
+        { "value": 5, "label": "Acima de 15 SM" }
+      ]
+    },
+    {
+      "id": "ca.deadline", "type": "single", "required": true,
+      "text": "Em quanto tempo você quer chegar à renda desejada?",
+      "options": [
+        { "value": 1, "label": "Até 1 ano" },
+        { "value": 3, "label": "De 1 a 3 anos" },
+        { "value": 5, "label": "De 3 a 5 anos" },
+        { "value": 10, "label": "Mais de 5 anos" }
+      ]
+    },
+    {
+      "id": "ca.move", "type": "single", "required": true,
+      "showIf": { "q": "ca.field", "neq": "none" },
+      "text": "Sobre a sua área, o que você quer?",
+      "options": [
+        { "value": "stay", "label": "Continuar e crescer onde estou" },
+        { "value": "change", "label": "Mudar de área" },
+        { "value": "unsure", "label": "Ainda não sei" }
+      ]
+    },
+    {
+      "id": "ca.sectors", "type": "multiple", "required": true, "max": 3,
+      "showIf": { "any": [{ "q": "ca.move", "eq": "change" }, { "q": "ca.field", "eq": "none" }] },
+      "text": "Em quais setores você gostaria de atuar? Escolha até três.",
+      "options": [
+        { "value": "tech", "label": "Tecnologia" },
+        { "value": "health", "label": "Saúde" },
+        { "value": "business", "label": "Negócios, comércio e administração" },
+        { "value": "law", "label": "Direito" },
+        { "value": "education", "label": "Educação" },
+        { "value": "engineering", "label": "Engenharia e indústria" },
+        { "value": "arts", "label": "Comunicação, design e artes" },
+        { "value": "other", "label": "Outro ou ainda não sei" }
+      ]
+    },
+    {
+      "id": "ca.mode", "type": "single", "required": true,
+      "text": "Qual modalidade de trabalho você prefere?",
+      "options": [
+        { "value": "remote", "label": "Remoto" },
+        { "value": "hybrid", "label": "Híbrido" },
+        { "value": "onsite", "label": "Presencial" },
+        { "value": "any", "label": "Tanto faz" }
+      ]
+    },
+    {
+      "id": "ca.nature", "type": "multiple", "required": true, "max": 2,
+      "text": "Que tipo de trabalho combina com você? Escolha até dois.",
+      "options": [
+        { "value": "analyze", "label": "Analisar e resolver problemas" },
+        { "value": "create", "label": "Criar coisas novas" },
+        { "value": "care", "label": "Cuidar e ensinar" },
+        { "value": "lead", "label": "Organizar e liderar" },
+        { "value": "sell", "label": "Negociar e vender" },
+        { "value": "hands", "label": "Construir e consertar com as mãos" }
+      ]
+    },
+    {
+      "id": "ca.interests", "type": "multiple", "required": true, "max": 3,
+      "text": "Fora do trabalho, o que mais prende o seu interesse? Escolha até três.",
+      "options": [
+        { "value": "gadgets", "label": "Tecnologia e jogos" },
+        { "value": "people", "label": "Pessoas e comportamento" },
+        { "value": "art", "label": "Arte, música e escrita" },
+        { "value": "money", "label": "Negócios e investimentos" },
+        { "value": "science", "label": "Ciência e conhecimento" },
+        { "value": "outdoors", "label": "Natureza, esporte e movimento" }
+      ]
+    },
+    {
+      "id": "ca.study", "type": "single", "required": true,
+      "text": "Quantas horas por semana você consegue dedicar a estudar, de forma realista?",
+      "options": [
+        { "value": 0, "label": "Nenhuma, por enquanto" },
+        { "value": 1, "label": "Até 5 horas" },
+        { "value": 2, "label": "De 5 a 10 horas" },
+        { "value": 3, "label": "Mais de 10 horas" }
+      ]
+    },
+    {
+      "id": "ca.risk", "type": "single", "required": true,
+      "text": "Para chegar onde quer no trabalho, que risco você aceita?",
+      "options": [
+        { "value": "low", "label": "Só troco quando o próximo passo estiver garantido" },
+        { "value": "medium", "label": "Aceito ganhar menos por um tempo" },
+        { "value": "high", "label": "Largo o que tenho e aposto" }
+      ]
+    },
+    {
+      "id": "ca.barriers", "type": "multiple", "required": true, "max": 3,
+      "text": "O que hoje mais te trava? Escolha até três.",
+      "options": [
+        { "value": "money", "label": "Dinheiro", "advice": "Separe o que exige pagamento do que dá para começar de graça, e defina quanto de reserva precisa antes de mexer na renda." },
+        { "value": "time", "label": "Tempo", "advice": "Reserve um bloco fixo e pequeno na semana. Constância pesa mais que volume." },
+        { "value": "knowledge", "label": "Falta de conhecimento ou diploma", "advice": "Leia vagas reais do que você quer e anote os requisitos que se repetem. Estude primeiro esses." },
+        { "value": "contacts", "label": "Falta de contatos", "advice": "Converse com duas ou três pessoas que já fazem o que você quer fazer." },
+        { "value": "confidence", "label": "Insegurança", "advice": "Faça um teste pequeno e reversível antes da decisão grande." },
+        { "value": "unclear", "label": "Não saber o que quero", "advice": "Experimente antes de decidir: um curso curto ou um projeto de fim de semana vale mais que meses pensando." }
+      ]
+    }
+  ],
+  "career": {
+    "dimensions": [
+      { "id": "education", "label": "Formação", "needs": ["ca.education"] },
+      { "id": "experience", "label": "Experiência", "needs": ["ca.experience", "ca.income", "ca.income_goal", "ca.deadline"] },
+      { "id": "income", "label": "Renda e prazo", "needs": ["ca.income", "ca.income_goal", "ca.income_min", "ca.deadline"] },
+      { "id": "sector", "label": "Setor e modalidade", "needs": ["ca.field", "ca.mode"] },
+      { "id": "location", "label": "Localização", "needs": ["ca.location", "ca.mobility", "ca.mode"] },
+      { "id": "study", "label": "Tempo de estudo", "needs": ["ca.study", "ca.income", "ca.income_goal"] },
+      { "id": "risk", "label": "Risco", "needs": ["ca.risk", "ca.income", "ca.income_min"] }
+    ],
+    "sectors": {
+      "tech": { "label": "Tecnologia", "skills": ["Lógica e programação ou análise de dados", "Inglês para leitura técnica", "Portfólio com projetos próprios"], "training": "Técnico, tecnólogo, graduação ou estudo autodidata com portfólio." },
+      "health": { "label": "Saúde", "skills": ["Atendimento a pessoas", "Rigor com protocolos", "Registro profissional quando exigido"], "training": "Profissões regulamentadas exigem curso técnico ou superior reconhecido e registro no conselho." },
+      "business": { "label": "Negócios, comércio e administração", "skills": ["Planilhas e indicadores", "Negociação", "Comunicação escrita"], "training": "Cursos curtos, tecnólogo ou graduação, conforme a função." },
+      "law": { "label": "Direito", "skills": ["Leitura e escrita jurídica", "Argumentação", "Atenção a prazos"], "training": "Advocacia e carreiras jurídicas exigem bacharelado; há funções de apoio sem ele." },
+      "education": { "label": "Educação", "skills": ["Didática", "Planejamento de aulas", "Escuta"], "training": "Licenciatura para escolas; cursos livres e treinamentos aceitam outros percursos." },
+      "engineering": { "label": "Engenharia e indústria", "skills": ["Matemática aplicada", "Desenho e normas técnicas", "Segurança do trabalho"], "training": "Técnico ou graduação; assinar projetos exige registro no conselho." },
+      "arts": { "label": "Comunicação, design e artes", "skills": ["Portfólio", "Ferramentas do ofício", "Saber apresentar e precificar o que faz"], "training": "Cursos livres ou graduação; o portfólio costuma pesar mais que o diploma." }
+    },
+    "paths": [
+      {
+        "id": "grow", "label": "Crescer na área atual",
+        "when": { "q": "ca.move", "eq": "stay" },
+        "basedOn": ["ca.move", "ca.field", "ca.experience", "ca.education"],
+        "summary": "Usar a experiência que você já tem para subir de responsabilidade ou se especializar.",
+        "skills": ["Especialização em um problema que poucos resolvem", "Mostrar resultados com números", "Liderança ou mentoria"],
+        "barriers": ["Teto de cargo onde você está", "Depender de vaga aberta acima"],
+        "training": "Especialização ou certificação voltada à função seguinte.",
+        "transition": "Descubra o que a função seguinte exige e assuma uma parte disso antes de pedir a promoção.",
+        "risks": ["Esperar reconhecimento sem pedir", "Ficar especialista demais em um único empregador"],
+        "scenario": "Se você documentar resultados por seis meses, terá base concreta para negociar, ali ou em outro lugar."
+      },
+      {
+        "id": "transition", "label": "Transição gradual de área",
+        "when": { "q": "ca.move", "eq": "change" },
+        "basedOn": ["ca.move", "ca.sectors", "ca.study", "ca.risk"],
+        "summary": "Construir a nova área em paralelo, sem cortar a renda atual de uma vez.",
+        "skills": ["Fundamentos do setor desejado", "Um projeto que prove capacidade", "Traduzir sua experiência anterior para a nova área"],
+        "barriers": ["Recomeçar em nível júnior", "Conciliar estudo e trabalho"],
+        "training": "Comece por um curso curto para testar o interesse antes de investir em formação longa.",
+        "transition": "Teste, estude, monte um projeto e só então procure a primeira oportunidade, de preferência uma que aproveite o que você já sabe.",
+        "risks": ["Queda temporária de renda", "Descobrir que o dia a dia não é o imaginado"],
+        "scenario": "Se você mantiver as horas de estudo declaradas por um ano, poderá avaliar a mudança com um projeto na mão, e não só com expectativa."
+      },
+      {
+        "id": "entry", "label": "Primeira entrada no mercado",
+        "when": { "q": "ca.field", "eq": "none" },
+        "basedOn": ["ca.field", "ca.sectors", "ca.education", "ca.study"],
+        "summary": "Conseguir a primeira experiência, mesmo que ainda não seja a ideal.",
+        "skills": ["Comunicação e pontualidade", "Fundamentos do setor escolhido", "Currículo com projetos, voluntariado ou trabalhos de curso"],
+        "barriers": ["Vagas que pedem experiência", "Salário inicial baixo"],
+        "training": "Técnico, aprendizagem ou estágio costumam abrir a primeira porta.",
+        "transition": "Procure estágio, aprendizagem, programas de entrada ou pequenos trabalhos na área.",
+        "risks": ["Aceitar qualquer coisa e se afastar do setor desejado"],
+        "scenario": "Se o primeiro trabalho for próximo do setor desejado, ele conta como experiência na etapa seguinte."
+      },
+      {
+        "id": "explore", "label": "Explorar antes de decidir",
+        "when": { "q": "ca.move", "eq": "unsure" },
+        "basedOn": ["ca.move", "ca.nature", "ca.interests"],
+        "summary": "Fazer experimentos baratos antes de escolher uma direção.",
+        "skills": ["Observar o que dá energia e o que cansa", "Conversar com quem está na área"],
+        "barriers": ["Esperar certeza antes de agir"],
+        "training": "Cursos curtos e gratuitos, um tema de cada vez.",
+        "transition": "Escolha duas hipóteses e dê um mês a cada uma, com um pequeno projeto.",
+        "risks": ["Colecionar cursos sem testar o trabalho de verdade"],
+        "scenario": "Se você testar duas áreas em dois meses, a próxima decisão terá evidência, não só impressão."
+      },
+      {
+        "id": "qualify", "label": "Formação antes do salto",
+        "when": { "any": [
+          { "q": "ca.education", "lte": 2 },
+          { "all": [{ "q": "ca.income_goal", "minus": "ca.income", "gte": 2 }, { "q": "ca.study", "gte": 1 }] }
+        ] },
+        "basedOn": ["ca.education", "ca.study", "ca.income", "ca.income_goal"],
+        "summary": "Elevar a qualificação para alcançar faixas que a situação atual dificilmente alcança.",
+        "skills": ["Rotina de estudo", "Aplicar o que aprende em algo visível"],
+        "barriers": ["Custo e duração do curso", "Cansaço de estudar e trabalhar"],
+        "training": "Compare técnico, tecnólogo e graduação pelo tempo até a primeira vaga, não só pelo título.",
+        "transition": "Escolha o curso a partir de vagas reais que você gostaria de ocupar.",
+        "risks": ["Pagar um curso que o mercado local não valoriza", "Abandonar no meio"],
+        "scenario": "Se você concluir uma formação de dois anos, o conjunto de vagas possíveis muda; a renda não é garantida."
+      },
+      {
+        "id": "independent", "label": "Trabalho autônomo ou negócio próprio",
+        "when": { "any": [{ "q": "ca.bond", "in": ["self", "business"] }, { "q": "ca.risk", "eq": "high" }] },
+        "basedOn": ["ca.risk", "ca.bond", "ca.nature"],
+        "summary": "Vender diretamente o que você sabe fazer.",
+        "skills": ["Vender e precificar", "Controle de caixa", "Encontrar e manter clientes"],
+        "barriers": ["Renda irregular", "Sem férias ou benefícios garantidos"],
+        "training": "Gestão básica, além do ofício em si.",
+        "transition": "Consiga os primeiros clientes em paralelo antes de depender só deles.",
+        "risks": ["Ficar sem reserva", "Depender de um único cliente"],
+        "scenario": "Se três clientes pagarem com regularidade por alguns meses, a aposta deixa de ser só uma ideia."
+      },
+      {
+        "id": "public", "label": "Concurso público",
+        "when": { "all": [{ "q": "ca.risk", "eq": "low" }, { "q": "ca.education", "gte": 2 }] },
+        "basedOn": ["ca.risk", "ca.education", "ca.study"],
+        "summary": "Trocar velocidade por previsibilidade.",
+        "skills": ["Estudo dirigido por edital", "Resolução de provas", "Persistência de longo prazo"],
+        "barriers": ["Concorrência alta", "Editais sem data certa"],
+        "training": "Estudo por conta própria ou curso preparatório, conforme o edital.",
+        "transition": "Escolha uma família de cargos e estude mantendo a renda atual.",
+        "risks": ["Anos de preparação sem aprovação"],
+        "scenario": "Se você estudar para uma única família de cargos, o esforço se acumula entre editais."
+      },
+      {
+        "id": "remote", "label": "Trabalho remoto",
+        "when": { "q": "ca.mode", "eq": "remote" },
+        "basedOn": ["ca.mode", "ca.location", "ca.field"],
+        "summary": "Acessar vagas fora da sua cidade.",
+        "skills": ["Comunicação escrita", "Organização sem supervisão", "Idiomas, se buscar vagas de fora"],
+        "barriers": ["Concorrência de qualquer lugar", "Nem toda função permite"],
+        "training": "Priorize o que gera trabalho entregável a distância.",
+        "transition": "Negocie dias remotos onde está ou monte um portfólio para vagas remotas.",
+        "risks": ["Isolamento", "Vínculos mais frágeis"],
+        "scenario": "Se seu trabalho puder ser entregue a distância, o lugar onde você mora pesa menos."
+      }
+    ],
+    "limitations": [
+      "Os caminhos vêm de regras simples sobre o que você declarou. Nenhum dado de mercado, salário ou vaga foi consultado.",
+      "As faixas de renda são aproximadas e o custo de vida varia muito de um lugar para outro.",
+      "Os cenários são condicionais, não previsões. Confirme requisitos legais e editais na fonte oficial."
+    ]
+  }
+}

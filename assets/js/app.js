@@ -1,10 +1,10 @@
 // Interface e navegação. Toda regra de negócio está nos motores.
 import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
 import { findContradictions, RESOLUTIONS } from './decision-engine.js';
-import { buildReport, toMarkdown, CONFIDENCE_LABELS, STATUS_LABELS } from './report-generator.js';
+import { buildReport, toMarkdown, distanceText, CONFIDENCE_LABELS, STATUS_LABELS } from './report-generator.js';
 import { createStorage, emptyState } from './storage-manager.js';
 
-const MODULES = ['identity', 'dreams'];
+const MODULES = ['identity', 'dreams', 'career'];
 const main = document.getElementById('conteudo');
 
 function localBackend() {
@@ -45,6 +45,7 @@ function bank() {
     questions: chosen.flatMap((m) => m.questions),
     indicators: Object.assign({}, ...chosen.map((m) => m.indicators)),
     themes: Object.assign({}, ...chosen.map((m) => m.themes)),
+    career: chosen.find((m) => m.career)?.career,
     rules
   };
 }
@@ -286,6 +287,47 @@ const evidenceList = (evidence) => h('details', {},
   h('summary', {}, 'Por que isso apareceu'),
   h('ul', {}, evidence.map((e) => h('li', {}, e.question, ' ', h('strong', {}, e.answer)))));
 
+const DIMENSION_BADGES = {
+  tension: ['Em tensão', 'warn'],
+  clear: ['Sem conflito aparente', 'probable'],
+  insufficient: ['Dados insuficientes', 'muted']
+};
+
+const listBlock = (title, items) => [h('h4', {}, title), h('ul', {}, items.map((item) => h('li', {}, item)))];
+
+function careerSection(career) {
+  return h('section', {},
+    h('h2', {}, 'Carreira'),
+    h('p', {}, distanceText(career.distance)),
+    h('h3', {}, 'O plano fecha?'),
+    h('ul', { className: 'indicators' }, career.dimensions.map((d) => h('li', { className: 'indicator' },
+      h('div', { className: 'indicator-head' }, h('span', {}, d.label), badge(...DIMENSION_BADGES[d.status])),
+      d.tensions.length ? h('small', {}, d.tensions.join(' · ')) : null))),
+    h('h3', {}, 'Caminhos possíveis'),
+    career.paths.length
+      ? career.paths.map((path) => h('article', { className: 'card' },
+        h('h3', {}, path.label, ' ', badge(CONFIDENCE_LABELS[path.confidence], path.confidence)),
+        h('p', {}, path.summary),
+        h('p', {}, h('strong', {}, 'Cenário: '), path.scenario),
+        h('details', {},
+          h('summary', {}, 'Competências, barreiras, transição e riscos'),
+          listBlock('Competências', path.skills),
+          listBlock('Barreiras', path.barriers),
+          h('h4', {}, 'Formação'), h('p', {}, path.training),
+          h('h4', {}, 'Como fazer a transição'), h('p', {}, path.transition),
+          listBlock('Riscos', path.risks)),
+        evidenceList(path.evidence)))
+      : h('p', {}, 'Dados insuficientes para sugerir caminhos. Responda mais perguntas de carreira.'),
+    career.sectors.length ? [h('h3', {}, 'Competências por setor'), ...career.sectors.map((s) => h('article', { className: 'card' },
+      h('h3', {}, s.label),
+      h('ul', {}, s.skills.map((skill) => h('li', {}, skill))),
+      h('p', {}, s.training)))] : null,
+    career.barriers.length ? [h('h3', {}, 'O que você disse que te trava'),
+      h('ul', {}, career.barriers.map((b) => h('li', {}, h('strong', {}, `${b.label}: `), b.advice)))] : null,
+    h('h3', {}, 'Limites desta leitura'),
+    h('ul', {}, career.limitations.map((item) => h('li', {}, item))));
+}
+
 function report() {
   const data = buildReport(bank(), state);
   if (!data.answeredCount) {
@@ -334,14 +376,16 @@ function report() {
         c.note ? h('p', { className: 'quote' }, c.note) : null,
         evidenceList(c.evidence))),
       button('Revisar contradições', () => go('contradicoes'))) : null,
-    h('section', {}, h('h2', {}, 'Indicadores'), h('ul', { className: 'indicators' }, data.indicators.map(indicator))),
+    data.career ? careerSection(data.career) : null,
+    data.indicators.length ? h('section', {}, h('h2', {}, 'Indicadores'), h('ul', { className: 'indicators' }, data.indicators.map(indicator))) : null,
     data.words.length ? h('section', {},
       h('h2', {}, 'Nas suas palavras'),
       data.words.map((w) => h('article', { className: 'card' }, h('h3', {}, w.question), h('p', { className: 'quote' }, w.answer)))) : null,
     h('div', { className: 'actions' },
       button('Exportar relatório (.md)', () => download('espelho-relatorio.md', toMarkdown(data), 'text/markdown'), 'primary'),
       button('Exportar respostas (.json)', exportData),
-      button('Rever respostas', () => { state.index = 0; go('perguntas'); }))
+      button('Rever respostas', () => { state.index = 0; go('perguntas'); }),
+      button('Escolher módulos', () => go('modulos')))
   ];
 }
 

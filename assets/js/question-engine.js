@@ -17,8 +17,14 @@ export function evaluate(condition, answers) {
   if (condition.all) return condition.all.every((c) => evaluate(c, answers));
   if (condition.any) return condition.any.some((c) => evaluate(c, answers));
 
-  const value = answers[condition.q];
+  let value = answers[condition.q];
   if (!isAnswered(value)) return false;
+  // "minus" compara a distância entre duas respostas numéricas.
+  if (condition.minus) {
+    const other = answers[condition.minus];
+    if (typeof value !== 'number' || typeof other !== 'number') return false;
+    value -= other;
+  }
   if ('eq' in condition) return value === condition.eq;
   if ('neq' in condition) return value !== condition.neq;
   if ('in' in condition) return condition.in.includes(value);
@@ -115,6 +121,9 @@ export function checkCondition(condition, known, owner, errors) {
     if (!target) {
       errors.push(`${owner}: condição usa pergunta inexistente ou posterior "${leaf.q}"`);
       continue;
+    }
+    if (leaf.minus && !known.has(leaf.minus)) {
+      errors.push(`${owner}: condição usa pergunta inexistente ou posterior "${leaf.minus}"`);
     }
     const operator = OPERATORS.find((op) => op in leaf);
     if (!operator) errors.push(`${owner}: condição sem operador`);

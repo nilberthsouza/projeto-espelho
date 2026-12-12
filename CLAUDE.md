@@ -9,8 +9,9 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 - Project: https://github.com/users/nilberthsouza/projects/5
 
 ## Última tarefa
-2026-12-12: MVP (Etapas 1 e 2) publicado, com testes, milestones, issues e Project no GitHub.
-Próximo: Etapa 3 (Carreira).
+2026-12-12: Etapa 3 (Carreira) implementada e testada, commit local em `main`.
+Falta publicar (`git push`), fechar as issues #10–#13 e movê-las para Done no Project.
+Próximo: Etapa 4 (Relacionamentos).
 
 ## Comandos
 - `npm start` (http://localhost:4173) e `npm test`

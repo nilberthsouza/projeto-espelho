@@ -6,7 +6,7 @@ export const emptyState = () => ({
   version: 1,
   save: false,
   consent: false,
-  modules: ['identity', 'dreams'],
+  modules: ['identity', 'dreams', 'career'],
   answers: {},
   resolutions: {},
   feedback: {},

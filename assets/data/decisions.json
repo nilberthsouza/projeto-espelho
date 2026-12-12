@@ -40,6 +40,69 @@
       "when": { "all": [{ "q": "id.venture", "eq": "yes" }, { "q": "id.runway", "eq": "none" }] },
       "evidence": ["id.venture", "id.runway"],
       "question": "Você aceitaria três anos de incerteza, mas hoje se manteria por menos de três meses. De onde viria o fôlego?"
+    },
+    {
+      "id": "career-minimum-above-goal", "priority": 2, "dimension": "income",
+      "title": "Mínimo e objetivo",
+      "when": {"q": "ca.income_min", "minus": "ca.income_goal", "gte": 1},
+      "evidence": ["ca.income_min", "ca.income_goal"],
+      "question": "O mínimo que você declarou é maior que a renda que gostaria de alcançar. Qual dos dois números representa melhor o que você quer?"
+    },
+    {
+      "id": "career-goal-deadline", "priority": 3, "dimension": "income",
+      "title": "Objetivo e prazo",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.deadline", "lte": 1}]},
+      "evidence": ["ca.income", "ca.income_goal", "ca.deadline"],
+      "question": "Você quer subir pelo menos duas faixas de renda em até um ano. O que faria isso acontecer nesse prazo, e o que muda se levar três?"
+    },
+    {
+      "id": "career-goal-experience", "priority": 2, "dimension": "experience",
+      "title": "Objetivo e experiência",
+      "when": {"all": [{"q": "ca.experience", "lte": 0}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.deadline", "lte": 3}]},
+      "evidence": ["ca.experience", "ca.income", "ca.income_goal", "ca.deadline"],
+      "question": "Você está começando na área e quer um salto grande em até três anos. Que experiência precisa acumular no caminho?"
+    },
+    {
+      "id": "career-goal-without-study", "priority": 3, "dimension": "study",
+      "title": "Objetivo e estudo",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.study", "eq": 0}]},
+      "evidence": ["ca.income", "ca.income_goal", "ca.study"],
+      "question": "Você quer uma renda bem maior, mas hoje não tem horas para estudar. Por onde viria essa mudança?"
+    },
+    {
+      "id": "career-regulated-degree", "priority": 3, "dimension": "education",
+      "title": "Setor e formação exigida",
+      "when": {"any": [{"all": [{"q": "ca.sectors", "includes": "health"}, {"q": "ca.education", "lte": 2}]}, {"all": [{"q": "ca.sectors", "includes": "law"}, {"q": "ca.education", "lte": 4}]}, {"all": [{"q": "ca.sectors", "includes": "engineering"}, {"q": "ca.education", "lte": 2}]}]},
+      "evidence": ["ca.sectors", "ca.education"],
+      "question": "Um dos setores que você escolheu costuma exigir formação específica para boa parte das funções. Você está disposto a fazê-la, ou busca uma função de apoio?"
+    },
+    {
+      "id": "career-remote-onsite-field", "priority": 2, "dimension": "sector",
+      "title": "Trabalho remoto e tipo de atividade",
+      "when": {"all": [{"q": "ca.mode", "eq": "remote"}, {"any": [{"q": "ca.sectors", "includes": "health"}, {"q": "ca.nature", "includes": "hands"}]}]},
+      "evidence": ["ca.mode", "ca.sectors", "ca.nature"],
+      "question": "Você prefere trabalhar remotamente, mas parte do que escolheu costuma exigir presença. O que pesa mais?"
+    },
+    {
+      "id": "career-location-limits", "priority": 2, "dimension": "location",
+      "title": "Lugar e oportunidades",
+      "when": {"all": [{"q": "ca.location", "in": ["town", "rural"]}, {"q": "ca.mobility", "eq": "no"}, {"q": "ca.mode", "in": ["onsite", "hybrid"]}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}]},
+      "evidence": ["ca.location", "ca.mobility", "ca.mode", "ca.income_goal"],
+      "question": "Você quer crescer bastante em renda, sem se mudar e com trabalho presencial em um lugar pequeno. Há esse tipo de oportunidade perto de você?"
+    },
+    {
+      "id": "career-change-without-risk", "priority": 2, "dimension": "risk",
+      "title": "Mudança e segurança",
+      "when": {"all": [{"q": "ca.move", "eq": "change"}, {"q": "ca.risk", "eq": "low"}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 1}]},
+      "evidence": ["ca.move", "ca.risk", "ca.income_goal"],
+      "question": "Mudar de área costuma envolver recomeçar e você só quer trocar com o próximo passo garantido. Que garantia seria suficiente?"
+    },
+    {
+      "id": "career-risk-below-minimum", "priority": 3, "dimension": "risk",
+      "title": "Aposta e necessidade",
+      "when": {"all": [{"q": "ca.risk", "eq": "high"}, {"q": "ca.income_min", "minus": "ca.income", "gte": 1}]},
+      "evidence": ["ca.risk", "ca.income", "ca.income_min"],
+      "question": "Sua renda hoje está abaixo do mínimo que você declarou, e você aceitaria apostar tudo. O que sustenta você se a aposta demorar?"
     }
   ]
 }
