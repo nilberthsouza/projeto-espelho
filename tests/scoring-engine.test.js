@@ -36,10 +36,10 @@ test('resultados ficam entre 0 e 100', () => {
   assert.equal(b.score, 0);
 });
 
-test('um tema só vira hipótese com sinais em duas perguntas', () => {
+test('um tema só vira hipótese com sinais em três perguntas', () => {
   const themes = { t: { label: 'T' } };
   const make = (id) => ({ id, type: 'multiple', options: [{ value: 'v', themes: ['t'] }] });
-  const questions = [make('x'), make('y')];
-  assert.equal(detectThemes(themes, questions, { x: ['v'] }).length, 0);
-  assert.equal(detectThemes(themes, questions, { x: ['v'], y: ['v'] }).length, 1);
+  const questions = [make('x'), make('y'), make('z')];
+  assert.equal(detectThemes(themes, questions, { x: ['v'], y: ['v'] }).length, 0);
+  assert.equal(detectThemes(themes, questions, { x: ['v'], y: ['v'], z: ['v'] }).length, 1);
 });

@@ -1,0 +1,98 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { resolvePath, validateAnswer } from '../assets/js/question-engine.js';
+import { buildReport, toMarkdown } from '../assets/js/report-generator.js';
+import { decodeProfile, encodeProfile, fullProfile } from '../assets/js/profile-encoder.js';
+import { loadBank, loadCompatibility } from './helpers.js';
+import { personas } from './personas.js';
+
+const bank = loadBank();
+const compatibility = loadCompatibility();
+const person = (name) => personas.find((p) => p.name.startsWith(name));
+const reportOf = (name) => buildReport(bank, { answers: person(name).answers });
+const conflicts = (name) => reportOf(name).contradictions.map((c) => c.id);
+const profileOf = (name) => fullProfile(compatibility, bank, person(name).answers);
+
+test('cada persona responde tudo o que lhe é perguntado', () => {
+  for (const { name, answers } of personas) {
+    for (const question of resolvePath(bank.questions, answers).path) {
+      assert.ok(question.id in answers, `${name}: sem resposta para ${question.id}`);
+      assert.ok(validateAnswer(question, answers[question.id]), `${name}: ${question.id}`);
+    }
+  }
+});
+
+test('quem não busca renda maior não recebe prazo nem formação "antes do salto"', () => {
+  const shown = resolvePath(bank.questions, person('Fábio').answers).path.map((q) => q.id);
+  assert.ok(!shown.includes('ca.deadline'));
+  const { career } = reportOf('Fábio');
+  assert.ok(!career.paths.some((p) => p.id === 'qualify'));
+  assert.ok(career.dimensions.every((d) => d.status === 'clear'));
+});
+
+test('quem nunca atuou tem a experiência avaliada', () => {
+  assert.equal(reportOf('Ana').career.dimensions.find((d) => d.id === 'experience').status, 'tension');
+  const modest = { ...person('Ana').answers, 'ca.income_goal': 1 };
+  assert.equal(buildReport(bank, { answers: modest }).career.dimensions.find((d) => d.id === 'experience').status, 'clear');
+});
+
+test('dois sinais soltos não viram hipótese', () => {
+  for (const { name } of personas) {
+    for (const h of reportOf(name.split(',')[0]).hypotheses) assert.ok(h.evidence.length >= 3, `${name}: ${h.id}`);
+  }
+});
+
+test('o casal vê o que ainda não conversou, sem sugestão de término', () => {
+  const found = conflicts('Gabriela');
+  for (const id of ['couple-abroad-unspoken', 'couple-abroad-education', 'couple-abroad-language', 'couple-move', 'couple-plans', 'couple-children']) {
+    assert.ok(found.includes(id), id);
+  }
+  const markdown = toMarkdown(reportOf('Gabriela'));
+  assert.match(markdown, /## Diferenças no relacionamento que vale conversar/);
+  assert.match(markdown, /Nenhum deles, sozinho, é motivo para terminar/);
+  const questions = bank.rules.filter((r) => r.id.startsWith('couple-')).map((r) => r.question).join(' ');
+  assert.doesNotMatch(questions, /termine|término|separação|separar-se/i);
+});
+
+test('escolaridade da outra pessoa só importa quando há plano de morar fora', () => {
+  const staying = { ...person('Gabriela').answers, 're.abroad': 'no' };
+  assert.ok(!buildReport(bank, { answers: staying }).contradictions.some((c) => c.id.startsWith('couple-abroad')));
+});
+
+test('com ameaça, nenhuma diferença de casal é apresentada', () => {
+  assert.ok(!conflicts('Elisa').some((id) => id.startsWith('couple-')));
+});
+
+test('o código de cada persona sobrevive à cópia e rejeita alterações', async () => {
+  for (const { name } of personas) {
+    const profile = profileOf(name.split(',')[0]);
+    const code = await encodeProfile(profile);
+    for (const pasted of [code, `"${code}"`, `Meu código: ${code}.`, `*${code}* me diz depois`, `${code.slice(0, 30)}\u200b\n${code.slice(30)}`]) {
+      assert.deepEqual(await decodeProfile(compatibility, bank, pasted), profile, name);
+    }
+    for (let i = 0; i < code.length; i++) {
+      const changed = code.slice(0, i) + (code[i] === 'A' ? 'B' : 'A') + code.slice(i + 1);
+      await assert.rejects(decodeProfile(compatibility, bank, changed), `${name}: posição ${i}`);
+    }
+    await assert.rejects(decodeProfile(compatibility, bank, code + code), { code: 'format' });
+    await assert.rejects(decodeProfile(compatibility, bank, code.slice(0, -1)), { code: 'integrity' });
+  }
+});
+
+test('o que se diz querer é comparado com o que se faz com o dinheiro', () => {
+  assert.ok(conflicts('Hugo').includes('money-car-vs-independence'));
+  assert.ok(conflicts('Hugo').includes('money-no-safety-net'));
+  assert.ok(conflicts('Iara').includes('money-license-vs-installments'));
+  assert.equal(reportOf('Hugo').career.dimensions.find((d) => d.id === 'money').status, 'tension');
+});
+
+test('as incoerências de dinheiro não disparam fora da situação descrita', () => {
+  const has = (name, changes, id) => buildReport(bank, { answers: { ...person(name).answers, ...changes } }).contradictions.some((c) => c.id === id);
+  // Veículo de trabalho não é tratado como gasto a rever.
+  assert.ok(!has('Hugo', { 'ca.vehicle': 'work' }, 'money-car-vs-independence'));
+  assert.ok(!has('Hugo', { 'ca.savings': 'reserve' }, 'money-no-safety-net'));
+  assert.ok(!has('Hugo', { 'ca.income': 0 }, 'money-no-safety-net'));
+  assert.ok(!has('Iara', { 'ca.license': 'no' }, 'money-license-vs-installments'));
+  // Carteira assinada já contribui: a pergunta nem aparece.
+  assert.ok(!resolvePath(bank.questions, person('Iara').answers).path.some((q) => q.id === 'ca.pension'));
+});

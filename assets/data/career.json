@@ -103,6 +103,84 @@
       ]
     },
     {
+      "id": "ca.satisfaction", "type": "single", "required": true,
+      "showIf": {"q": "ca.income", "gte": 1},
+      "text": "Como você se sente em relação à sua renda atual?",
+      "options": [
+        {"value": "happy", "label": "Satisfeito"},
+        {"value": "ok", "label": "Dá para levar"},
+        {"value": "unhappy", "label": "Insatisfeito"}
+      ]
+    },
+    {
+      "id": "ca.housing", "type": "single", "required": true,
+      "text": "Com quem você mora?",
+      "options": [
+        {"value": "family", "label": "Com meus pais ou outros familiares"},
+        {"value": "alone", "label": "Por conta própria, sozinho"},
+        {"value": "partner", "label": "Com cônjuge ou companhia afetiva"},
+        {"value": "shared", "label": "Divido moradia com outras pessoas"}
+      ]
+    },
+    {
+      "id": "ca.alone", "type": "single", "required": true,
+      "showIf": {"q": "ca.housing", "eq": "family"},
+      "text": "Sua renda daria para você se manter morando por conta própria?",
+      "options": [
+        {"value": "yes", "label": "Sim, com folga"},
+        {"value": "tight", "label": "Daria, apertado"},
+        {"value": "no", "label": "Não"}
+      ]
+    },
+    {
+      "id": "ca.vehicle", "type": "single", "required": true,
+      "text": "Você tem carro ou moto?",
+      "options": [
+        {"value": "paid", "label": "Sim, quitado"},
+        {"value": "financed", "label": "Sim, pagando parcelas"},
+        {"value": "work", "label": "Sim, e é minha ferramenta de trabalho"},
+        {"value": "no", "label": "Não"}
+      ]
+    },
+    {
+      "id": "ca.license", "type": "single", "required": true,
+      "text": "E carteira de habilitação (CNH)?",
+      "options": [
+        {"value": "yes", "label": "Tenho"},
+        {"value": "want", "label": "Ainda não, e quero ter"},
+        {"value": "no", "label": "Não tenho e não preciso"}
+      ]
+    },
+    {
+      "id": "ca.installments", "type": "multiple", "required": true,
+      "text": "Você está pagando parcelas de algum destes itens?",
+      "options": [
+        {"value": "phone", "label": "Celular"},
+        {"value": "computer", "label": "Computador, videogame ou TV"},
+        {"value": "other", "label": "Móveis, viagem, roupas ou outras compras"},
+        {"value": "none", "label": "Nenhuma parcela"}
+      ]
+    },
+    {
+      "id": "ca.pension", "type": "single", "required": true,
+      "showIf": {"any": [{"q": "ca.bond", "in": ["self", "business", "intern", "informal"]}, {"q": "ca.situation", "in": ["studying", "searching", "away"]}]},
+      "text": "Você contribui para a previdência (INSS ou outro plano)?",
+      "options": [
+        {"value": "yes", "label": "Sim"},
+        {"value": "no", "label": "Não"},
+        {"value": "unsure", "label": "Não sei"}
+      ]
+    },
+    {
+      "id": "ca.savings", "type": "single", "required": true,
+      "text": "Você tem dinheiro guardado ou investido?",
+      "options": [
+        {"value": "invest", "label": "Tenho reserva e investimentos"},
+        {"value": "reserve", "label": "Só uma reserva"},
+        {"value": "none", "label": "Nada no momento"}
+      ]
+    },
+    {
       "id": "ca.location", "type": "single", "required": true,
       "text": "Onde você mora hoje?",
       "options": [
@@ -146,6 +224,7 @@
     },
     {
       "id": "ca.deadline", "type": "single", "required": true,
+      "showIf": { "q": "ca.income_goal", "minus": "ca.income", "gte": 1 },
       "text": "Em quanto tempo você quer chegar à renda desejada?",
       "options": [
         { "value": 1, "label": "Até 1 ano" },
@@ -248,12 +327,13 @@
   "career": {
     "dimensions": [
       { "id": "education", "label": "Formação", "needs": ["ca.education"] },
-      { "id": "experience", "label": "Experiência", "needs": ["ca.experience", "ca.income", "ca.income_goal", "ca.deadline"] },
-      { "id": "income", "label": "Renda e prazo", "needs": ["ca.income", "ca.income_goal", "ca.income_min", "ca.deadline"] },
+      { "id": "experience", "label": "Experiência", "needs": ["ca.experience", "ca.income", "ca.income_goal", "ca.deadline"], "optionalWhen": { "ca.experience": { "q": "ca.field", "eq": "none" }, "ca.deadline": { "q": "ca.income_goal", "minus": "ca.income", "lte": 0 } } },
+      { "id": "income", "label": "Renda e prazo", "needs": ["ca.income", "ca.income_goal", "ca.income_min", "ca.deadline"], "optionalWhen": { "ca.deadline": { "q": "ca.income_goal", "minus": "ca.income", "lte": 0 } } },
       { "id": "sector", "label": "Setor e modalidade", "needs": ["ca.field", "ca.mode"] },
       { "id": "location", "label": "Localização", "needs": ["ca.location", "ca.mobility", "ca.mode"] },
       { "id": "study", "label": "Tempo de estudo", "needs": ["ca.study", "ca.income", "ca.income_goal"] },
-      { "id": "risk", "label": "Risco", "needs": ["ca.risk", "ca.income", "ca.income_min"] }
+      { "id": "risk", "label": "Risco", "needs": ["ca.risk", "ca.income", "ca.income_min"] },
+      { "id": "money", "label": "Dinheiro no dia a dia", "needs": ["ca.savings", "ca.vehicle", "ca.license", "ca.installments"] }
     ],
     "sectors": {
       "tech": { "label": "Tecnologia", "skills": ["Lógica e programação ou análise de dados", "Inglês para leitura técnica", "Portfólio com projetos próprios"], "training": "Técnico, tecnólogo, graduação ou estudo autodidata com portfólio." },
@@ -316,7 +396,7 @@
       {
         "id": "qualify", "label": "Formação antes do salto",
         "when": { "any": [
-          { "q": "ca.education", "lte": 2 },
+          { "all": [{ "q": "ca.education", "lte": 2 }, { "q": "ca.income_goal", "minus": "ca.income", "gte": 1 }] },
           { "all": [{ "q": "ca.income_goal", "minus": "ca.income", "gte": 2 }, { "q": "ca.study", "gte": 1 }] }
         ] },
         "basedOn": ["ca.education", "ca.study", "ca.income", "ca.income_goal"],

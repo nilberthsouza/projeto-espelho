@@ -61,8 +61,8 @@ export function computeIndicators(definitions, questions, answers) {
   });
 }
 
-/** Temas de aspiração: só viram hipótese com sinais em 2+ perguntas. */
-export function detectThemes(themes, questions, answers, minimum = 2) {
+/** Temas de aspiração: só viram hipótese com sinais em 3+ perguntas. */
+export function detectThemes(themes, questions, answers, minimum = 3) {
   return Object.entries(themes)
     .map(([id, theme]) => {
       const sources = questions

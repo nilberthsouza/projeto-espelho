@@ -24,7 +24,7 @@ const strained = {
 };
 
 test('o percurso se adapta à situação afetiva e à distância', () => {
-  assert.deepEqual(shown({ 're.status': 'none' }), ['re.status', 're.children', 're.marriage']);
+  assert.deepEqual(shown({ 're.status': 'none' }), ['re.status', 're.children', 're.marriage', 're.abroad']);
   assert.ok(!shown(calm).includes('re.reunion'));
   const far = shown({ ...calm, 're.distance': 'yes', 're.reunion': 'intention' });
   for (const id of ['re.reunion', 're.mover', 're.visits', 're.contact']) assert.ok(far.includes(id), id);

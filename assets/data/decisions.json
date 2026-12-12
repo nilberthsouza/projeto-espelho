@@ -58,8 +58,8 @@
     {
       "id": "career-goal-experience", "priority": 2, "dimension": "experience",
       "title": "Objetivo e experiência",
-      "when": {"all": [{"q": "ca.experience", "lte": 0}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.deadline", "lte": 3}]},
-      "evidence": ["ca.experience", "ca.income", "ca.income_goal", "ca.deadline"],
+      "when": {"all": [{"any": [{"q": "ca.experience", "lte": 0}, {"q": "ca.field", "eq": "none"}]}, {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.deadline", "lte": 3}]},
+      "evidence": ["ca.field", "ca.experience", "ca.income", "ca.income_goal", "ca.deadline"],
       "question": "Você está começando na área e quer um salto grande em até três anos. Que experiência precisa acumular no caminho?"
     },
     {
@@ -177,9 +177,107 @@
     {
       "id": "cross-distance-vs-staying", "priority": 2, "topic": "relationship", "cross": true,
       "title": "Distância e mudança",
-      "when": {"all": [{"q": "re.together", "eq": "yes"}, {"q": "re.reunion", "in": ["intention", "none"]}, {"q": "ca.mobility", "eq": "no"}]},
+      "when": {"all": [{"q": "re.together", "eq": "yes"}, {"q": "re.reunion", "eq": "intention"}, {"q": "ca.mobility", "eq": "no"}]},
       "evidence": ["re.together", "re.reunion", "ca.mobility"],
-      "question": "Você quer um futuro com essa pessoa, a distância não tem data para acabar e você não se mudaria por trabalho. E pela relação, o que mudaria?"
+      "question": "Você quer um futuro com essa pessoa, a distância ainda não tem data para acabar e você não se mudaria por trabalho. E pela relação, o que mudaria?"
+    },
+    {
+      "id": "couple-abroad-wont", "priority": 3, "topic": "relationship",
+      "title": "Morar fora: só um quer ir",
+      "when": {"q": "re.partner_abroad", "eq": "wont"},
+      "evidence": ["re.abroad", "re.partner_abroad"],
+      "question": "Você pensa em morar fora e a outra pessoa não quer ir. O que acontece com o plano, e com a relação, se a oportunidade aparecer?"
+    },
+    {
+      "id": "couple-abroad-unspoken", "priority": 3, "topic": "relationship",
+      "title": "Morar fora: ainda sem conversa",
+      "when": {"q": "re.partner_abroad", "eq": "never"},
+      "evidence": ["re.abroad", "re.partner_abroad"],
+      "question": "Morar fora está nos seus planos e vocês nunca conversaram sobre isso. A outra pessoa sabe o quanto isso importa para você?"
+    },
+    {
+      "id": "couple-abroad-education", "priority": 3, "topic": "relationship",
+      "title": "Morar fora e formação",
+      "when": {"all": [{"q": "re.abroad", "in": ["yes", "maybe"]}, {"q": "re.partner_education", "in": ["studying", "school"]}]},
+      "evidence": ["re.abroad", "re.partner_education"],
+      "question": "Você pensa em morar fora e a outra pessoa não tem ensino superior concluído. Em vários países, o visto de trabalho pede diploma ou profissão reconhecida, e levar um acompanhante pode exigir união formalizada. Vocês já viram, para o país que têm em mente, como ela iria e com o que poderia trabalhar lá?"
+    },
+    {
+      "id": "couple-abroad-language", "priority": 2, "topic": "relationship",
+      "title": "Morar fora e idioma",
+      "when": {"all": [{"q": "re.abroad", "in": ["yes", "maybe"]}, {"q": "re.partner_language", "eq": "no"}]},
+      "evidence": ["re.abroad", "re.partner_language"],
+      "question": "A outra pessoa ainda não fala o idioma do lugar para onde você pensa ir. Como ela trabalharia, faria amigos e resolveria o dia a dia lá?"
+    },
+    {
+      "id": "couple-move", "priority": 3, "topic": "relationship",
+      "title": "Mudança por trabalho ou estudo",
+      "when": {"all": [{"q": "ca.mobility", "eq": "yes"}, {"q": "re.partner_move", "in": ["no", "never"]}]},
+      "evidence": ["ca.mobility", "re.partner_move"],
+      "question": "Você se mudaria por uma oportunidade, e não está claro que a outra pessoa iria junto. Se o convite chegasse no mês que vem, o que vocês fariam?"
+    },
+    {
+      "id": "couple-plans", "priority": 2, "topic": "relationship",
+      "title": "Seus planos e o apoio em casa",
+      "when": {"q": "re.partner_plans", "in": ["reservations", "against", "unknown"]},
+      "evidence": ["re.partner_plans"],
+      "question": "Seus planos de trabalho ou estudo não contam com apoio claro da outra pessoa. Ela conhece o que esses planos vão exigir de vocês dois?"
+    },
+    {
+      "id": "couple-children", "priority": 3, "topic": "relationship",
+      "title": "Filhos: desejos diferentes",
+      "when": {"any": [{"all": [{"q": "re.children", "eq": "yes"}, {"q": "re.children_partner", "eq": "no"}]}, {"all": [{"q": "re.children", "eq": "no"}, {"q": "re.children_partner", "eq": "yes"}]}]},
+      "evidence": ["re.children", "re.children_partner"],
+      "question": "Sobre filhos, o que você quer e o que a outra pessoa disse querer não coincidem. Vocês estão contando que alguém mude de ideia?"
+    },
+    {
+      "id": "couple-location", "priority": 2, "topic": "relationship",
+      "title": "Onde viver",
+      "when": {"q": "re.location", "eq": "different"},
+      "evidence": ["re.location"],
+      "question": "Vocês querem viver em lugares diferentes nos próximos anos. Quem cederia, por quanto tempo e o que receberia em troca?"
+    },
+    {
+      "id": "couple-faith", "priority": 2, "topic": "relationship",
+      "title": "Crenças e valores",
+      "when": {"any": [{"q": "re.faith", "eq": "conflict"}, {"all": [{"q": "re.faith", "eq": "never"}, {"q": "re.children", "eq": "yes"}]}]},
+      "evidence": ["re.faith", "re.children"],
+      "question": "Crenças e valores geram conflito ou ainda não foram conversados. Como isso apareceria em decisões grandes, como a educação de filhos?"
+    },
+    {
+      "id": "couple-parents", "priority": 1, "topic": "relationship",
+      "title": "Cuidado com a família",
+      "when": {"q": "re.parents", "in": ["differ", "never"]},
+      "evidence": ["re.parents"],
+      "question": "O cuidado com pais e familiares ainda não está combinado. Se alguém precisasse morar com vocês ou de ajuda em dinheiro, o que cada um aceitaria?"
+    },
+    {
+      "id": "couple-chores", "priority": 1, "topic": "relationship",
+      "title": "Tarefas da casa",
+      "when": {"q": "re.chores", "in": ["me", "other"]},
+      "evidence": ["re.chores"],
+      "question": "As tarefas da casa ficam quase todas com uma pessoa. Isso foi combinado ou só aconteceu?"
+    },
+    {
+      "id": "money-license-vs-installments", "priority": 2, "dimension": "money",
+      "title": "Parcelas e habilitação",
+      "when": {"all": [{"q": "ca.license", "eq": "want"}, {"any": [{"q": "ca.installments", "includes": "phone"}, {"q": "ca.installments", "includes": "computer"}, {"q": "ca.installments", "includes": "other"}]}]},
+      "evidence": ["ca.license", "ca.installments"],
+      "question": "Você quer ter habilitação, ainda não tem, e paga parcelas de outras compras. O que a CNH abriria para você, e em que lugar da fila ela está?"
+    },
+    {
+      "id": "money-car-vs-independence", "priority": 3, "dimension": "money",
+      "title": "Carro, casa dos pais e salário",
+      "when": {"all": [{"q": "ca.satisfaction", "eq": "unhappy"}, {"q": "ca.housing", "eq": "family"}, {"q": "ca.alone", "eq": "no"}, {"q": "ca.vehicle", "in": ["paid", "financed"]}]},
+      "evidence": ["ca.satisfaction", "ca.housing", "ca.alone", "ca.vehicle"],
+      "question": "Sua renda não daria para você se manter por conta própria, e você mantém um veículo morando com a família. Quanto ele custa por mês, somando parcela, combustível, seguro e manutenção? O que esse valor faria pelo passo que você quer dar?"
+    },
+    {
+      "id": "money-no-safety-net", "priority": 3, "dimension": "money",
+      "title": "Sem proteção para o futuro",
+      "when": {"all": [{"q": "ca.income", "gte": 1}, {"q": "ca.pension", "eq": "no"}, {"q": "ca.savings", "eq": "none"}]},
+      "evidence": ["ca.income", "ca.pension", "ca.savings"],
+      "question": "Você tem renda, mas não contribui para a previdência nem tem dinheiro guardado. O que sustentaria você numa doença, numa perda de renda ou quando parar de trabalhar?"
     }
   ]
 }

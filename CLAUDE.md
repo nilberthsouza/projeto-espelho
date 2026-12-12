@@ -9,8 +9,7 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 - Project: https://github.com/users/nilberthsouza/projects/5
 
 ## Última tarefa
-2026-12-12: Etapa 6 publicada (#22–#24 fechadas). Contraste AA testado.
-Tema roxo (branco e preto, com botão) publicado.
+2026-12-12: testes com personas (`tests/personas.js`) e correções publicados; novas incoerências de casal e de dinheiro.
 Pendente: #25, testar com leitor de tela (NVDA ou Narrador) e teclado em todas as telas.
 
 ## Comandos

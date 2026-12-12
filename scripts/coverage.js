@@ -1,6 +1,6 @@
 // Mede, pelo grafo de condições e ramificações, quantos percursos distintos o banco permite.
 import { readFileSync } from 'node:fs';
-import { resolvePath } from '../assets/js/question-engine.js';
+import { evaluate, resolvePath } from '../assets/js/question-engine.js';
 
 const conditionLeaves = (condition) => {
   if (!condition) return [];
@@ -31,9 +31,8 @@ function components(questions) {
 }
 
 /** Uma resposta por comportamento: só importa variar o que muda o caminho. */
-function representatives(question, referenced) {
+function representatives(question, conditions) {
   const options = question.options ?? [];
-  const matters = referenced.has(question.id) || options.some((o) => o.next);
   let values;
   if (question.type === 'agreement') values = [1, 2, 3, 4, 5];
   else if (question.type === 'scale') {
@@ -42,11 +41,17 @@ function representatives(question, referenced) {
   else if (question.type === 'ranking') values = [options.map((o) => o.value)];
   else if (question.type === 'multiple') values = options.map((o) => [o.value]);
   else values = options.map((o) => o.value);
-  return matters ? values : values.slice(0, 1);
+  // Em comparações entre duas respostas, cada valor pode mudar o resultado.
+  if (conditions.some((c) => c.minus && (c.q === question.id || c.minus === question.id))) return values;
+  const effect = (value) => JSON.stringify([
+    conditions.filter((c) => c.q === question.id).map((c) => evaluate(c, { [question.id]: value })),
+    [value].flat().flatMap((v) => options.find((o) => o.value === v)?.next ?? [])
+  ]);
+  return [...new Map(values.map((value) => [effect(value), value])).values()];
 }
 
 export function coverage(questions) {
-  const referenced = new Set(questions.flatMap((q) => conditionLeaves(q.showIf).flatMap((l) => [l.q, l.minus])));
+  const conditions = questions.flatMap((q) => conditionLeaves(q.showIf));
   const reached = new Set();
   let paths = 1;
 
@@ -60,7 +65,7 @@ export function coverage(questions) {
         found.add(path.map((q) => q.id).join());
         return;
       }
-      for (const value of representatives(next, referenced)) walk({ ...answers, [next.id]: value });
+      for (const value of representatives(next, conditions)) walk({ ...answers, [next.id]: value });
     };
     walk({});
     paths *= found.size;

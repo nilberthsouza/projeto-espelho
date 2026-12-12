@@ -45,7 +45,7 @@ test('o código não leva texto livre, renda, identificadores nem dados da rela�
   assert.doesNotMatch(payload, /TEXTO-SECRETO|re\.|ca\.|fear|trust|often|income|dating/);
   assert.ok(Object.keys(profile).every((id) => item(id)));
   const sources = allItems(config).map((i) => i.question).filter(Boolean);
-  assert.deepEqual(sources.filter((q) => q.startsWith('re.')), ['re.children', 're.marriage']);
+  assert.deepEqual(sources.filter((q) => q.startsWith('re.')), ['re.abroad', 're.children', 're.marriage']);
   assert.ok(!sources.some((q) => ['ca.income', 'ca.education', 'ca.location'].includes(q)));
 });
 

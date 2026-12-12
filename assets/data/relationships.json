@@ -207,6 +207,101 @@
       ]
     },
     {
+      "id": "re.abroad", "type": "single", "required": true,
+      "text": "Você quer morar fora do país algum dia?",
+      "options": [
+        {"value": "yes", "label": "Quero"},
+        {"value": "maybe", "label": "Talvez"},
+        {"value": "no", "label": "Não"}
+      ]
+    },
+    {
+      "id": "re.partner_abroad", "type": "single", "required": true,
+      "showIf": {"all": [{"q": "re.status", "neq": "none"}, {"q": "re.abroad", "in": ["yes", "maybe"]}]},
+      "text": "E a outra pessoa, o que diz sobre morar fora?",
+      "options": [
+        {"value": "wants", "label": "Também quer"},
+        {"value": "would", "label": "Iria comigo"},
+        {"value": "wont", "label": "Não quer ir"},
+        {"value": "never", "label": "Nunca conversamos"}
+      ]
+    },
+    {
+      "id": "re.partner_education", "type": "single", "required": true,
+      "showIf": {"all": [{"q": "re.status", "neq": "none"}, {"q": "re.abroad", "in": ["yes", "maybe"]}]},
+      "text": "Qual é a escolaridade da outra pessoa?",
+      "options": [
+        {"value": "degree", "label": "Superior completo ou mais"},
+        {"value": "studying", "label": "Superior em andamento ou incompleto"},
+        {"value": "school", "label": "Técnico, ensino médio ou fundamental"},
+        {"value": "unknown", "label": "Não sei"}
+      ]
+    },
+    {
+      "id": "re.partner_language", "type": "single", "required": true,
+      "showIf": {"all": [{"q": "re.status", "neq": "none"}, {"q": "re.abroad", "in": ["yes", "maybe"]}]},
+      "text": "A outra pessoa fala o idioma do lugar para onde você pensa ir?",
+      "options": [
+        {"value": "yes", "label": "Fala o suficiente para trabalhar"},
+        {"value": "learning", "label": "Está aprendendo, ou fala pouco"},
+        {"value": "no", "label": "Não fala"},
+        {"value": "undecided", "label": "Ainda não há um país em vista"}
+      ]
+    },
+    {
+      "id": "re.partner_move", "type": "single", "required": true,
+      "showIf": {"q": "re.status", "neq": "none"},
+      "text": "Se você precisasse mudar de cidade por trabalho ou estudo, a outra pessoa iria?",
+      "options": [
+        {"value": "yes", "label": "Sim"},
+        {"value": "maybe", "label": "Talvez"},
+        {"value": "no", "label": "Não"},
+        {"value": "never", "label": "Nunca conversamos"}
+      ]
+    },
+    {
+      "id": "re.partner_plans", "type": "single", "required": true,
+      "showIf": {"q": "re.status", "neq": "none"},
+      "text": "Como a outra pessoa vê seus planos de trabalho ou estudo?",
+      "options": [
+        {"value": "supports", "label": "Apoia"},
+        {"value": "reservations", "label": "Apoia com ressalvas"},
+        {"value": "against", "label": "Não apoia"},
+        {"value": "unknown", "label": "Não conhece bem esses planos"}
+      ]
+    },
+    {
+      "id": "re.faith", "type": "single", "required": true,
+      "showIf": {"q": "re.status", "neq": "none"},
+      "text": "Religião, crenças e valores: como vocês lidam com isso?",
+      "options": [
+        {"value": "aligned", "label": "Pensamos parecido"},
+        {"value": "respect", "label": "Pensamos diferente e nos respeitamos"},
+        {"value": "conflict", "label": "Gera conflito"},
+        {"value": "never", "label": "Nunca conversamos a fundo"}
+      ]
+    },
+    {
+      "id": "re.parents", "type": "single", "required": true,
+      "showIf": {"q": "re.status", "neq": "none"},
+      "text": "Cuidar dos pais ou de familiares quando precisarem: como vocês estão?",
+      "options": [
+        {"value": "agreed", "label": "Já conversamos e concordamos"},
+        {"value": "differ", "label": "Pensamos diferente"},
+        {"value": "never", "label": "Nunca conversamos"}
+      ]
+    },
+    {
+      "id": "re.chores", "type": "single", "required": true,
+      "showIf": {"q": "re.status", "in": ["living", "married"]},
+      "text": "Quem cuida das tarefas da casa?",
+      "options": [
+        {"value": "shared", "label": "Dividimos de um jeito justo"},
+        {"value": "me", "label": "Fica quase tudo comigo"},
+        {"value": "other", "label": "Fica quase tudo com a outra pessoa"}
+      ]
+    },
+    {
       "id": "re.reunion", "type": "single", "required": true,
       "showIf": { "q": "re.distance", "eq": "yes" },
       "text": "Existe um plano para a distância acabar?",

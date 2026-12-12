@@ -79,12 +79,14 @@ function validValue(item, value, bank) {
 
 export async function decodeProfile(config, bank, input) {
   if (typeof input !== 'string' || input.length > MAX_CODE_LENGTH * 2) throw new CodeError('size');
-  // Aplicativos de mensagem costumam quebrar linhas longas.
-  const code = input.replace(/\s+/g, '');
-  if (code.length > MAX_CODE_LENGTH) throw new CodeError('size');
+  // Aplicativos de mensagem quebram linhas, inserem caracteres invisíveis e
+  // as pessoas copiam junto aspas ou o texto em volta.
+  const text = input.replace(/[\s\u200B-\u200D\u2060\uFEFF]+/g, '');
+  if (text.length > MAX_CODE_LENGTH) throw new CodeError('size');
 
-  const match = /^ESP(\d+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]+)$/.exec(code);
-  if (!match) throw new CodeError('format');
+  // A soma tem sempre 22 caracteres; o que vier depois não faz parte do código.
+  const match = /ESP(\d+)\.([A-Za-z0-9_-]+)\.([A-Za-z0-9_-]{1,22})/.exec(text);
+  if (!match || /ESP\d+\./.test(text.slice(match.index + match[0].length))) throw new CodeError('format');
   const [, version, payload, sum] = match;
   if (Number(version) !== CODE_VERSION) throw new CodeError('version');
   if (await checksum(`ESP${version}.${payload}`) !== sum) throw new CodeError('integrity');

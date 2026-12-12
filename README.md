@@ -20,6 +20,7 @@ Aplicação web estática de autoconhecimento. As perguntas mudam conforme as re
 - Relacionamentos: reciprocidade, confiança, respeito, comunicação, projeto de vida e distância, com limites e confiança. Sinais de violência ou coerção acionam um protocolo de segurança com canais de ajuda.
 - Compatibilidade: código com os grupos que você escolher (sem texto livre, renda ou dados sobre a relação atual) e comparação por dimensão no navegador, sem nota geral. O código não é criptografado: quem o tiver lê o conteúdo.
 - Contradições entre módulos e simulador "E se…", com cenários condicionais (nunca previsões).
+- Diferenças do casal pouco conversadas (morar fora, mudança, apoio, filhos, crenças) e choques entre objetivos e uso do dinheiro, sempre como perguntas.
 - Tema branco ou preto, com botão no topo.
 - Salvamento local opcional, exportação em Markdown e JSON, apagar tudo.
 

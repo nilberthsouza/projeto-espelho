@@ -5,7 +5,7 @@ import { futuresScreen, resetFutures } from './future-view.js';
 import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
 import { RESOLUTIONS } from './decision-engine.js';
 import { assessSafety, relationshipContradictions } from './relationship-engine.js';
-import { buildReport, toMarkdown, distanceText, CONFIDENCE_LABELS, STATUS_LABELS, RELATION_LABELS } from './report-generator.js';
+import { buildReport, toMarkdown, distanceText, CONFIDENCE_LABELS, STATUS_LABELS, RELATION_LABELS, splitContradictions, COUPLE_TITLE, COUPLE_NOTE } from './report-generator.js';
 import { createStorage, emptyState } from './storage-manager.js';
 
 const MODULES = ['identity', 'dreams', 'career', 'relationships'];
@@ -286,10 +286,8 @@ function contradictions() {
   if (!found.length) {
     return [h('h1', {}, 'Nada a investigar por agora'), h('div', { className: 'actions' }, button('Ver relatório', () => go('relatorio'), 'primary'))];
   }
-  return [
-    h('h1', {}, 'Algumas coisas parecem não fechar'),
-    h('p', {}, 'Uma resposta não anula a outra, e você não precisa mudar de prioridade. A ideia é deixar o custo das escolhas visível.'),
-    found.map((rule) => {
+  const { couple, others } = splitContradictions(found);
+  const card = (rule) => {
       const resolution = (state.resolutions[rule.id] ??= {});
       return h('fieldset', { className: 'card' },
         h('legend', {}, rule.title),
@@ -303,7 +301,13 @@ function contradictions() {
           placeholder: 'Quer registrar o porquê? (opcional)',
           oninput: (event) => { resolution.note = event.target.value; persist(); }
         }));
-    }),
+  };
+
+  return [
+    h('h1', {}, 'Algumas coisas parecem não fechar'),
+    h('p', {}, 'Uma resposta não anula a outra, e você não precisa mudar de prioridade. A ideia é deixar o custo das escolhas visível.'),
+    couple.length ? [h('h2', {}, COUPLE_TITLE), h('p', {}, COUPLE_NOTE), couple.map(card)] : null,
+    others.length ? [couple.length ? h('h2', {}, 'Outras contradições') : null, others.map(card)] : null,
     h('div', { className: 'actions' },
       button('Voltar às perguntas', () => go('perguntas')),
       button('Ver relatório', () => go('relatorio'), 'primary'))
@@ -380,6 +384,23 @@ function relationshipSection(relationship) {
     h('ul', {}, relationship.limitations.map((item) => h('li', {}, item))));
 }
 
+function contradictionSections(list) {
+  const { couple, others } = splitContradictions(list);
+  const section = (title, items, note) => (items.length ? h('section', {},
+    h('h2', {}, title),
+    note ? h('p', {}, note) : null,
+    items.map((c) => h('article', { className: 'card' },
+      h('h3', {}, c.title, ' ', badge(STATUS_LABELS[c.status], c.status === 'explained' ? 'probable' : 'warn')),
+      h('p', {}, c.question),
+      c.note ? h('p', { className: 'quote' }, c.note) : null,
+      evidenceList(c.evidence)))) : null);
+  return [
+    section(COUPLE_TITLE, couple, COUPLE_NOTE),
+    section('Possíveis contradições', others),
+    button('Revisar contradições', () => go('contradicoes'))
+  ];
+}
+
 function report() {
   const data = buildReport(bank(), state);
   if (!data.answeredCount) {
@@ -427,14 +448,7 @@ function report() {
         h('p', {}, hypothesis.text),
         h('div', { className: 'actions' }, feedback(hypothesis, 'yes', 'Faz sentido'), feedback(hypothesis, 'no', 'Não faz sentido')),
         evidenceList(hypothesis.evidence)))) : null,
-    data.contradictions.length ? h('section', {},
-      h('h2', {}, 'Possíveis contradições'),
-      data.contradictions.map((c) => h('article', { className: 'card' },
-        h('h3', {}, c.title, ' ', badge(STATUS_LABELS[c.status], c.status === 'explained' ? 'probable' : 'warn')),
-        h('p', {}, c.question),
-        c.note ? h('p', { className: 'quote' }, c.note) : null,
-        evidenceList(c.evidence))),
-      button('Revisar contradições', () => go('contradicoes'))) : null,
+    data.contradictions.length ? contradictionSections(data.contradictions) : null,
     data.career ? careerSection(data.career) : null,
     data.relationship && !unsafe ? relationshipSection(data.relationship) : null,
     data.indicators.length ? h('section', {}, h('h2', {}, 'Indicadores'), h('ul', { className: 'indicators' }, data.indicators.map(indicator))) : null,
@@ -494,7 +508,7 @@ function render(moveFocus = true) {
   if (!ROUTES[route]) route = 'inicio';
   if (['modulos', 'perguntas', 'contradicoes'].includes(route) && !state.consent) route = 'privacidade';
   const scroll = window.scrollY;
-  main.replaceChildren(...[ROUTES[route]()].flat(2).filter(Boolean));
+  main.replaceChildren(...[ROUTES[route]()].flat(Infinity).filter(Boolean));
   const heading = main.querySelector('h1');
   document.title = route === 'inicio' || !heading ? 'Projeto Espelho' : `${heading.textContent} — Projeto Espelho`;
   for (const link of document.querySelectorAll('.top nav a')) {

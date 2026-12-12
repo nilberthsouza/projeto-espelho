@@ -52,7 +52,7 @@ test('contradições cruzam módulos e exigem os dois lados', () => {
   }
   assert.ok(ids({ 'id.stability': 5, 'ca.risk': 'high' }).includes('cross-stability-vs-career-risk'));
   assert.deepEqual(ids({ 'id.stability': 5 }), []);
-  const far = { 're.status': 'dating', 're.distance': 'yes', 're.together': 'yes', 're.reunion': 'none', 'ca.mobility': 'no' };
+  const far = { 're.status': 'dating', 're.distance': 'yes', 're.together': 'yes', 're.reunion': 'intention', 'ca.mobility': 'no' };
   const found = (answers) => relationshipContradictions(bank.relationships, bank.rules, answers).map((r) => r.id);
   assert.ok(found(far).includes('cross-distance-vs-staying'));
   assert.ok(!found({ ...far, 're.fear': 'often' }).includes('cross-distance-vs-staying'));

@@ -16,11 +16,12 @@ export function incomeDistance(answers) {
  */
 export function coherence(career, rules, answers) {
   const fired = findContradictions(rules, answers).filter((rule) => rule.dimension);
-  return career.dimensions.map(({ id, label, needs }) => {
+  return career.dimensions.map(({ id, label, needs, optionalWhen = {} }) => {
+    const known = (q) => isAnswered(answers[q]) || (q in optionalWhen && evaluate(optionalWhen[q], answers));
     const tensions = fired.filter((rule) => rule.dimension === id).map((rule) => rule.title);
     let status = 'insufficient';
     if (tensions.length) status = 'tension';
-    else if (needs.every((q) => isAnswered(answers[q]))) status = 'clear';
+    else if (needs.every(known)) status = 'clear';
     return { id, label, status, tensions };
   });
 }

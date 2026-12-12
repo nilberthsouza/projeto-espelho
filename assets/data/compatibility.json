@@ -1,9 +1,14 @@
 {
   "groups": [
     {
-      "id": "life", "label": "Filhos e casamento",
-      "description": "O que você quer sobre filhos e união formal.",
+      "id": "life", "label": "Projeto de vida",
+      "description": "O que você quer sobre filhos, união formal e morar fora.",
       "items": [
+        {
+          "id": "abroad", "source": "choice", "question": "re.abroad", "label": "Morar fora do país", "weight": 2,
+          "order": ["yes", "maybe", "no"], "importantAt": 0,
+          "prompt": "Morar fora é um plano, uma possibilidade ou algo fora de questão para cada um?"
+        },
         {
           "id": "children", "source": "choice", "question": "re.children", "label": "Filhos", "weight": 3,
           "order": ["yes", "unsure", "no"], "importantAt": 0,

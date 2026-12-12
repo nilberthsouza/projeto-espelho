@@ -25,6 +25,14 @@ export const RELATION_LABELS = {
   insufficient: 'Dados insuficientes'
 };
 
+export const COUPLE_TITLE = 'Diferenças no relacionamento que vale conversar';
+export const COUPLE_NOTE = 'São assuntos que casais costumam adiar. Nenhum deles, sozinho, é motivo para terminar.';
+
+export const splitContradictions = (list) => ({
+  couple: list.filter((c) => c.topic === 'relationship'),
+  others: list.filter((c) => c.topic !== 'relationship')
+});
+
 export function distanceText({ bands, current, goal, deadline }) {
   if (bands === null) return 'Sem a renda atual e a desejada, não dá para medir a distância até o objetivo.';
   const size = bands > 0
@@ -63,7 +71,7 @@ export function buildReport(bank, state) {
     id: theme.id,
     label: theme.label,
     text: theme.hypothesis,
-    confidence: theme.sources.length >= 3 ? 'probable' : 'hypothesis',
+    confidence: theme.sources.length >= 5 ? 'probable' : 'hypothesis',
     feedback: state.feedback?.[theme.id] ?? null,
     evidence: theme.sources.map(declared)
   }));
@@ -72,6 +80,7 @@ export function buildReport(bank, state) {
     const resolution = state.resolutions?.[rule.id] ?? {};
     return {
       id: rule.id,
+      topic: rule.topic ?? null,
       title: rule.title,
       question: rule.question,
       status: resolutionStatus(resolution.choice),
@@ -180,9 +189,11 @@ export function toMarkdown(report) {
       if (h.feedback) lines.push(`  - Sua avaliação: ${h.feedback === 'yes' ? 'faz sentido' : 'não faz sentido'}`);
     }
   }
-  if (report.contradictions.length) {
-    lines.push('', '## Possíveis contradições', '');
-    for (const c of report.contradictions) {
+  const { couple, others } = splitContradictions(report.contradictions);
+  for (const [title, list, note] of [[COUPLE_TITLE, couple, COUPLE_NOTE], ['Possíveis contradições', others]]) {
+    if (!list.length) continue;
+    lines.push('', `## ${title}`, '', ...(note ? [note, ''] : []));
+    for (const c of list) {
       lines.push(`- **${c.title}** — ${STATUS_LABELS[c.status]}. ${c.question}`);
       if (c.note) lines.push(`  - Sua anotação: ${c.note}`);
     }

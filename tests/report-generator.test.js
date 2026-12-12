@@ -20,14 +20,17 @@ test('relatório reúne prioridades, hipóteses com evidência e contradições'
       'id.venture': 'yes',
       'dr.envy': 'company',
       'dr.money': 'project',
-      'dr.remember': 'built'
+      'dr.remember': 'built',
+      'dr.flow': 'compose',
+      'dr.abandoned': 'no',
+      'dr.judged': 'risk'
     },
     resolutions: { 'stability-vs-venture': { choice: 'open', note: 'pensar' } }
   });
   assert.equal(report.priorities[0], 'Liberdade');
   assert.equal(report.hypotheses[0].id, 'build');
   assert.equal(report.hypotheses[0].confidence, 'probable');
-  assert.equal(report.hypotheses[0].evidence.length, 3);
+  assert.equal(report.hypotheses[0].evidence.length, 5);
   assert.equal(report.contradictions[0].status, 'open');
   const markdown = toMarkdown(report);
   assert.match(markdown, /Construir algo próprio/);
