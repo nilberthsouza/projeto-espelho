@@ -1,8 +1,9 @@
 // Monta o relatório individual (objeto) e sua exportação em Markdown.
 import { resolvePath } from './question-engine.js';
 import { computeIndicators, detectThemes } from './scoring-engine.js';
-import { findContradictions, resolutionStatus, RESOLUTIONS } from './decision-engine.js';
+import { resolutionStatus, RESOLUTIONS } from './decision-engine.js';
 import { analyzeCareer } from './career-engine.js';
+import { analyzeRelationship, relationshipContradictions } from './relationship-engine.js';
 
 export const CONFIDENCE_LABELS = { certain: 'Certo', probable: 'Provável', hypothesis: 'Hipótese' };
 export const STATUS_LABELS = {
@@ -16,6 +17,12 @@ const DIMENSION_LABELS = {
   tension: 'em tensão',
   clear: 'sem conflito aparente',
   insufficient: 'dados insuficientes'
+};
+
+export const RELATION_LABELS = {
+  attention: 'Pede atenção',
+  clear: 'Sem alerta nas respostas',
+  insufficient: 'Dados insuficientes'
 };
 
 export function distanceText({ bands, current, goal, deadline }) {
@@ -61,7 +68,7 @@ export function buildReport(bank, state) {
     evidence: theme.sources.map(declared)
   }));
 
-  const contradictions = findContradictions(bank.rules, answers).map((rule) => {
+  const contradictions = relationshipContradictions(bank.relationships, bank.rules, answers).map((rule) => {
     const resolution = state.resolutions?.[rule.id] ?? {};
     return {
       id: rule.id,
@@ -78,7 +85,12 @@ export function buildReport(bank, state) {
   const career = careerStarted ? analyzeCareer(bank.career, bank.rules, path, answers) : null;
   for (const item of career?.paths ?? []) item.evidence = item.sources.map(declared);
 
+  const relationshipStarted = bank.relationships && answered.some((q) => q.id.startsWith('re.'));
+  const relationship = relationshipStarted ? analyzeRelationship(bank.relationships, answers) : null;
+  for (const item of relationship?.findings ?? []) item.evidence = item.sources.map(declared);
+
   return {
+    relationship,
     career,
     answeredCount: answered.length,
     totalCount: path.length,
@@ -123,9 +135,33 @@ function careerMarkdown(career) {
   return lines;
 }
 
+function safetyMarkdown(safety) {
+  return [
+    `## ${safety.title}`, '', safety.message, '',
+    ...(safety.isUrgent ? [`**${safety.urgent}**`, ''] : []),
+    ...safety.channels.map((c) => `- **${c.number}** — ${c.label}`), '',
+    ...safety.guidance.map((item) => `- ${item}`), '',
+    safety.note, ''
+  ];
+}
+
+function relationshipMarkdown(relationship) {
+  if (!relationship.dimensions.length) return [];
+  const lines = ['', '## Relacionamento', ''];
+  for (const d of relationship.dimensions) lines.push(`- ${d.label}: ${RELATION_LABELS[d.status].toLowerCase()}`);
+  if (relationship.broad) lines.push('', `**${relationship.broad.title}.** ${relationship.broad.text}`);
+  for (const f of relationship.findings) {
+    lines.push('', `### ${f.title} (${CONFIDENCE_LABELS[f.confidence]})`, '', f.why, '',
+      `- O que experimentar: ${f.suggestion}`, `- Limite: ${f.limit}`);
+  }
+  lines.push('', '### Limites desta leitura', '', ...relationship.limitations.map((item) => `- ${item}`));
+  return lines;
+}
+
 export function toMarkdown(report) {
   const lines = ['# Projeto Espelho — meu relatório', ''];
   lines.push(`Perguntas respondidas: ${report.answeredCount} de ${report.totalCount}.`, '');
+  if (report.relationship?.safety.active) lines.push(...safetyMarkdown(report.relationship.safety));
   if (report.priorities.length) {
     lines.push('## Prioridades declaradas (Certo)', '');
     report.priorities.forEach((p, i) => lines.push(`${i + 1}. ${p}`));
@@ -152,6 +188,7 @@ export function toMarkdown(report) {
     }
   }
   if (report.career) lines.push(...careerMarkdown(report.career));
+  if (report.relationship) lines.push(...relationshipMarkdown(report.relationship));
   if (report.words.length) {
     lines.push('', '## Nas suas palavras', '');
     for (const w of report.words) lines.push(`- ${w.question} — ${w.answer}`);

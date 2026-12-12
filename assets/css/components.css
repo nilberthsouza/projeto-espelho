@@ -124,3 +124,8 @@ summary { cursor: pointer; }
 @media (prefers-reduced-motion: reduce) {
   * { animation: none !important; transition: none !important; }
 }
+
+.safety { border: 2px solid var(--danger); margin-top: 1.5rem; }
+.safety h2 { color: var(--danger); margin-top: 0; }
+.safety a { color: inherit; }
+.safety li { margin-bottom: .35rem; }

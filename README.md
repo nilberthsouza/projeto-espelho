@@ -12,14 +12,15 @@ Aplicação web estática de autoconhecimento. As perguntas mudam conforme as re
 
 ## O que já faz
 
-- Questionário adaptativo com os módulos **Identidade**, **Sonhos e propósito** e **Carreira**.
+- Questionário adaptativo com os módulos **Identidade**, **Sonhos e propósito**, **Carreira** e **Relacionamentos**.
 - Detector de contradições, com investigação antes do relatório.
 - Indicadores por dimensão com nível de confiança (Certo, Provável, Hipótese) ou "dados insuficientes".
 - Hipóteses de aspiração com as evidências usadas e opção de contestar.
 - Carreira: coerência entre formação, experiência, renda, setor, localização, estudo e risco, com caminhos possíveis, competências e limites.
+- Relacionamentos: reciprocidade, confiança, respeito, comunicação, projeto de vida e distância, com limites e confiança. Sinais de violência ou coerção acionam um protocolo de segurança com canais de ajuda.
 - Salvamento local opcional, exportação em Markdown e JSON, apagar tudo.
 
-Relacionamentos, compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
+Compatibilidade entre pessoas e simulador de futuros estão no [plano de implementação](docs/PLANO.md) e no [Project](https://github.com/users/nilberthsouza/projects/5).
 
 ## Privacidade
 
@@ -37,7 +38,7 @@ npm test    # motores e integridade das perguntas
 ## Estrutura
 
 ```
-assets/js/    motores (perguntas, decisão, pontuação, carreira, relatório, armazenamento) e interface
+assets/js/    motores (perguntas, decisão, pontuação, carreira, relacionamentos, relatório, armazenamento) e interface
 assets/data/  perguntas e regras em JSON
 tests/        testes com o executor nativo do Node
 docs/         especificação e plano

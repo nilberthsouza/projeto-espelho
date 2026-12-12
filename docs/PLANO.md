@@ -60,21 +60,21 @@ Itens concluídos ficam riscados.
   - ~~Barreiras, transição e riscos~~
   - ~~Confiança e limitações~~
 
-## Etapa 4 — Relacionamentos
+## ~~Etapa 4 — Relacionamentos~~
 
-- Relacionamentos: reciprocidade e qualidade ([#14](https://github.com/nilberthsouza/projeto-espelho/issues/14))
-  - Iniciativa, concessões e esforço
-  - Confiança, respeito, comunicação e segurança
-- Relacionamentos: projeto de vida e distância ([#15](https://github.com/nilberthsouza/projeto-espelho/issues/15))
-  - Filhos, casamento, finanças, localização
-  - Conjunto específico para relação à distância
-- Relacionamentos: protocolo de segurança para violência e coerção ([#16](https://github.com/nilberthsouza/projeto-espelho/issues/16))
-  - Tratamento prioritário
-  - Não recomendar confronto
-  - Orientar canais de ajuda (no Brasil, Ligue 180 e 190)
-- Relacionamentos: diagnósticos e recomendações ([#17](https://github.com/nilberthsouza/projeto-espelho/issues/17))
-  - Justificativa, limites e confiança
-  - Nunca recomendar término por uma única variável
+- ~~Relacionamentos: reciprocidade e qualidade~~ ([#14](https://github.com/nilberthsouza/projeto-espelho/issues/14))
+  - ~~Iniciativa, concessões e esforço~~
+  - ~~Confiança, respeito, comunicação e segurança~~
+- ~~Relacionamentos: projeto de vida e distância~~ ([#15](https://github.com/nilberthsouza/projeto-espelho/issues/15))
+  - ~~Filhos, casamento, finanças, localização~~
+  - ~~Conjunto específico para relação à distância~~
+- ~~Relacionamentos: protocolo de segurança para violência e coerção~~ ([#16](https://github.com/nilberthsouza/projeto-espelho/issues/16))
+  - ~~Tratamento prioritário~~
+  - ~~Não recomendar confronto~~
+  - ~~Orientar canais de ajuda (no Brasil, Ligue 180 e 190)~~
+- ~~Relacionamentos: diagnósticos e recomendações~~ ([#17](https://github.com/nilberthsouza/projeto-espelho/issues/17))
+  - ~~Justificativa, limites e confiança~~
+  - ~~Nunca recomendar término por uma única variável~~
 
 ## Etapa 5 — Compatibilidade
 

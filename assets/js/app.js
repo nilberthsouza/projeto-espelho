@@ -1,10 +1,11 @@
 // Interface e navegação. Toda regra de negócio está nos motores.
 import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
-import { findContradictions, RESOLUTIONS } from './decision-engine.js';
-import { buildReport, toMarkdown, distanceText, CONFIDENCE_LABELS, STATUS_LABELS } from './report-generator.js';
+import { RESOLUTIONS } from './decision-engine.js';
+import { assessSafety, relationshipContradictions } from './relationship-engine.js';
+import { buildReport, toMarkdown, distanceText, CONFIDENCE_LABELS, STATUS_LABELS, RELATION_LABELS } from './report-generator.js';
 import { createStorage, emptyState } from './storage-manager.js';
 
-const MODULES = ['identity', 'dreams', 'career'];
+const MODULES = ['identity', 'dreams', 'career', 'relationships'];
 const main = document.getElementById('conteudo');
 
 function localBackend() {
@@ -46,6 +47,7 @@ function bank() {
     indicators: Object.assign({}, ...chosen.map((m) => m.indicators)),
     themes: Object.assign({}, ...chosen.map((m) => m.themes)),
     career: chosen.find((m) => m.career)?.career,
+    relationships: chosen.find((m) => m.relationships)?.relationships,
     rules
   };
 }
@@ -53,7 +55,28 @@ function bank() {
 const button = (label, onclick, variant = '') =>
   h('button', { type: 'button', className: `btn ${variant}`, onclick }, label);
 
+const contradictionsFor = (answers) => relationshipContradictions(bank().relationships, rules, answers);
+
+function eraseAll() {
+  if (!window.confirm('Apagar todas as respostas deste navegador? Não há como desfazer.')) return false;
+  storage.clear();
+  state = emptyState();
+  return true;
+}
+
 /* ---------- Telas ---------- */
+
+function safetyBlock(safety) {
+  return h('section', { className: 'card safety', 'aria-labelledby': 'seguranca' },
+    h('h2', { id: 'seguranca' }, safety.title),
+    h('p', {}, safety.message),
+    safety.isUrgent ? h('p', {}, h('strong', {}, safety.urgent)) : null,
+    h('ul', {}, safety.channels.map((channel) => h('li', {},
+      h('a', { href: `tel:${channel.number}` }, h('strong', {}, channel.number)), ` — ${channel.label}`))),
+    h('ul', {}, safety.guidance.map((item) => h('li', {}, item))),
+    h('p', {}, h('small', {}, safety.note)),
+    h('div', { className: 'actions' }, button('Apagar tudo agora', () => { if (eraseAll()) go('inicio'); }, 'danger')));
+}
 
 function home() {
   const started = Object.keys(state.answers).length > 0;
@@ -198,6 +221,9 @@ function quiz() {
   const bar = h('span');
   bar.style.width = `${percent}%`;
 
+  const config = bank().relationships;
+  const safety = config ? assessSafety(config, resolvePath(questions, state.answers).answers) : null;
+
   const set = (value) => {
     state.answers[question.id] = value;
     error.textContent = '';
@@ -221,7 +247,7 @@ function quiz() {
     }
     persist();
     const { answers } = resolvePath(questions, state.answers);
-    go(findContradictions(rules, answers).length ? 'contradicoes' : 'relatorio');
+    go(contradictionsFor(answers).length ? 'contradicoes' : 'relatorio');
   };
 
   return [
@@ -239,13 +265,14 @@ function quiz() {
           persist();
           render();
         }),
-        h('button', { type: 'submit', className: 'btn primary' }, isAnswered(state.answers[question.id]) || question.required ? 'Continuar' : 'Continuar (pode pular)')))
+        h('button', { type: 'submit', className: 'btn primary' }, isAnswered(state.answers[question.id]) || question.required ? 'Continuar' : 'Continuar (pode pular)'))),
+    safety?.active && question.id.startsWith('re.') ? safetyBlock(safety) : null
   ];
 }
 
 function contradictions() {
   const { answers } = resolvePath(bank().questions, state.answers);
-  const found = findContradictions(rules, answers);
+  const found = contradictionsFor(answers);
   if (!found.length) {
     return [h('h1', {}, 'Nada a investigar por agora'), h('div', { className: 'actions' }, button('Ver relatório', () => go('relatorio'), 'primary'))];
   }
@@ -328,6 +355,29 @@ function careerSection(career) {
     h('ul', {}, career.limitations.map((item) => h('li', {}, item))));
 }
 
+const RELATION_BADGES = { attention: 'warn', clear: 'probable', insufficient: 'muted' };
+
+function relationshipSection(relationship) {
+  if (relationship.safety.active) {
+    return [safetyBlock(relationship.safety),
+      h('p', {}, 'As demais leituras sobre a relação foram deixadas de lado: a segurança vem antes delas.')];
+  }
+  if (!relationship.dimensions.length) return null;
+  return h('section', {},
+    h('h2', {}, 'Relacionamento'),
+    h('ul', { className: 'indicators' }, relationship.dimensions.map((d) => h('li', { className: 'indicator' },
+      h('div', { className: 'indicator-head' }, h('span', {}, d.label), badge(RELATION_LABELS[d.status], RELATION_BADGES[d.status]))))),
+    relationship.broad ? h('article', { className: 'card' }, h('h3', {}, relationship.broad.title), h('p', {}, relationship.broad.text)) : null,
+    relationship.findings.map((finding) => h('article', { className: 'card' },
+      h('h3', {}, finding.title, ' ', badge(CONFIDENCE_LABELS[finding.confidence], finding.confidence)),
+      h('p', {}, finding.why),
+      h('p', {}, h('strong', {}, 'O que experimentar: '), finding.suggestion),
+      h('p', {}, h('small', {}, `Limite: ${finding.limit}`)),
+      evidenceList(finding.evidence))),
+    h('h3', {}, 'Limites desta leitura'),
+    h('ul', {}, relationship.limitations.map((item) => h('li', {}, item))));
+}
+
 function report() {
   const data = buildReport(bank(), state);
   if (!data.answeredCount) {
@@ -355,9 +405,12 @@ function report() {
     onclick: () => { state.feedback[hypothesis.id] = value; persist(); render(false); }
   }, label);
 
+  const unsafe = data.relationship?.safety.active;
+
   return [
     h('h1', {}, 'Seu reflexo até aqui'),
     h('p', {}, `${data.answeredCount} de ${data.totalCount} perguntas respondidas. Os números descrevem suas respostas, não o seu valor.`),
+    unsafe ? relationshipSection(data.relationship) : null,
     data.priorities.length ? h('section', {},
       h('h2', {}, 'Prioridades declaradas ', badge('Certo', 'certain')),
       h('ol', {}, data.priorities.map((p) => h('li', {}, p)))) : null,
@@ -377,6 +430,7 @@ function report() {
         evidenceList(c.evidence))),
       button('Revisar contradições', () => go('contradicoes'))) : null,
     data.career ? careerSection(data.career) : null,
+    data.relationship && !unsafe ? relationshipSection(data.relationship) : null,
     data.indicators.length ? h('section', {}, h('h2', {}, 'Indicadores'), h('ul', { className: 'indicators' }, data.indicators.map(indicator))) : null,
     data.words.length ? h('section', {},
       h('h2', {}, 'Nas suas palavras'),
@@ -399,9 +453,7 @@ function settings() {
     h('div', { className: 'actions' },
       button('Exportar meu perfil', exportData),
       button('Apagar tudo', () => {
-        if (!window.confirm('Apagar todas as respostas deste navegador? Não há como desfazer.')) return;
-        storage.clear();
-        state = emptyState();
+        if (!eraseAll()) return;
         status.textContent = 'Tudo apagado.';
       }, 'danger')),
     status

@@ -1,0 +1,441 @@
+{
+  "id": "relationships",
+  "title": "Relacionamentos",
+  "description": "Reciprocidade, qualidade, segurança e projeto de vida.",
+  "indicators": {},
+  "questions": [
+    {
+      "id": "re.status", "type": "single", "required": true,
+      "text": "Qual é a sua situação afetiva hoje?",
+      "options": [
+        { "value": "casual", "label": "Ficando, ou em algo ainda sem nome" },
+        { "value": "dating", "label": "Namorando" },
+        { "value": "living", "label": "Morando junto" },
+        { "value": "married", "label": "Casamento ou união estável" },
+        { "value": "none", "label": "Não estou em um relacionamento" }
+      ]
+    },
+    {
+      "id": "re.fear", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Você já sentiu medo da reação dessa pessoa?",
+      "options": [
+        { "value": "never", "label": "Nunca" },
+        { "value": "sometimes", "label": "Algumas vezes" },
+        { "value": "often", "label": "Com frequência" },
+        { "value": "skip", "label": "Prefiro não responder" }
+      ]
+    },
+    {
+      "id": "re.control", "type": "multiple", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Essa pessoa controla ou proíbe alguma destas coisas na sua vida?",
+      "options": [
+        { "value": "phone", "label": "Seu celular, senhas ou mensagens" },
+        { "value": "money", "label": "Seu dinheiro ou seu trabalho" },
+        { "value": "people", "label": "Com quem você conversa ou convive" },
+        { "value": "movement", "label": "Aonde você vai ou o que você veste" },
+        { "value": "none", "label": "Nenhuma delas" },
+        { "value": "skip", "label": "Prefiro não responder" }
+      ]
+    },
+    {
+      "id": "re.violence", "type": "multiple", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Alguma destas situações já aconteceu nesta relação?",
+      "options": [
+        { "value": "threat", "label": "Ameaça contra você, alguém próximo ou um animal" },
+        { "value": "physical", "label": "Empurrão, tapa, soco ou outra agressão física" },
+        { "value": "objects", "label": "Quebrar ou atirar coisas para intimidar" },
+        { "value": "sex", "label": "Pressão ou força para ter relação sexual" },
+        { "value": "leaving", "label": "Ameaça do que faria se você fosse embora" },
+        { "value": "none", "label": "Nenhuma delas" },
+        { "value": "skip", "label": "Prefiro não responder" }
+      ]
+    },
+    {
+      "id": "re.duration", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Há quanto tempo vocês estão juntos?",
+      "options": [
+        { "value": 0, "label": "Menos de 1 ano" },
+        { "value": 1, "label": "De 1 a 3 anos" },
+        { "value": 3, "label": "Mais de 3 anos" }
+      ]
+    },
+    {
+      "id": "re.distance", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "in": ["casual", "dating", "married"] },
+      "text": "Vocês moram em cidades diferentes?",
+      "options": [
+        { "value": "yes", "label": "Sim, é uma relação à distância" },
+        { "value": "no", "label": "Não" }
+      ]
+    },
+    {
+      "id": "re.initiative", "type": "agreement", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "A iniciativa de procurar, combinar e planejar é dividida entre nós."
+    },
+    {
+      "id": "re.effort", "type": "agreement", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Sinto que me esforço muito mais do que a outra pessoa para a relação funcionar."
+    },
+    {
+      "id": "re.concessions", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Quando é preciso ceder, quem costuma ceder?",
+      "options": [
+        { "value": "both", "label": "Os dois, conforme o caso" },
+        { "value": "me", "label": "Quase sempre eu" },
+        { "value": "other", "label": "Quase sempre a outra pessoa" },
+        { "value": "unknown", "label": "Ainda não precisamos" }
+      ]
+    },
+    {
+      "id": "re.trust", "type": "agreement", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Confio no que essa pessoa me diz."
+    },
+    {
+      "id": "re.check", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Com que frequência você sente necessidade de conferir o que ela está fazendo?",
+      "options": [
+        { "value": "never", "label": "Quase nunca" },
+        { "value": "sometimes", "label": "De vez em quando" },
+        { "value": "often", "label": "Com frequência" }
+      ]
+    },
+    {
+      "id": "re.respect", "type": "agreement", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Minhas opiniões e meus limites são respeitados."
+    },
+    {
+      "id": "re.communication", "type": "agreement", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Conseguimos falar de assuntos difíceis sem que vire briga ou silêncio."
+    },
+    {
+      "id": "re.repair", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Depois de um desentendimento, o que costuma acontecer?",
+      "options": [
+        { "value": "talk", "label": "Conversamos e chegamos a algum acordo" },
+        { "value": "time", "label": "Damos um tempo e depois conversamos" },
+        { "value": "ignore", "label": "Fingimos que nada aconteceu" },
+        { "value": "repeat", "label": "A mesma briga volta" }
+      ]
+    },
+    {
+      "id": "re.support", "type": "agreement", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Posso contar com essa pessoa quando as coisas vão mal."
+    },
+    {
+      "id": "re.together", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Você quer construir um futuro com essa pessoa?",
+      "options": [
+        { "value": "yes", "label": "Sim" },
+        { "value": "unsure", "label": "Ainda não sei" },
+        { "value": "no", "label": "Não penso nisso hoje" }
+      ]
+    },
+    {
+      "id": "re.children", "type": "single", "required": true,
+      "text": "Sobre ter filhos (ou mais filhos), o que você quer?",
+      "options": [
+        { "value": "yes", "label": "Quero" },
+        { "value": "no", "label": "Não quero" },
+        { "value": "unsure", "label": "Ainda não sei" }
+      ]
+    },
+    {
+      "id": "re.children_partner", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "E o que a outra pessoa já disse querer sobre filhos?",
+      "options": [
+        { "value": "yes", "label": "Quer" },
+        { "value": "no", "label": "Não quer" },
+        { "value": "unsure", "label": "Disse que ainda não sabe" },
+        { "value": "never", "label": "Nunca conversamos" }
+      ]
+    },
+    {
+      "id": "re.marriage", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "married" },
+      "text": "Você quer casar ou formalizar uma união algum dia?",
+      "options": [
+        { "value": "yes", "label": "Quero" },
+        { "value": "no", "label": "Não quero" },
+        { "value": "unsure", "label": "Ainda não sei" }
+      ]
+    },
+    {
+      "id": "re.marriage_partner", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "in": ["casual", "dating", "living"] },
+      "text": "E o que a outra pessoa já disse querer sobre casamento?",
+      "options": [
+        { "value": "yes", "label": "Quer" },
+        { "value": "no", "label": "Não quer" },
+        { "value": "unsure", "label": "Disse que ainda não sabe" },
+        { "value": "never", "label": "Nunca conversamos" }
+      ]
+    },
+    {
+      "id": "re.finances", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Como vocês lidam com dinheiro e planos financeiros?",
+      "options": [
+        { "value": "agreed", "label": "Temos um combinado que funciona" },
+        { "value": "talking", "label": "Conversamos, mas ainda ajustando" },
+        { "value": "conflict", "label": "É fonte frequente de conflito" },
+        { "value": "never", "label": "Não falamos sobre isso" }
+      ]
+    },
+    {
+      "id": "re.location", "type": "single", "required": true,
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "Sobre onde viver nos próximos anos, como vocês estão?",
+      "options": [
+        { "value": "aligned", "label": "Queremos o mesmo" },
+        { "value": "different", "label": "Queremos lugares diferentes" },
+        { "value": "never", "label": "Nunca conversamos" }
+      ]
+    },
+    {
+      "id": "re.reunion", "type": "single", "required": true,
+      "showIf": { "q": "re.distance", "eq": "yes" },
+      "text": "Existe um plano para a distância acabar?",
+      "options": [
+        { "value": "date", "label": "Sim, com data aproximada" },
+        { "value": "intention", "label": "Há intenção, sem data" },
+        { "value": "none", "label": "Não há plano" },
+        { "value": "choice", "label": "Queremos continuar assim" }
+      ]
+    },
+    {
+      "id": "re.mover", "type": "single", "required": true,
+      "showIf": { "q": "re.reunion", "in": ["date", "intention", "none"] },
+      "text": "Já está conversado quem se mudaria, e a que custo?",
+      "options": [
+        { "value": "agreed", "label": "Sim, e os dois concordam" },
+        { "value": "open", "label": "Estamos conversando" },
+        { "value": "assumed", "label": "Presume-se que um dos dois vai, sem conversa clara" },
+        { "value": "never", "label": "Não falamos sobre isso" }
+      ]
+    },
+    {
+      "id": "re.visits", "type": "single", "required": true,
+      "showIf": { "q": "re.distance", "eq": "yes" },
+      "text": "Com que frequência vocês se encontram presencialmente?",
+      "options": [
+        { "value": "often", "label": "Pelo menos uma vez por mês" },
+        { "value": "some", "label": "Algumas vezes por ano" },
+        { "value": "rarely", "label": "Uma vez por ano ou menos, ou nunca" }
+      ]
+    },
+    {
+      "id": "re.contact", "type": "agreement", "required": true,
+      "showIf": { "q": "re.distance", "eq": "yes" },
+      "text": "O contato que temos no dia a dia é suficiente para mim."
+    },
+    {
+      "id": "re.good", "type": "text",
+      "showIf": { "q": "re.status", "neq": "none" },
+      "text": "O que funciona bem entre vocês?"
+    }
+  ],
+  "relationships": {
+    "safety": {
+      "signals": [
+        { "id": "fear", "label": "Medo da reação da outra pessoa", "when": { "q": "re.fear", "in": ["sometimes", "often"] } },
+        {
+          "id": "control", "label": "Controle sobre sua vida",
+          "when": { "any": [
+            { "q": "re.control", "includes": "phone" },
+            { "q": "re.control", "includes": "money" },
+            { "q": "re.control", "includes": "people" },
+            { "q": "re.control", "includes": "movement" }
+          ] }
+        },
+        {
+          "id": "violence", "label": "Ameaça, agressão ou força", "urgent": true,
+          "when": { "any": [
+            { "q": "re.violence", "includes": "threat" },
+            { "q": "re.violence", "includes": "physical" },
+            { "q": "re.violence", "includes": "sex" }
+          ] }
+        },
+        {
+          "id": "intimidation", "label": "Intimidação",
+          "when": { "any": [
+            { "q": "re.violence", "includes": "objects" },
+            { "q": "re.violence", "includes": "leaving" }
+          ] }
+        }
+      ],
+      "title": "Sua segurança vem primeiro",
+      "message": "Algumas respostas descrevem situações que podem ser violência ou coerção. Isso não é um diagnóstico, mas merece atenção antes de qualquer outra análise, e a responsabilidade não é sua.",
+      "urgent": "Se você está em perigo agora, ligue 190.",
+      "guidance": [
+        "Não confronte a outra pessoa com este resultado: isso pode aumentar o risco.",
+        "Conte a alguém de confiança e combine um sinal para pedir ajuda.",
+        "Procure um serviço especializado, que pode ajudar a planejar os próximos passos com segurança.",
+        "Se outra pessoa usa este aparelho, apague os dados e o histórico do navegador, e não guarde arquivos exportados nele."
+      ],
+      "channels": [
+        { "number": "190", "label": "Polícia Militar: emergências e perigo imediato" },
+        { "number": "180", "label": "Ligue 180, Central de Atendimento à Mulher: gratuito, 24 horas, orienta e recebe denúncias" },
+        { "number": "100", "label": "Disque 100: violações de direitos humanos, inclusive contra pessoas LGBTQIA+, idosas, com deficiência, crianças e adolescentes" }
+      ],
+      "note": "Os números são do Brasil. Em outro país, procure o serviço de emergência local."
+    },
+    "dimensions": [
+      { "id": "reciprocity", "label": "Reciprocidade", "needs": ["re.initiative", "re.effort", "re.concessions"] },
+      { "id": "trust", "label": "Confiança e apoio", "needs": ["re.trust", "re.check", "re.support"] },
+      { "id": "respect", "label": "Respeito", "needs": ["re.respect"] },
+      { "id": "communication", "label": "Comunicação", "needs": ["re.communication", "re.repair"] },
+      { "id": "project", "label": "Projeto de vida", "needs": ["re.children", "re.children_partner", "re.finances", "re.location"] },
+      { "id": "distance", "label": "Distância", "needs": ["re.reunion", "re.visits", "re.contact"], "when": { "q": "re.distance", "eq": "yes" } }
+    ],
+    "findings": [
+      {
+        "id": "uneven-effort", "dimension": "reciprocity", "title": "O esforço parece desigual",
+        "when": { "all": [{ "q": "re.effort", "gte": 4 }, { "q": "re.initiative", "lte": 2 }] },
+        "basedOn": ["re.effort", "re.initiative"],
+        "why": "Você sente que se esforça mais e que a iniciativa não é dividida.",
+        "suggestion": "Escolha um exemplo concreto, diga o que gostaria de receber e observe o que muda nas semanas seguintes.",
+        "limit": "Há formas de cuidado que não aparecem como iniciativa, e fases difíceis mudam essa divisão."
+      },
+      {
+        "id": "one-sided-concessions", "dimension": "reciprocity", "title": "Quem cede é quase sempre a mesma pessoa",
+        "when": { "q": "re.concessions", "in": ["me", "other"] },
+        "basedOn": ["re.concessions"],
+        "why": "As concessões ficam concentradas em um dos lados.",
+        "suggestion": "Liste as últimas três decisões importantes e quem abriu mão de quê.",
+        "limit": "É uma impressão sobre um único ponto, e a outra pessoa pode contar de outro jeito."
+      },
+      {
+        "id": "low-trust", "dimension": "trust", "title": "A confiança está abalada",
+        "when": { "any": [{ "q": "re.trust", "lte": 2 }, { "q": "re.check", "eq": "often" }] },
+        "basedOn": ["re.trust", "re.check"],
+        "why": "Você relata dificuldade de confiar no que ouve ou necessidade frequente de conferir.",
+        "suggestion": "Separe o que aconteceu do que você teme. Se houver um fato, converse sobre ele; se não houver, vale investigar de onde vem a insegurança.",
+        "limit": "Isso não indica traição. Experiências anteriores e ansiedade também produzem esse sentimento."
+      },
+      {
+        "id": "low-support", "dimension": "trust", "title": "Apoio em momentos difíceis",
+        "when": { "q": "re.support", "lte": 2 },
+        "basedOn": ["re.support"],
+        "why": "Você não sente que pode contar com a outra pessoa quando as coisas vão mal.",
+        "suggestion": "Diga, antes da próxima dificuldade, que tipo de apoio ajuda: ouvir, resolver ou estar presente.",
+        "limit": "A outra pessoa pode estar apoiando de um jeito que você não reconhece."
+      },
+      {
+        "id": "low-respect", "dimension": "respect", "title": "Limites pouco respeitados",
+        "when": { "q": "re.respect", "lte": 2 },
+        "basedOn": ["re.respect"],
+        "why": "Você não sente que opiniões e limites são respeitados.",
+        "suggestion": "Nomeie para si o limite que foi ultrapassado. Falar com alguém de confiança ou um profissional ajuda a avaliar a situação. Se houver medo de dizer isso à outra pessoa, procure apoio antes.",
+        "limit": "Uma única afirmação não descreve a relação inteira."
+      },
+      {
+        "id": "hard-talks", "dimension": "communication", "title": "Assuntos difíceis travam",
+        "when": { "any": [{ "q": "re.communication", "lte": 2 }, { "q": "re.repair", "in": ["ignore", "repeat"] }] },
+        "basedOn": ["re.communication", "re.repair"],
+        "why": "Os conflitos tendem a virar briga, silêncio ou a se repetir.",
+        "suggestion": "Combinem hora e um tema só. Cada pessoa resume o que entendeu antes de responder. Terapia de casal pode ajudar.",
+        "limit": "Comunicação é construída pelos dois; este retrato mostra apenas o seu lado."
+      },
+      {
+        "id": "children-differ", "dimension": "project", "title": "Filhos: desejos diferentes",
+        "when": { "any": [
+          { "all": [{ "q": "re.children", "eq": "yes" }, { "q": "re.children_partner", "eq": "no" }] },
+          { "all": [{ "q": "re.children", "eq": "no" }, { "q": "re.children_partner", "eq": "yes" }] }
+        ] },
+        "basedOn": ["re.children", "re.children_partner"],
+        "why": "O que você quer e o que a outra pessoa disse querer não coincidem.",
+        "suggestion": "Conversem com clareza, sem contar com que o tempo mude a opinião de alguém.",
+        "limit": "Opiniões podem mudar, e você relatou o que ouviu, não o que a pessoa responderia hoje."
+      },
+      {
+        "id": "marriage-differ", "dimension": "project", "title": "Casamento: expectativas diferentes",
+        "when": { "any": [
+          { "all": [{ "q": "re.marriage", "eq": "yes" }, { "q": "re.marriage_partner", "eq": "no" }] },
+          { "all": [{ "q": "re.marriage", "eq": "no" }, { "q": "re.marriage_partner", "eq": "yes" }] }
+        ] },
+        "basedOn": ["re.marriage", "re.marriage_partner"],
+        "why": "Um quer formalizar a união e o outro não.",
+        "suggestion": "Descubram o que o casamento representa para cada um: às vezes a divergência é sobre o rito, não sobre o compromisso.",
+        "limit": "Baseado no que você ouviu da outra pessoa."
+      },
+      {
+        "id": "not-talked", "dimension": "project", "title": "Assuntos de futuro ainda sem conversa",
+        "when": { "any": [
+          { "q": "re.children_partner", "eq": "never" },
+          { "q": "re.marriage_partner", "eq": "never" },
+          { "q": "re.finances", "eq": "never" },
+          { "q": "re.location", "eq": "never" }
+        ] },
+        "basedOn": ["re.children_partner", "re.marriage_partner", "re.finances", "re.location"],
+        "why": "Há temas do projeto de vida sobre os quais vocês ainda não conversaram.",
+        "suggestion": "Escolham um tema por vez, sem precisar decidir tudo na primeira conversa.",
+        "limit": "No começo de uma relação, é normal que muitos temas ainda não tenham surgido."
+      },
+      {
+        "id": "money-conflict", "dimension": "project", "title": "Dinheiro gera conflito",
+        "when": { "q": "re.finances", "eq": "conflict" },
+        "basedOn": ["re.finances"],
+        "why": "Você descreve o dinheiro como fonte frequente de conflito.",
+        "suggestion": "Definam o que é de cada um, o que é comum e como decidir gastos grandes.",
+        "limit": "Diferença de renda não é incompatibilidade; o que se avalia aqui é a falta de acordo."
+      },
+      {
+        "id": "location-differ", "dimension": "project", "title": "Lugares diferentes para viver",
+        "when": { "q": "re.location", "eq": "different" },
+        "basedOn": ["re.location"],
+        "why": "Vocês querem viver em lugares diferentes nos próximos anos.",
+        "suggestion": "Conversem sobre o que cada lugar oferece a cada um e por quanto tempo uma escolha valeria.",
+        "limit": "Planos de moradia mudam com trabalho e família."
+      },
+      {
+        "id": "no-reunion", "dimension": "distance", "title": "Distância sem horizonte definido",
+        "when": { "q": "re.reunion", "in": ["none", "intention"] },
+        "basedOn": ["re.reunion"],
+        "why": "Não há data para a distância acabar.",
+        "suggestion": "Combinem quando vão revisar o plano, mesmo que ainda não dê para fixar a mudança.",
+        "limit": "Algumas relações à distância funcionam bem por longos períodos."
+      },
+      {
+        "id": "move-unclear", "dimension": "distance", "title": "A mudança não está combinada",
+        "when": { "q": "re.mover", "in": ["assumed", "never"] },
+        "basedOn": ["re.mover", "re.reunion"],
+        "why": "Ainda não há conversa clara sobre quem se mudaria e o que deixaria para trás.",
+        "suggestion": "Ponham na mesa trabalho, estudo, família e dinheiro de quem mudaria, e o plano caso não dê certo.",
+        "limit": "Baseado somente na sua percepção do combinado."
+      },
+      {
+        "id": "distance-contact", "dimension": "distance", "title": "O contato não está suficiente",
+        "when": { "any": [{ "q": "re.contact", "lte": 2 }, { "q": "re.visits", "eq": "rarely" }] },
+        "basedOn": ["re.contact", "re.visits"],
+        "why": "Os encontros são raros ou o contato diário não basta para você.",
+        "suggestion": "Combinem um ritmo de contato e a data do próximo encontro, dentro do que o orçamento permite.",
+        "limit": "A frequência possível depende de dinheiro e trabalho, não só de vontade."
+      }
+    ],
+    "broad": {
+      "minimum": 3,
+      "title": "Vários pontos pedem atenção ao mesmo tempo",
+      "text": "Isso não decide nada sobre a relação. Pode ser útil refletir com calma e, se quiser, com um profissional, sozinho ou em casal, antes de qualquer decisão grande."
+    },
+    "limitations": [
+      "Este retrato tem só o seu lado da relação.",
+      "Os pontos vêm de regras simples sobre o que você declarou; não há medida de amor nem previsão de futuro.",
+      "Nenhuma resposta isolada justifica uma decisão sobre continuar ou não a relação."
+    ]
+  }
+}

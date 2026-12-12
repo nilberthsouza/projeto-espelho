@@ -103,6 +103,27 @@
       "when": {"all": [{"q": "ca.risk", "eq": "high"}, {"q": "ca.income_min", "minus": "ca.income", "gte": 1}]},
       "evidence": ["ca.risk", "ca.income", "ca.income_min"],
       "question": "Sua renda hoje está abaixo do mínimo que você declarou, e você aceitaria apostar tudo. O que sustenta você se a aposta demorar?"
+    },
+    {
+      "id": "relationship-future-unspoken", "priority": 2, "topic": "relationship",
+      "title": "Futuro sem conversa",
+      "when": { "all": [{ "q": "re.together", "eq": "yes" }, { "q": "re.location", "eq": "never" }] },
+      "evidence": ["re.together", "re.location"],
+      "question": "Você quer um futuro com essa pessoa, mas vocês nunca conversaram sobre onde viver. O que você está presumindo?"
+    },
+    {
+      "id": "relationship-trust-vs-check", "priority": 1, "topic": "relationship",
+      "title": "Confiar e conferir",
+      "when": { "all": [{ "q": "re.trust", "gte": 4 }, { "q": "re.check", "eq": "often" }] },
+      "evidence": ["re.trust", "re.check"],
+      "question": "Você diz confiar, mas sente necessidade frequente de conferir. De onde vem essa necessidade?"
+    },
+    {
+      "id": "relationship-distance-no-plan", "priority": 2, "topic": "relationship",
+      "title": "Futuro junto e distância",
+      "when": { "all": [{ "q": "re.together", "eq": "yes" }, { "q": "re.reunion", "eq": "none" }] },
+      "evidence": ["re.together", "re.reunion"],
+      "question": "Você quer construir um futuro junto, mas não há plano para a distância acabar. Que primeiro passo seria possível?"
     }
   ]
 }
