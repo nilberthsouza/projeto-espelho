@@ -10,6 +10,7 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 
 ## Última tarefa
 2026-12-12: Etapa 6 publicada (#22–#24 fechadas). Contraste AA testado.
+Tema roxo (branco e preto, com botão) publicado.
 Pendente: #25, testar com leitor de tela (NVDA ou Narrador) e teclado em todas as telas.
 
 ## Comandos

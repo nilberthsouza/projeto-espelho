@@ -1,6 +1,7 @@
 // Armazenamento local opcional. Nada sai do navegador.
 
 export const STORAGE_KEY = 'espelho:v1';
+export const THEME_KEY = 'espelho:tema';
 
 export const emptyState = () => ({
   version: 1,
@@ -41,6 +42,7 @@ export function createStorage(backend) {
     clear() {
       return safely(() => {
         backend.removeItem(STORAGE_KEY);
+        backend.removeItem(THEME_KEY);
         return true;
       }, false);
     }
