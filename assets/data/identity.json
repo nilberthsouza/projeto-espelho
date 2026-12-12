@@ -15,7 +15,7 @@
   },
   "questions": [
     {
-      "id": "id.direction", "type": "single", "required": true,
+      "id": "id.direction", "level": "short", "type": "single", "required": true,
       "text": "Você considera que sua vida está caminhando na direção que gostaria?",
       "options": [
         { "value": "yes", "label": "Sim", "next": ["id.keep", "id.future"] },
@@ -43,7 +43,7 @@
       ]
     },
     {
-      "id": "id.problem", "type": "multiple", "followUp": true, "required": true,
+      "id": "id.problem", "level": "short", "type": "multiple", "followUp": true, "required": true,
       "text": "Onde está o incômodo?",
       "options": [
         { "value": "work", "label": "Trabalho ou estudos" },
@@ -72,7 +72,7 @@
       ]
     },
     {
-      "id": "id.values", "type": "ranking", "role": "priorities", "required": true,
+      "id": "id.values", "level": "medium", "type": "ranking", "role": "priorities", "required": true,
       "text": "Ordene do que mais importa para o que menos importa hoje.",
       "options": [
         { "value": "family", "label": "Família" },
@@ -83,12 +83,12 @@
       ]
     },
     {
-      "id": "id.stability", "type": "agreement", "required": true,
+      "id": "id.stability", "level": "short", "type": "agreement", "required": true,
       "text": "Estabilidade financeira é uma prioridade para mim.",
       "indicators": { "stability": 1 }, "weight": 2
     },
     {
-      "id": "id.venture", "type": "single", "required": true,
+      "id": "id.venture", "level": "short", "type": "single", "required": true,
       "text": "Você aceitaria ficar três anos sem renda estável para construir algo seu?",
       "weight": 2,
       "options": [
@@ -98,7 +98,7 @@
       ]
     },
     {
-      "id": "id.runway", "type": "single", "followUp": true, "required": true,
+      "id": "id.runway", "level": "short", "type": "single", "followUp": true, "required": true,
       "text": "Hoje, por quantos meses você se manteria sem renda?",
       "options": [
         { "value": "none", "label": "Menos de 3 meses" },
@@ -107,7 +107,7 @@
       ]
     },
     {
-      "id": "id.hours", "type": "single", "required": true,
+      "id": "id.hours", "level": "short", "type": "single", "required": true,
       "text": "Somando trabalho e estudo, quantas horas sua semana consome?",
       "options": [
         { "value": "lt30", "label": "Menos de 30" },
@@ -117,7 +117,7 @@
       ]
     },
     {
-      "id": "id.reduce", "type": "single", "followUp": true, "required": true,
+      "id": "id.reduce", "level": "short", "type": "single", "followUp": true, "required": true,
       "text": "Você pretende reduzir essa carga no próximo ano?",
       "options": [
         { "value": "yes", "label": "Sim, já tenho um plano" },
@@ -136,13 +136,13 @@
       "indicators": { "autonomy": -1, "stability": 1 }
     },
     {
-      "id": "id.ambition", "type": "scale", "required": true,
+      "id": "id.ambition", "level": "medium", "type": "scale", "required": true,
       "text": "O quanto você quer ir além do que as pessoas ao seu redor alcançaram?",
       "scale": { "min": 0, "max": 10, "minLabel": "Nada", "maxLabel": "Muito" },
       "indicators": { "ambition": 1 }
     },
     {
-      "id": "id.discipline", "type": "single", "required": true,
+      "id": "id.discipline", "level": "short", "type": "single", "required": true,
       "text": "Pense no último plano de longo prazo que você começou. O que aconteceu?",
       "options": [
         { "value": "done", "label": "Concluí ou sigo firme", "effects": { "discipline": 0.9 } },
@@ -165,7 +165,7 @@
       ]
     },
     {
-      "id": "id.social", "type": "single", "required": true,
+      "id": "id.social", "level": "medium", "type": "single", "required": true,
       "text": "Depois de uma semana cansativa, o que te recupera?",
       "options": [
         { "value": "alone", "label": "Ficar sozinho", "effects": { "sociability": 0.15 } },
@@ -179,16 +179,16 @@
       "indicators": { "recognition": 1 }
     },
     {
-      "id": "id.family", "type": "agreement", "required": true,
+      "id": "id.family", "level": "medium", "type": "agreement", "required": true,
       "text": "Minhas grandes decisões passam primeiro pelo efeito na minha família.",
       "indicators": { "family": 1 }
     },
     {
-      "id": "id.health", "type": "agreement", "required": true,
+      "id": "id.health", "level": "short", "type": "agreement", "required": true,
       "text": "Cuidar da saúde é uma prioridade para mim."
     },
     {
-      "id": "id.exercise", "type": "single", "required": true,
+      "id": "id.exercise", "level": "short", "type": "single", "required": true,
       "text": "Com que frequência você pratica atividade física, como academia, futebol, basquete, corrida ou ciclismo?",
       "options": [
         { "value": "none", "label": "Não pratico nada" },
@@ -198,7 +198,7 @@
       ]
     },
     {
-      "id": "id.exercise_cost", "type": "single", "required": true,
+      "id": "id.exercise_cost", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "id.exercise", "eq": "intense" },
       "text": "Os treinos já custaram lesão, cansaço constante, sono, trabalho ou convivência?",
       "options": [
@@ -208,7 +208,7 @@
       ]
     },
     {
-      "id": "id.money", "type": "single", "required": true,
+      "id": "id.money", "level": "medium", "type": "single", "required": true,
       "text": "Se sobrasse um dinheiro inesperado hoje, o que você faria primeiro?",
       "options": [
         { "value": "save", "label": "Guardaria para emergências", "effects": { "stability": 0.9 } },
@@ -219,7 +219,7 @@
       ]
     },
     {
-      "id": "id.debt", "type": "single", "followUp": true, "required": true,
+      "id": "id.debt", "level": "medium", "type": "single", "followUp": true, "required": true,
       "text": "Essas contas têm tirado seu sono?",
       "options": [
         { "value": "often", "label": "Sim, com frequência" },
@@ -244,7 +244,7 @@
       ]
     },
     {
-      "id": "id.work_drain", "type": "single", "required": true,
+      "id": "id.work_drain", "level": "medium", "type": "single", "required": true,
       "text": "E o que mais desgasta?",
       "options": [
         { "value": "control", "label": "Ser controlado nos detalhes", "effects": { "autonomy": 0.9 } },
@@ -255,7 +255,7 @@
       ]
     },
     {
-      "id": "id.stuck", "type": "single", "followUp": true, "required": true,
+      "id": "id.stuck", "level": "medium", "type": "single", "followUp": true, "required": true,
       "text": "Há quanto tempo essa sensação existe?",
       "options": [
         { "value": "months", "label": "Alguns meses" },
@@ -274,11 +274,11 @@
       ]
     },
     {
-      "id": "id.future_clear", "type": "agreement", "required": true,
+      "id": "id.future_clear", "level": "medium", "type": "agreement", "required": true,
       "text": "Consigo descrever como quero que minha vida esteja daqui a cinco anos."
     },
     {
-      "id": "id.future_blur", "type": "single", "required": true,
+      "id": "id.future_blur", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "id.future_clear", "lte": 2 },
       "text": "O que mais atrapalha enxergar esse futuro?",
       "options": [

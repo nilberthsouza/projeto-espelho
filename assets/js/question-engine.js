@@ -1,6 +1,8 @@
 // Controla perguntas, condições e ramificações. Não conhece a interface.
 
-export const TYPES = ['single', 'comparison', 'multiple', 'scale', 'agreement', 'text', 'ranking'];
+export const TYPES = ['single', 'comparison', 'multiple', 'scale', 'agreement', 'text', 'ranking', 'number'];
+export const LEVELS = ['short', 'medium', 'full'];
+export const NUMBER_LIMIT = 10_000_000;
 const CHOICE_TYPES = ['single', 'comparison', 'multiple', 'ranking'];
 const OPERATORS = ['eq', 'neq', 'in', 'includes', 'gte', 'lte', 'answered'];
 export const TEXT_LIMIT = 500;
@@ -61,11 +63,24 @@ export function validateAnswer(question, value) {
       const { min, max } = scaleRange(question);
       return Number.isInteger(value) && value >= min && value <= max;
     }
+    case 'number':
+      return Number.isFinite(value) && value > 0 && value <= NUMBER_LIMIT;
     case 'text':
       return typeof value === 'string' && value.length <= TEXT_LIMIT;
     default:
       return false;
   }
+}
+
+/**
+ * Perguntas da versão escolhida. Entram também as que já foram respondidas e as
+ * que uma resposta anterior pede para aprofundar.
+ */
+export function questionsFor(questions, level, answers) {
+  const limit = LEVELS.indexOf(level);
+  return questions.filter((q) => LEVELS.indexOf(q.level ?? 'full') <= limit
+    || isAnswered(answers[q.id])
+    || (q.deepenIf !== undefined && evaluate(q.deepenIf, answers)));
 }
 
 function followUpsOf(question, value) {
@@ -160,6 +175,8 @@ export function validateQuestions(questions) {
       errors.push(`${id}: escala inválida`);
     }
     checkCondition(question.showIf, known, id, errors);
+    checkCondition(question.deepenIf, known, id, errors);
+    if (question.level && !LEVELS.includes(question.level)) errors.push(`${id}: versão desconhecida "${question.level}"`);
 
     const nextIds = [...(question.next ?? []), ...(options ?? []).flatMap((o) => o.next ?? [])];
     for (const nextId of nextIds) {

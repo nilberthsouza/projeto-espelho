@@ -3,6 +3,7 @@ import { resolvePath } from './question-engine.js';
 import { computeIndicators, detectThemes } from './scoring-engine.js';
 import { resolutionStatus, RESOLUTIONS } from './decision-engine.js';
 import { analyzeCareer } from './career-engine.js';
+import { projectSalary, describeSalary } from './salary-engine.js';
 import { analyzeRelationship, relationshipContradictions } from './relationship-engine.js';
 
 export const CONFIDENCE_LABELS = { certain: 'Certo', probable: 'Provável', hypothesis: 'Hipótese' };
@@ -47,6 +48,7 @@ export function answerLabel(question, value) {
     const list = (Array.isArray(value) ? value : [value]).map((v) => labels.get(v) ?? v);
     return list.join(question.type === 'ranking' ? ' › ' : ', ');
   }
+  if (question.type === 'number') return `R$ ${value.toLocaleString('pt-BR')}`;
   if (question.type === 'agreement') return `${value} de 5 (concordância)`;
   if (question.type === 'scale') return `${value} de ${question.scale.max}`;
   return String(value);
@@ -101,6 +103,7 @@ export function buildReport(bank, state) {
   return {
     relationship,
     career,
+    salary: bank.career?.salary ? describeSalary(bank.career.salary, projectSalary(bank.career.salary, answers)) : null,
     answeredCount: answered.length,
     totalCount: path.length,
     priorities,
@@ -199,6 +202,11 @@ export function toMarkdown(report) {
     }
   }
   if (report.career) lines.push(...careerMarkdown(report.career));
+  if (report.salary) {
+    const { title, lines: facts, verdict, note, sources } = report.salary;
+    lines.push('', `## ${title}`, '', ...facts.map((fact) => `- ${fact}`), '', `**${verdict}**`, '', note, '',
+      ...sources.map((source) => `- [${source.label}](${source.url})`));
+  }
   if (report.relationship) lines.push(...relationshipMarkdown(report.relationship));
   if (report.words.length) {
     lines.push('', '## Nas suas palavras', '');

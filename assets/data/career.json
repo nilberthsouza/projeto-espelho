@@ -5,7 +5,7 @@
   "indicators": {},
   "questions": [
     {
-      "id": "ca.situation", "type": "single", "required": true,
+      "id": "ca.situation", "level": "short", "type": "single", "required": true,
       "text": "Qual é a sua situação hoje?",
       "options": [
         { "value": "working", "label": "Trabalhando" },
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "id": "ca.education", "type": "single", "required": true,
+      "id": "ca.education", "level": "short", "type": "single", "required": true,
       "text": "Qual é a sua maior escolaridade?",
       "options": [
         { "value": 1, "label": "Ensino fundamental" },
@@ -28,7 +28,7 @@
       ]
     },
     {
-      "id": "ca.course_area", "type": "single", "required": true,
+      "id": "ca.course_area", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "ca.education", "gte": 3 },
       "text": "Em que área é essa formação?",
       "options": [
@@ -48,11 +48,11 @@
       "text": "Qual curso?"
     },
     {
-      "id": "ca.profession", "type": "text",
+      "id": "ca.profession", "level": "medium", "type": "text",
       "text": "Qual é a sua profissão ou o seu cargo, atual ou mais recente? Não precisa citar empresa."
     },
     {
-      "id": "ca.trade", "type": "single", "required": true,
+      "id": "ca.trade", "level": "short", "type": "single", "required": true,
       "text": "Trabalhar é diferente de ter profissão. Você tem um ofício que consegue levar para qualquer lugar, como cabeleireiro, técnico, eletricista, enfermeiro ou programador?",
       "options": [
         { "value": "yes", "label": "Sim, tenho uma profissão ou um ofício" },
@@ -61,7 +61,7 @@
       ]
     },
     {
-      "id": "ca.field", "type": "single", "required": true,
+      "id": "ca.field", "level": "short", "type": "single", "required": true,
       "text": "Em que área você atua ou atuou por último?",
       "options": [
         { "value": "tech", "label": "Tecnologia" },
@@ -76,7 +76,7 @@
       ]
     },
     {
-      "id": "ca.experience", "type": "single", "required": true,
+      "id": "ca.experience", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "ca.field", "neq": "none" },
       "text": "Quanto tempo de experiência você tem nessa área?",
       "options": [
@@ -87,7 +87,7 @@
       ]
     },
     {
-      "id": "ca.bond", "type": "single", "required": true,
+      "id": "ca.bond", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "ca.situation", "in": ["working", "both"] },
       "text": "Qual é o seu vínculo de trabalho?",
       "options": [
@@ -101,7 +101,7 @@
       ]
     },
     {
-      "id": "ca.income", "type": "single", "required": true,
+      "id": "ca.income", "level": "short", "type": "single", "required": true,
       "text": "Em que faixa está sua renda mensal hoje, em salários mínimos (SM)?",
       "options": [
         { "value": 0, "label": "Sem renda própria" },
@@ -113,7 +113,7 @@
       ]
     },
     {
-      "id": "ca.satisfaction", "type": "single", "required": true,
+      "id": "ca.satisfaction", "level": "medium", "type": "single", "required": true,
       "showIf": {"q": "ca.income", "gte": 1},
       "text": "Como você se sente em relação à sua renda atual?",
       "options": [
@@ -123,7 +123,7 @@
       ]
     },
     {
-      "id": "ca.housing", "type": "single", "required": true,
+      "id": "ca.housing", "level": "short", "type": "single", "required": true,
       "text": "Com quem você mora?",
       "options": [
         {"value": "family", "label": "Com meus pais ou outros familiares"},
@@ -133,7 +133,7 @@
       ]
     },
     {
-      "id": "ca.alone", "type": "single", "required": true,
+      "id": "ca.alone", "level": "short", "type": "single", "required": true,
       "showIf": {"q": "ca.housing", "eq": "family"},
       "text": "Sua renda daria para você se manter morando por conta própria?",
       "options": [
@@ -143,7 +143,7 @@
       ]
     },
     {
-      "id": "ca.family_relation", "type": "single", "required": true,
+      "id": "ca.family_relation", "level": "short", "type": "single", "required": true,
       "showIf": {"q": "ca.housing", "eq": "family"},
       "text": "Como seus pais ou familiares veem as suas escolhas?",
       "options": [
@@ -154,7 +154,7 @@
       ]
     },
     {
-      "id": "ca.home_env", "type": "multiple", "required": true,
+      "id": "ca.home_env", "level": "medium", "deepenIf": {"q": "ca.family_relation", "in": ["tense", "disapprove"]}, "type": "multiple", "required": true,
       "showIf": { "q": "ca.housing", "eq": "family" },
       "text": "O que incomoda você no ambiente de casa?",
       "options": [
@@ -166,7 +166,7 @@
       ]
     },
     {
-      "id": "ca.leave_home", "type": "single", "required": true,
+      "id": "ca.leave_home", "level": "short", "type": "single", "required": true,
       "showIf": {"q": "ca.housing", "eq": "family"},
       "text": "Você tem previsão de morar por conta própria?",
       "options": [
@@ -177,7 +177,16 @@
       ]
     },
     {
-      "id": "ca.vehicle", "type": "single", "required": true,
+      "id": "ca.savings", "level": "short", "type": "single", "required": true,
+      "text": "Você tem dinheiro guardado ou investido?",
+      "options": [
+        {"value": "invest", "label": "Tenho reserva e investimentos"},
+        {"value": "reserve", "label": "Só uma reserva"},
+        {"value": "none", "label": "Nada no momento"}
+      ]
+    },
+    {
+      "id": "ca.vehicle", "level": "medium", "deepenIf": {"q": "ca.savings", "eq": "none"}, "type": "single", "required": true,
       "text": "Você tem carro ou moto?",
       "options": [
         {"value": "paid", "label": "Sim, quitado"},
@@ -187,7 +196,7 @@
       ]
     },
     {
-      "id": "ca.license", "type": "single", "required": true,
+      "id": "ca.license", "level": "medium", "deepenIf": {"q": "ca.savings", "eq": "none"}, "type": "single", "required": true,
       "text": "E carteira de habilitação (CNH)?",
       "options": [
         {"value": "yes", "label": "Tenho"},
@@ -196,7 +205,7 @@
       ]
     },
     {
-      "id": "ca.installments", "type": "multiple", "required": true,
+      "id": "ca.installments", "level": "short", "type": "multiple", "required": true,
       "text": "Você está pagando parcelas de algum destes itens?",
       "options": [
         {"value": "phone", "label": "Celular"},
@@ -206,7 +215,7 @@
       ]
     },
     {
-      "id": "ca.spending", "type": "multiple", "required": true, "max": 2,
+      "id": "ca.spending", "level": "medium", "deepenIf": {"q": "ca.savings", "eq": "none"}, "type": "multiple", "required": true, "max": 2,
       "showIf": { "q": "ca.income", "gte": 1 },
       "text": "Tirando o essencial, para onde vai a maior parte do seu dinheiro? Escolha até dois.",
       "options": [
@@ -219,7 +228,7 @@
       ]
     },
     {
-      "id": "ca.pension", "type": "single", "required": true,
+      "id": "ca.pension", "level": "short", "type": "single", "required": true,
       "showIf": {"any": [{"q": "ca.bond", "in": ["contract", "self", "business", "intern", "informal"]}, {"q": "ca.situation", "in": ["studying", "searching", "away"]}]},
       "text": "Você contribui para a previdência (INSS ou outro plano)?",
       "options": [
@@ -229,16 +238,7 @@
       ]
     },
     {
-      "id": "ca.savings", "type": "single", "required": true,
-      "text": "Você tem dinheiro guardado ou investido?",
-      "options": [
-        {"value": "invest", "label": "Tenho reserva e investimentos"},
-        {"value": "reserve", "label": "Só uma reserva"},
-        {"value": "none", "label": "Nada no momento"}
-      ]
-    },
-    {
-      "id": "ca.location", "type": "single", "required": true,
+      "id": "ca.location", "level": "medium", "type": "single", "required": true,
       "text": "Onde você mora hoje?",
       "options": [
         { "value": "metro", "label": "Capital ou região metropolitana" },
@@ -249,7 +249,7 @@
       ]
     },
     {
-      "id": "ca.mobility", "type": "single", "required": true,
+      "id": "ca.mobility", "level": "short", "type": "single", "required": true,
       "text": "Você se mudaria por uma oportunidade de trabalho?",
       "options": [
         { "value": "yes", "label": "Sim" },
@@ -258,7 +258,7 @@
       ]
     },
     {
-      "id": "ca.income_goal", "type": "single", "required": true,
+      "id": "ca.income_goal", "level": "short", "type": "single", "required": true,
       "text": "Que renda mensal você gostaria de alcançar?",
       "options": [
         { "value": 1, "label": "Até 2 SM" },
@@ -269,7 +269,7 @@
       ]
     },
     {
-      "id": "ca.income_min", "type": "single", "required": true,
+      "id": "ca.income_min", "level": "medium", "type": "single", "required": true,
       "text": "E qual é o mínimo de que você precisa para viver com tranquilidade?",
       "options": [
         { "value": 1, "label": "Até 2 SM" },
@@ -280,7 +280,7 @@
       ]
     },
     {
-      "id": "ca.deadline", "type": "single", "required": true,
+      "id": "ca.deadline", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "ca.income_goal", "minus": "ca.income", "gte": 1 },
       "text": "Em quanto tempo você quer chegar à renda desejada?",
       "options": [
@@ -291,7 +291,28 @@
       ]
     },
     {
-      "id": "ca.need",
+      "id": "ca.salary", "level": "short",
+      "type": "number",
+      "required": false,
+      "showIf": {
+        "q": "ca.income_goal",
+        "minus": "ca.income",
+        "gte": 1
+      },
+      "text": "Para fazer a conta: quanto você ganha por mês hoje, em reais? Se preferir, pule."
+    },
+    {
+      "id": "ca.salary_goal", "level": "short",
+      "type": "number",
+      "required": false,
+      "showIf": {
+        "q": "ca.salary",
+        "gte": 1
+      },
+      "text": "E quanto quer ganhar por mês, em reais de hoje, quando chegar lá?"
+    },
+    {
+      "id": "ca.need", "level": "short",
       "type": "multiple",
       "required": true,
       "showIf": {
@@ -336,7 +357,7 @@
       ]
     },
     {
-      "id": "ca.avoid",
+      "id": "ca.avoid", "level": "short",
       "type": "multiple",
       "required": true,
       "showIf": {
@@ -381,7 +402,7 @@
       ]
     },
     {
-      "id": "ca.move", "type": "single", "required": true,
+      "id": "ca.move", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "ca.field", "neq": "none" },
       "text": "Sobre a sua área, o que você quer?",
       "options": [
@@ -391,7 +412,7 @@
       ]
     },
     {
-      "id": "ca.sectors", "type": "multiple", "required": true, "max": 3,
+      "id": "ca.sectors", "level": "medium", "type": "multiple", "required": true, "max": 3,
       "showIf": { "any": [{ "q": "ca.move", "eq": "change" }, { "q": "ca.field", "eq": "none" }] },
       "text": "Em quais setores você gostaria de atuar? Escolha até três.",
       "options": [
@@ -406,7 +427,7 @@
       ]
     },
     {
-      "id": "ca.mode", "type": "single", "required": true,
+      "id": "ca.mode", "level": "medium", "type": "single", "required": true,
       "text": "Qual modalidade de trabalho você prefere?",
       "options": [
         { "value": "remote", "label": "Remoto" },
@@ -416,7 +437,7 @@
       ]
     },
     {
-      "id": "ca.nature", "type": "multiple", "required": true, "max": 2,
+      "id": "ca.nature", "level": "medium", "type": "multiple", "required": true, "max": 2,
       "text": "Que tipo de trabalho combina com você? Escolha até dois.",
       "options": [
         { "value": "analyze", "label": "Analisar e resolver problemas" },
@@ -440,7 +461,7 @@
       ]
     },
     {
-      "id": "ca.study", "type": "single", "required": true,
+      "id": "ca.study", "level": "short", "type": "single", "required": true,
       "text": "Quantas horas por semana você consegue dedicar a estudar, de forma realista?",
       "options": [
         { "value": 0, "label": "Nenhuma, por enquanto" },
@@ -450,7 +471,7 @@
       ]
     },
     {
-      "id": "ca.screen", "type": "single", "required": true,
+      "id": "ca.screen", "level": "short", "type": "single", "required": true,
       "text": "Num dia comum, quanto tempo vai para jogos online, séries ou vídeos?",
       "options": [
         { "value": 0, "label": "Menos de 1 hora" },
@@ -460,7 +481,7 @@
       ]
     },
     {
-      "id": "ca.screen_excess", "type": "single", "required": true,
+      "id": "ca.screen_excess", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "ca.screen", "gte": 2 },
       "text": "Para você, isso é mais do que deveria?",
       "options": [
@@ -470,7 +491,7 @@
       ]
     },
     {
-      "id": "ca.risk", "type": "single", "required": true,
+      "id": "ca.risk", "level": "medium", "type": "single", "required": true,
       "text": "Para chegar onde quer no trabalho, que risco você aceita?",
       "options": [
         { "value": "low", "label": "Só troco quando o próximo passo estiver garantido" },
@@ -479,7 +500,7 @@
       ]
     },
     {
-      "id": "ca.barriers", "type": "multiple", "required": true, "max": 3,
+      "id": "ca.barriers", "level": "medium", "deepenIf": {"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, "type": "multiple", "required": true, "max": 3,
       "text": "O que hoje mais te trava? Escolha até três.",
       "options": [
         { "value": "money", "label": "Dinheiro", "advice": "Separe o que exige pagamento do que dá para começar de graça, e defina quanto de reserva precisa antes de mexer na renda." },
@@ -492,6 +513,22 @@
     }
   ],
   "career": {
+    "salary": {
+      "stayRate": 0.01,
+      "switchRate": 0.07,
+      "yearsPerSwitch": 2,
+      "note": "São médias do emprego formal no Brasil, acima da inflação, e não uma previsão para você. O ganho por troca vale para quem pede demissão, foi lido do gráfico do Banco Central e vem caindo. Fazer uma troca a cada dois anos é uma suposição do Espelho, e o prazo usado é o limite da faixa que você escolheu.",
+      "sources": [
+        {
+          "label": "Reajustes em acordos coletivos, julho a setembro de 2026 (Banco Central, via CNN Brasil)",
+          "url": "https://www.cnnbrasil.com.br/economia/money/macroeconomia/bc-reajuste-salarial-real-medio-foi-de-099-entre-julho-e-setembro/"
+        },
+        {
+          "label": "Trocas de emprego e prêmio salarial (Banco Central, setembro de 2025)",
+          "url": "https://www.bcb.gov.br/content/ri/relatorioinflacao/202509/rpm202509b2p.pdf"
+        }
+      ]
+    },
     "dimensions": [
       { "id": "education", "label": "Formação", "needs": ["ca.education"] },
       { "id": "experience", "label": "Experiência", "needs": ["ca.experience", "ca.income", "ca.income_goal", "ca.deadline"], "optionalWhen": { "ca.experience": { "q": "ca.field", "eq": "none" }, "ca.deadline": { "q": "ca.income_goal", "minus": "ca.income", "lte": 0 } } },

@@ -12,7 +12,7 @@
   },
   "questions": [
     {
-      "id": "dr.search", "type": "multiple", "required": true, "max": 3,
+      "id": "dr.search", "level": "medium", "type": "multiple", "required": true, "max": 3,
       "text": "O que você pesquisa sem ninguém pedir? Escolha até três.",
       "options": [
         { "value": "business", "label": "Negócios e dinheiro", "themes": ["build", "freedom"] },
@@ -34,7 +34,7 @@
       ]
     },
     {
-      "id": "dr.money", "type": "single", "required": true,
+      "id": "dr.money", "level": "short", "type": "single", "required": true,
       "text": "Se dinheiro não fosse um problema, o que ocuparia a maior parte da sua semana?",
       "options": [
         { "value": "project", "label": "Um projeto meu", "themes": ["build"] },
@@ -50,7 +50,7 @@
       "text": "Depois de um ano descansado, o que você começaria a sentir falta de fazer?"
     },
     {
-      "id": "dr.flow", "type": "single", "required": true,
+      "id": "dr.flow", "level": "medium", "type": "single", "required": true,
       "text": "Qual atividade mais faz você perder a noção do tempo?",
       "options": [
         { "value": "solve", "label": "Resolver um problema difícil", "themes": ["knowledge"] },
@@ -65,7 +65,7 @@
       "text": "Quando foi a última vez que aconteceu, e o que você estava fazendo?"
     },
     {
-      "id": "dr.abandoned", "type": "single", "required": true,
+      "id": "dr.abandoned", "level": "short", "type": "single", "required": true,
       "text": "Existe um projeto ou desejo que você deixou para trás?",
       "options": [
         { "value": "yes", "label": "Sim, e ainda penso nele", "next": ["dr.which", "dr.why"] },
@@ -75,7 +75,7 @@
     },
     { "id": "dr.which", "type": "text", "followUp": true, "text": "Qual era?" },
     {
-      "id": "dr.why", "type": "single", "followUp": true, "required": true,
+      "id": "dr.why", "level": "short", "type": "single", "followUp": true, "required": true,
       "text": "O que mais pesou para deixá-lo?",
       "options": [
         { "value": "money", "label": "Dinheiro" },
@@ -85,7 +85,7 @@
       ]
     },
     {
-      "id": "dr.judged", "type": "single", "required": true,
+      "id": "dr.judged", "level": "medium", "type": "single", "required": true,
       "text": "Se ninguém pudesse julgar sua escolha, o que você tentaria?",
       "options": [
         { "value": "risk", "label": "Largar o certo para empreender", "themes": ["build", "freedom"] },
@@ -124,7 +124,7 @@
       "text": "O que essa pessoa faz que você gostaria de fazer também?"
     },
     {
-      "id": "dr.hobby", "type": "multiple", "required": true, "max": 3,
+      "id": "dr.hobby", "level": "medium", "type": "multiple", "required": true, "max": 3,
       "text": "No tempo livre, o que você faz só por gosto? Escolha até três.",
       "options": [
         { "value": "make", "label": "Faço ou conserto coisas, desenho, toco, escrevo", "themes": ["express", "build"] },
@@ -136,7 +136,7 @@
       ]
     },
     {
-      "id": "dr.hobby_gap", "type": "single", "followUp": true, "required": true,
+      "id": "dr.hobby_gap", "level": "medium", "type": "single", "followUp": true, "required": true,
       "text": "O que mais tem tirado esse espaço?",
       "options": [
         { "value": "time", "label": "Falta de tempo" },
@@ -158,7 +158,7 @@
       ]
     },
     {
-      "id": "dr.step", "type": "single", "required": true,
+      "id": "dr.step", "level": "short", "type": "single", "required": true,
       "text": "Nos últimos doze meses, você fez algo concreto na direção de um desses desejos?",
       "options": [
         { "value": "yes", "label": "Sim, algo que avançou" },
@@ -167,7 +167,7 @@
       ]
     },
     {
-      "id": "dr.step_why", "type": "text", "followUp": true,
+      "id": "dr.step_why", "level": "medium", "type": "text", "followUp": true,
       "text": "Qual seria o menor passo possível no próximo mês?"
     },
     {

@@ -38,7 +38,7 @@ const together = (answers) => ({
 const money = (answers) => ({
   'ca.satisfaction': 'ok', 'ca.housing': 'alone', 'ca.alone': 'tight', 'ca.vehicle': 'no', 'ca.license': 'yes',
   'ca.installments': ['none'], 'ca.pension': 'yes', 'ca.savings': 'reserve', 'ca.trade': 'yes',
-  'ca.family_relation': 'good', 'ca.leave_home': 'intention', 'ca.screen': 1, 'ca.screen_excess': 'no', 'ca.need': ['study'], 'ca.avoid': ['none'], 'ca.home_env': ['fine'], 'ca.spending': ['save'],
+  'ca.family_relation': 'good', 'ca.leave_home': 'intention', 'ca.screen': 1, 'ca.screen_excess': 'no', 'ca.need': ['study'], 'ca.avoid': ['none'], 'ca.salary': 3000, 'ca.salary_goal': 6000, 'ca.home_env': ['fine'], 'ca.spending': ['save'],
   ...answers
 });
 

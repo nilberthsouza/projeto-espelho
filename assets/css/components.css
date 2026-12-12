@@ -90,6 +90,10 @@ fieldset.card legend { font-weight: 600; padding: 0 .4rem; }
 .ranking li span { display: inline-block; min-width: min(14rem, 50%); }
 .ranking .btn { margin-right: .35rem; }
 
+input.number {
+  width: 100%; max-width: 16rem; padding: .7rem .8rem; font: inherit;
+  color: inherit; background: transparent; border: 1px solid var(--muted); border-radius: .5rem;
+}
 textarea {
   width: 100%;
   font: inherit;

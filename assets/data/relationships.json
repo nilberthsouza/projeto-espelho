@@ -5,7 +5,7 @@
   "indicators": {},
   "questions": [
     {
-      "id": "re.status", "type": "single", "required": true,
+      "id": "re.status", "level": "short", "type": "single", "required": true,
       "text": "Qual é a sua situação afetiva hoje?",
       "options": [
         { "value": "casual", "label": "Ficando, ou em algo ainda sem nome" },
@@ -16,7 +16,7 @@
       ]
     },
     {
-      "id": "re.fear", "type": "single", "required": true,
+      "id": "re.fear", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Você já sentiu medo da reação dessa pessoa?",
       "options": [
@@ -27,7 +27,7 @@
       ]
     },
     {
-      "id": "re.control", "type": "multiple", "required": true,
+      "id": "re.control", "level": "short", "type": "multiple", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Essa pessoa controla ou proíbe alguma destas coisas na sua vida?",
       "options": [
@@ -40,7 +40,7 @@
       ]
     },
     {
-      "id": "re.violence", "type": "multiple", "required": true,
+      "id": "re.violence", "level": "short", "type": "multiple", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Alguma destas situações já aconteceu nesta relação?",
       "options": [
@@ -54,7 +54,7 @@
       ]
     },
     {
-      "id": "re.duration", "type": "single", "required": true,
+      "id": "re.duration", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Há quanto tempo vocês estão juntos?",
       "options": [
@@ -64,7 +64,7 @@
       ]
     },
     {
-      "id": "re.distance", "type": "single", "required": true,
+      "id": "re.distance", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "re.status", "in": ["casual", "dating", "married"] },
       "text": "Vocês moram em cidades diferentes?",
       "options": [
@@ -78,7 +78,7 @@
       "text": "A iniciativa de procurar, combinar e planejar é dividida entre nós."
     },
     {
-      "id": "re.effort", "type": "agreement", "required": true,
+      "id": "re.effort", "level": "medium", "type": "agreement", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Sinto que me esforço muito mais do que a outra pessoa para a relação funcionar."
     },
@@ -94,7 +94,7 @@
       ]
     },
     {
-      "id": "re.trust", "type": "agreement", "required": true,
+      "id": "re.trust", "level": "short", "type": "agreement", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Confio no que essa pessoa me diz."
     },
@@ -109,12 +109,12 @@
       ]
     },
     {
-      "id": "re.respect", "type": "agreement", "required": true,
+      "id": "re.respect", "level": "medium", "type": "agreement", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Minhas opiniões e meus limites são respeitados."
     },
     {
-      "id": "re.communication", "type": "agreement", "required": true,
+      "id": "re.communication", "level": "medium", "type": "agreement", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Conseguimos falar de assuntos difíceis sem que vire briga ou silêncio."
     },
@@ -130,12 +130,12 @@
       ]
     },
     {
-      "id": "re.support", "type": "agreement", "required": true,
+      "id": "re.support", "level": "medium", "type": "agreement", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Posso contar com essa pessoa quando as coisas vão mal."
     },
     {
-      "id": "re.satisfaction",
+      "id": "re.satisfaction", "level": "short",
       "type": "agreement",
       "required": true,
       "showIf": {
@@ -145,7 +145,7 @@
       "text": "Estou satisfeito com a relação como ela está hoje."
     },
     {
-      "id": "re.betrayal",
+      "id": "re.betrayal", "level": "medium", "deepenIf": {"any": [{"q": "re.satisfaction", "lte": 2}, {"q": "re.trust", "lte": 2}]},
       "type": "scale",
       "showIf": {
         "q": "re.status",
@@ -160,7 +160,7 @@
       }
     },
     {
-      "id": "re.together", "type": "single", "required": true,
+      "id": "re.together", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Você quer construir um futuro com essa pessoa?",
       "options": [
@@ -170,7 +170,7 @@
       ]
     },
     {
-      "id": "re.children", "type": "single", "required": true,
+      "id": "re.children", "level": "short", "type": "single", "required": true,
       "text": "Sobre ter filhos (ou mais filhos), o que você quer?",
       "options": [
         { "value": "yes", "label": "Quero" },
@@ -179,7 +179,7 @@
       ]
     },
     {
-      "id": "re.children_partner", "type": "single", "required": true,
+      "id": "re.children_partner", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "E o que a outra pessoa já disse querer sobre filhos?",
       "options": [
@@ -190,7 +190,7 @@
       ]
     },
     {
-      "id": "re.marriage", "type": "single", "required": true,
+      "id": "re.marriage", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "married" },
       "text": "Você quer casar ou formalizar uma união algum dia?",
       "options": [
@@ -200,7 +200,7 @@
       ]
     },
     {
-      "id": "re.marriage_partner", "type": "single", "required": true,
+      "id": "re.marriage_partner", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.status", "in": ["casual", "dating", "living"] },
       "text": "E o que a outra pessoa já disse querer sobre casamento?",
       "options": [
@@ -211,7 +211,7 @@
       ]
     },
     {
-      "id": "re.finances", "type": "single", "required": true,
+      "id": "re.finances", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Como vocês lidam com dinheiro e planos financeiros?",
       "options": [
@@ -222,7 +222,7 @@
       ]
     },
     {
-      "id": "re.location", "type": "single", "required": true,
+      "id": "re.location", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.status", "neq": "none" },
       "text": "Sobre onde viver nos próximos anos, como vocês estão?",
       "options": [
@@ -232,7 +232,7 @@
       ]
     },
     {
-      "id": "re.abroad", "type": "single", "required": true,
+      "id": "re.abroad", "level": "short", "type": "single", "required": true,
       "text": "Você quer morar fora do país algum dia?",
       "options": [
         {"value": "yes", "label": "Quero"},
@@ -241,7 +241,7 @@
       ]
     },
     {
-      "id": "re.partner_abroad", "type": "single", "required": true,
+      "id": "re.partner_abroad", "level": "short", "type": "single", "required": true,
       "showIf": {"all": [{"q": "re.status", "neq": "none"}, {"q": "re.abroad", "in": ["yes", "maybe"]}]},
       "text": "E a outra pessoa, o que diz sobre morar fora?",
       "options": [
@@ -252,7 +252,7 @@
       ]
     },
     {
-      "id": "re.partner_education", "type": "single", "required": true,
+      "id": "re.partner_education", "level": "short", "type": "single", "required": true,
       "showIf": {"all": [{"q": "re.status", "neq": "none"}, {"q": "re.abroad", "in": ["yes", "maybe"]}]},
       "text": "Qual é a escolaridade da outra pessoa?",
       "options": [
@@ -263,7 +263,7 @@
       ]
     },
     {
-      "id": "re.partner_language", "type": "single", "required": true,
+      "id": "re.partner_language", "level": "medium", "deepenIf": {"q": "re.abroad", "in": ["yes", "maybe"]}, "type": "single", "required": true,
       "showIf": {"all": [{"q": "re.status", "neq": "none"}, {"q": "re.abroad", "in": ["yes", "maybe"]}]},
       "text": "A outra pessoa fala o idioma do lugar para onde você pensa ir?",
       "options": [
@@ -274,7 +274,7 @@
       ]
     },
     {
-      "id": "re.partner_move", "type": "single", "required": true,
+      "id": "re.partner_move", "level": "medium", "type": "single", "required": true,
       "showIf": {"q": "re.status", "neq": "none"},
       "text": "Se você precisasse mudar de cidade por trabalho ou estudo, a outra pessoa iria?",
       "options": [
@@ -285,7 +285,7 @@
       ]
     },
     {
-      "id": "re.partner_plans", "type": "single", "required": true,
+      "id": "re.partner_plans", "level": "medium", "deepenIf": {"q": "re.abroad", "in": ["yes", "maybe"]}, "type": "single", "required": true,
       "showIf": {"q": "re.status", "neq": "none"},
       "text": "Como a outra pessoa vê seus planos de trabalho ou estudo?",
       "options": [
@@ -327,7 +327,7 @@
       ]
     },
     {
-      "id": "re.shared",
+      "id": "re.shared", "level": "short",
       "type": "multiple",
       "required": true,
       "showIf": {
@@ -363,7 +363,7 @@
       ]
     },
     {
-      "id": "re.seeing",
+      "id": "re.seeing", "level": "medium",
       "type": "single",
       "required": true,
       "showIf": {
@@ -387,7 +387,7 @@
       ]
     },
     {
-      "id": "re.reunion", "type": "single", "required": true,
+      "id": "re.reunion", "level": "short", "type": "single", "required": true,
       "showIf": { "q": "re.distance", "eq": "yes" },
       "text": "Existe um plano para a distância acabar?",
       "options": [
@@ -398,7 +398,7 @@
       ]
     },
     {
-      "id": "re.mover", "type": "single", "required": true,
+      "id": "re.mover", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.reunion", "in": ["date", "intention", "none"] },
       "text": "Já está conversado quem se mudaria, e a que custo?",
       "options": [
@@ -409,7 +409,7 @@
       ]
     },
     {
-      "id": "re.visits", "type": "single", "required": true,
+      "id": "re.visits", "level": "medium", "type": "single", "required": true,
       "showIf": { "q": "re.distance", "eq": "yes" },
       "text": "Com que frequência vocês se encontram presencialmente?",
       "options": [

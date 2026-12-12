@@ -2,7 +2,8 @@
 import { h, button, badge, download } from './dom.js';
 import { compatibilityScreen, resetCompatibility } from './compatibility-view.js';
 import { futuresScreen, resetFutures } from './future-view.js';
-import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, TEXT_LIMIT } from './question-engine.js';
+import { resolvePath, validateAnswer, validateQuestions, isAnswered, scaleRange, questionsFor, TEXT_LIMIT, NUMBER_LIMIT } from './question-engine.js';
+import { projectSalary, describeSalary } from './salary-engine.js';
 import { RESOLUTIONS } from './decision-engine.js';
 import { assessSafety, relationshipContradictions } from './relationship-engine.js';
 import { buildReport, toMarkdown, distanceText, CONFIDENCE_LABELS, STATUS_LABELS, RELATION_LABELS, splitContradictions, COUPLE_TITLE, COUPLE_NOTE } from './report-generator.js';
@@ -35,7 +36,7 @@ const go = (route) => {
 function bank() {
   const chosen = modules.filter((m) => state.modules.includes(m.id));
   return {
-    questions: chosen.flatMap((m) => m.questions),
+    questions: questionsFor(chosen.flatMap((m) => m.questions), state.level, state.answers),
     indicators: Object.assign({}, ...chosen.map((m) => m.indicators)),
     themes: Object.assign({}, ...chosen.map((m) => m.themes)),
     career: chosen.find((m) => m.career)?.career,
@@ -121,12 +122,35 @@ function privacy() {
 function moduleSelection() {
   const boxes = modules.map((m) => ({ module: m, input: h('input', { type: 'checkbox', checked: state.modules.includes(m.id) }) }));
   const error = h('p', { className: 'error', role: 'alert' });
+  const levels = [
+    ['short', 'Curta', 'O essencial. Novas perguntas só aparecem quando uma resposta pede.'],
+    ['medium', 'Média', 'Mais detalhes sobre rotina, dinheiro, carreira e relação.'],
+    ['full', 'Completa', 'Todas as perguntas.']
+  ].map(([value, label, description]) => ({
+    value, label, description, count: h('small'),
+    input: h('input', { type: 'radio', name: 'versao', value, checked: state.level === value })
+  }));
+  // Mostra de quantas perguntas cada versão parte, conforme os módulos marcados.
+  const recount = () => {
+    const questions = boxes.filter((b) => b.input.checked).flatMap((b) => b.module.questions);
+    for (const level of levels) {
+      const { length } = resolvePath(questionsFor(questions, level.value, {}), {}).path;
+      level.count.textContent = `Começa com ${length} perguntas e cresce conforme as respostas.`;
+    }
+  };
+  for (const box of boxes) box.input.addEventListener('change', recount);
+  recount();
+
   return [
     h('h1', {}, 'Por onde investigar?'),
     h('p', {}, 'Responda com o que é verdade hoje, não com o que gostaria que fosse. Você pode voltar e mudar.'),
     h('div', { className: 'cards' }, boxes.map(({ module, input }) =>
       h('label', { className: 'card choice' }, input,
         h('span', {}, h('strong', {}, module.title), h('small', {}, module.description))))),
+    h('fieldset', {},
+      h('legend', {}, h('h2', {}, 'Qual versão?')),
+      h('div', { className: 'cards' }, levels.map((level) => h('label', { className: 'card choice' }, level.input,
+        h('span', {}, h('strong', {}, level.label), h('small', {}, level.description), level.count))))),
     error,
     h('div', { className: 'actions' },
       button('Iniciar investigação', () => {
@@ -136,7 +160,10 @@ function moduleSelection() {
           return;
         }
         state.modules = chosen;
-        state.index = 0;
+        state.level = levels.find((level) => level.input.checked)?.value ?? 'short';
+        // Quem volta para aprofundar continua na primeira pergunta ainda sem resposta.
+        const next = resolvePath(bank().questions, state.answers).path.findIndex((q) => !isAnswered(state.answers[q.id]));
+        state.index = Math.max(0, next);
         persist();
         go('perguntas');
       }, 'primary'))
@@ -213,6 +240,13 @@ function answerField(question, current, set) {
       return h('div', {}, list, status);
     }
 
+    case 'number':
+      return h('input', {
+        type: 'number', className: 'number', min: 1, max: NUMBER_LIMIT, step: 'any', inputMode: 'decimal',
+        value: current ?? '', 'aria-label': question.text,
+        oninput: (event) => set(event.target.value === '' ? undefined : Number(event.target.value))
+      });
+
     default:
       return h('textarea', {
         rows: 4, maxLength: TEXT_LIMIT, value: current ?? '', 'aria-label': question.text,
@@ -235,7 +269,8 @@ function quiz() {
   const safety = config ? assessSafety(config, resolvePath(questions, state.answers).answers) : null;
 
   const set = (value) => {
-    state.answers[question.id] = value;
+    if (value === undefined) delete state.answers[question.id];
+    else state.answers[question.id] = value;
     error.textContent = '';
     persist();
   };
@@ -243,11 +278,11 @@ function quiz() {
   const forward = (event) => {
     event.preventDefault();
     if (!validateAnswer(question, state.answers[question.id])) {
-      error.textContent = 'Escolha uma resposta para continuar.';
+      error.textContent = question.type === 'number' ? 'Digite um valor maior que zero, ou apague para pular.' : 'Escolha uma resposta para continuar.';
       return;
     }
-    // O caminho é recalculado porque a resposta pode ter aberto um ramo.
-    const updated = resolvePath(questions, state.answers).path;
+    // O caminho é recalculado porque a resposta pode ter aberto um ramo ou um aprofundamento.
+    const updated = resolvePath(bank().questions, state.answers).path;
     const next = updated.findIndex((q) => q.id === question.id) + 1;
     if (next < updated.length) {
       state.index = next;
@@ -256,8 +291,8 @@ function quiz() {
       return;
     }
     persist();
-    const { answers } = resolvePath(questions, state.answers);
-    go(contradictionsFor(answers).length ? 'contradicoes' : 'relatorio');
+    const { answers } = resolvePath(bank().questions, state.answers);
+    go(contradictionsFor(answers).length || salaryCard(answers) ? 'contradicoes' : 'relatorio');
   };
 
   return [
@@ -283,7 +318,8 @@ function quiz() {
 function contradictions() {
   const { answers } = resolvePath(bank().questions, state.answers);
   const found = contradictionsFor(answers);
-  if (!found.length) {
+  const salary = salaryCard(answers);
+  if (!found.length && !salary) {
     return [h('h1', {}, 'Nada a investigar por agora'), h('div', { className: 'actions' }, button('Ver relatório', () => go('relatorio'), 'primary'))];
   }
   const { couple, others } = splitContradictions(found);
@@ -308,6 +344,7 @@ function contradictions() {
     h('p', {}, 'Uma resposta não anula a outra, e você não precisa mudar de prioridade. A ideia é deixar o custo das escolhas visível.'),
     couple.length ? [h('h2', {}, COUPLE_TITLE), h('p', {}, COUPLE_NOTE), couple.map(card)] : null,
     others.length ? [couple.length ? h('h2', {}, 'Outras contradições') : null, others.map(card)] : null,
+    salary,
     h('div', { className: 'actions' },
       button('Voltar às perguntas', () => go('perguntas')),
       button('Ver relatório', () => go('relatorio'), 'primary'))
@@ -328,10 +365,24 @@ const DIMENSION_BADGES = {
 
 const listBlock = (title, items) => [h('h4', {}, title), h('ul', {}, items.map((item) => h('li', {}, item)))];
 
-function careerSection(career) {
+function salaryCard(answers) {
+  const config = bank().career?.salary;
+  const text = config && describeSalary(config, projectSalary(config, answers));
+  if (!text) return null;
+  return h('article', { className: 'card' },
+    h('h3', {}, text.title),
+    text.lines.map((line) => h('p', {}, line)),
+    h('p', {}, h('strong', {}, text.verdict)),
+    h('p', {}, h('small', {}, text.note)),
+    h('ul', {}, text.sources.map((source) => h('li', {},
+      h('small', {}, h('a', { href: source.url, target: '_blank', rel: 'noopener noreferrer' }, source.label))))));
+}
+
+function careerSection(career, salary) {
   return h('section', {},
     h('h2', {}, 'Carreira'),
     h('p', {}, distanceText(career.distance)),
+    salary,
     h('h3', {}, 'O plano fecha?'),
     h('ul', { className: 'indicators' }, career.dimensions.map((d) => h('li', { className: 'indicator' },
       h('div', { className: 'indicator-head' }, h('span', {}, d.label), badge(...DIMENSION_BADGES[d.status])),
@@ -449,7 +500,7 @@ function report() {
         h('div', { className: 'actions' }, feedback(hypothesis, 'yes', 'Faz sentido'), feedback(hypothesis, 'no', 'Não faz sentido')),
         evidenceList(hypothesis.evidence)))) : null,
     data.contradictions.length ? contradictionSections(data.contradictions) : null,
-    data.career ? careerSection(data.career) : null,
+    data.career ? careerSection(data.career, salaryCard(resolvePath(bank().questions, state.answers).answers)) : null,
     data.relationship && !unsafe ? relationshipSection(data.relationship) : null,
     data.indicators.length ? h('section', {}, h('h2', {}, 'Indicadores'), h('ul', { className: 'indicators' }, data.indicators.map(indicator))) : null,
     data.words.length ? h('section', {},
@@ -461,7 +512,7 @@ function report() {
       button('Simular futuros', () => go('futuros')),
       button('Compatibilidade', () => go('compatibilidade')),
       button('Rever respostas', () => { state.index = 0; go('perguntas'); }),
-      button('Escolher módulos', () => go('modulos')))
+      button(state.level === 'full' ? 'Escolher módulos' : 'Aprofundar (versão maior)', () => go('modulos')))
   ];
 }
 

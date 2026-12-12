@@ -77,6 +77,7 @@ test('milhares de percursos aleatórios terminam sem beco sem saída', () => {
       else if (next.type === 'agreement') answer = 1 + random(5);
       else if (next.type === 'scale') answer = next.scale.min + random(next.scale.max - next.scale.min + 1);
       else if (next.type === 'text') answer = 'texto';
+      else if (next.type === 'number') answer = 1000 + random(20000);
       else answer = values[random(values.length)];
       assert.ok(validateAnswer(next, answer), next.id);
       answers[next.id] = answer;

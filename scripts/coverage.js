@@ -38,6 +38,7 @@ function representatives(question, conditions) {
   else if (question.type === 'scale') {
     values = Array.from({ length: question.scale.max - question.scale.min + 1 }, (_, i) => question.scale.min + i);
   } else if (question.type === 'text') values = ['texto'];
+  else if (question.type === 'number') values = [1000];
   else if (question.type === 'ranking') values = [options.map((o) => o.value)];
   else if (question.type === 'multiple') values = options.map((o) => [o.value]);
   else values = options.map((o) => o.value);
