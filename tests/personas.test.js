@@ -169,3 +169,15 @@ test('saúde declarada é comparada com os dois extremos de atividade física', 
   assert.ok(!found({ 'id.exercise': 'none', 'id.health': 2 }).some((id) => id.startsWith('health-')));
   assert.ok(!found({}).some((id) => id.startsWith('health-')));
 });
+
+test('renda desejada é cruzada com o caminho que a própria pessoa rejeita', () => {
+  const found = (changes) => buildReport(bank, { answers: { ...person('Lucas').answers, ...changes } })
+    .contradictions.map((c) => c.id).filter((id) => id.startsWith('income-path-'));
+  assert.deepEqual(found({ 'ca.need': ['lead', 'sales'], 'ca.avoid': ['lead'] }), ['income-path-lead']);
+  assert.deepEqual(found({ 'ca.need': ['study'], 'ca.avoid': ['none'], 'ca.study': 0 }), ['income-path-study']);
+  assert.deepEqual(found({ 'ca.need': ['move'], 'ca.mobility': 'no' }), ['income-path-move']);
+  assert.deepEqual(found({ 'ca.need': ['unknown'] }), ['income-path-unknown']);
+  // Rejeitar algo que não é necessário não é conflito, nem querer a renda que já tem.
+  assert.deepEqual(found({ 'ca.need': ['study'], 'ca.avoid': ['lead'] }), []);
+  assert.deepEqual(found({ 'ca.need': ['lead'], 'ca.avoid': ['lead'], 'ca.income_goal': 1 }), []);
+});

@@ -376,6 +376,62 @@
       "when": {"all": [{"q": "id.health", "gte": 4}, {"q": "id.exercise", "eq": "intense"}, {"q": "id.exercise_cost", "in": ["yes", "some"]}]},
       "evidence": ["id.health", "id.exercise", "id.exercise_cost"],
       "question": "Você valoriza a saúde e os treinos já cobraram um preço em lesão, cansaço ou rotina. O que você busca neles, e quanto descanso faz parte desse cuidado? Um médico ou educador físico pode ajudar a dosar."
+    },
+    {
+      "id": "income-path-lead", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e liderar pessoas",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "lead"}, {"q": "ca.avoid", "includes": "lead"}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por liderar ou coordenar pessoas, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar liderar ou coordenar pessoas?"
+    },
+    {
+      "id": "income-path-business", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e negócio próprio",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "business"}, {"q": "ca.avoid", "includes": "business"}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por trabalhar por conta própria, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar trabalhar por conta própria?"
+    },
+    {
+      "id": "income-path-sales", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e vendas",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "sales"}, {"q": "ca.avoid", "includes": "sales"}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por vender ou depender de comissão, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar vender ou depender de comissão?"
+    },
+    {
+      "id": "income-path-study", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e mais estudo",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "study"}, {"any": [{"q": "ca.avoid", "includes": "study"}, {"q": "ca.study", "eq": 0}]}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid", "ca.study"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por voltar a estudar, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar voltar a estudar?"
+    },
+    {
+      "id": "income-path-move", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e mudança",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "move"}, {"any": [{"q": "ca.avoid", "includes": "move"}, {"q": "ca.mobility", "eq": "no"}]}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid", "ca.mobility"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por mudar de cidade ou de país, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar mudar de cidade ou de país?"
+    },
+    {
+      "id": "income-path-hours", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e jornada maior",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "hours"}, {"q": "ca.avoid", "includes": "hours"}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por trabalhar em jornada maior, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar trabalhar em jornada maior?"
+    },
+    {
+      "id": "income-path-switch", "priority": 3, "dimension": "income",
+      "title": "Renda desejada e troca de área",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "switch"}, {"q": "ca.avoid", "includes": "switch"}]},
+      "evidence": ["ca.profession", "ca.income", "ca.income_goal", "ca.need", "ca.avoid"],
+      "question": "Pelo que você contou, chegar à renda desejada na sua área costuma passar por mudar de área, e isso você descartou. Existe outro caminho real até esse valor? Se não houver, o que pesa mais: a renda ou não precisar mudar de área?"
+    },
+    {
+      "id": "income-path-unknown", "priority": 2, "dimension": "income",
+      "title": "Renda desejada sem caminho conhecido",
+      "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 1}, {"q": "ca.need", "includes": "unknown"}]},
+      "evidence": ["ca.profession", "ca.income_goal", "ca.need"],
+      "question": "Você quer uma renda maior, mas não sabe o que leva até ela na sua área. Quem você conhece que já ganha esse valor, e o que essa pessoa precisou fazer?"
     }
   ]
 }

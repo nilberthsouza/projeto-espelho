@@ -291,6 +291,96 @@
       ]
     },
     {
+      "id": "ca.need",
+      "type": "multiple",
+      "required": true,
+      "showIf": {
+        "q": "ca.income_goal",
+        "minus": "ca.income",
+        "gte": 1
+      },
+      "text": "Na sua profissão ou área, o que costuma levar alguém à renda que você quer? Pense em quem já chegou lá.",
+      "options": [
+        {
+          "value": "lead",
+          "label": "Liderar ou coordenar pessoas"
+        },
+        {
+          "value": "business",
+          "label": "Ter o próprio negócio ou trabalhar por conta"
+        },
+        {
+          "value": "sales",
+          "label": "Vender ou ganhar por comissão"
+        },
+        {
+          "value": "study",
+          "label": "Estudar mais: especialização, graduação ou certificação"
+        },
+        {
+          "value": "move",
+          "label": "Mudar de cidade ou de país"
+        },
+        {
+          "value": "hours",
+          "label": "Fazer plantões, turnos, horas extras ou um segundo trabalho"
+        },
+        {
+          "value": "switch",
+          "label": "Mudar de área ou aprender outro ofício"
+        },
+        {
+          "value": "unknown",
+          "label": "Não sei"
+        }
+      ]
+    },
+    {
+      "id": "ca.avoid",
+      "type": "multiple",
+      "required": true,
+      "showIf": {
+        "q": "ca.income_goal",
+        "minus": "ca.income",
+        "gte": 1
+      },
+      "text": "E o que disso você não gosta ou não quer fazer?",
+      "options": [
+        {
+          "value": "lead",
+          "label": "Liderar ou coordenar pessoas"
+        },
+        {
+          "value": "business",
+          "label": "Ter o próprio negócio ou trabalhar por conta"
+        },
+        {
+          "value": "sales",
+          "label": "Vender ou ganhar por comissão"
+        },
+        {
+          "value": "study",
+          "label": "Estudar mais: especialização, graduação ou certificação"
+        },
+        {
+          "value": "move",
+          "label": "Mudar de cidade ou de país"
+        },
+        {
+          "value": "hours",
+          "label": "Fazer plantões, turnos, horas extras ou um segundo trabalho"
+        },
+        {
+          "value": "switch",
+          "label": "Mudar de área ou aprender outro ofício"
+        },
+        {
+          "value": "none",
+          "label": "Nada: eu faria qualquer um deles"
+        }
+      ]
+    },
+    {
       "id": "ca.move", "type": "single", "required": true,
       "showIf": { "q": "ca.field", "neq": "none" },
       "text": "Sobre a sua área, o que você quer?",
