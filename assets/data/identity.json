@@ -184,6 +184,30 @@
       "indicators": { "family": 1 }
     },
     {
+      "id": "id.health", "type": "agreement", "required": true,
+      "text": "Cuidar da saúde é uma prioridade para mim."
+    },
+    {
+      "id": "id.exercise", "type": "single", "required": true,
+      "text": "Com que frequência você pratica atividade física, como academia, futebol, basquete, corrida ou ciclismo?",
+      "options": [
+        { "value": "none", "label": "Não pratico nada" },
+        { "value": "little", "label": "De vez em quando" },
+        { "value": "regular", "label": "De 2 a 4 vezes por semana" },
+        { "value": "intense", "label": "Quase todo dia, ou mais de uma vez por dia" }
+      ]
+    },
+    {
+      "id": "id.exercise_cost", "type": "single", "required": true,
+      "showIf": { "q": "id.exercise", "eq": "intense" },
+      "text": "Os treinos já custaram lesão, cansaço constante, sono, trabalho ou convivência?",
+      "options": [
+        { "value": "yes", "label": "Sim, mais de uma vez" },
+        { "value": "some", "label": "Às vezes" },
+        { "value": "no", "label": "Não" }
+      ]
+    },
+    {
       "id": "id.money", "type": "single", "required": true,
       "text": "Se sobrasse um dinheiro inesperado hoje, o que você faria primeiro?",
       "options": [

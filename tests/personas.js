@@ -1,7 +1,7 @@
 // Personas fictícias, cada uma com uma vida diferente, para percorrer o questionário inteiro.
 
 const identity = (answers) => ({
-  'id.direction': 'yes', 'id.keep': ['security'], 'id.future': 'same', 'id.scenario': 'steady',
+  'id.health': 4, 'id.exercise': 'regular', 'id.exercise_cost': 'no', 'id.direction': 'yes', 'id.keep': ['security'], 'id.future': 'same', 'id.scenario': 'steady',
   'id.problem': ['time'], 'id.change': 'routine',
   'id.values': ['family', 'health', 'stability', 'freedom', 'achievement'],
   'id.stability': 3, 'id.venture': 'no', 'id.runway': 'some', 'id.hours': '30to45', 'id.reduce': 'wish',
@@ -38,7 +38,7 @@ const together = (answers) => ({
 const money = (answers) => ({
   'ca.satisfaction': 'ok', 'ca.housing': 'alone', 'ca.alone': 'tight', 'ca.vehicle': 'no', 'ca.license': 'yes',
   'ca.installments': ['none'], 'ca.pension': 'yes', 'ca.savings': 'reserve', 'ca.trade': 'yes',
-  'ca.family_relation': 'good', 'ca.leave_home': 'intention', 'ca.screen': 1, 'ca.screen_excess': 'no',
+  'ca.family_relation': 'good', 'ca.leave_home': 'intention', 'ca.screen': 1, 'ca.screen_excess': 'no', 'ca.home_env': ['fine'], 'ca.spending': ['save'],
   ...answers
 });
 
@@ -201,6 +201,23 @@ export const personas = [
       'ca.income_goal': 4, 'ca.income_min': 2, 'ca.deadline': 3, 'ca.move': 'unsure', 'ca.mode': 'remote',
       'ca.nature': ['create'], 'ca.interests': ['gadgets'], 'ca.study': 1, 'ca.risk': 'medium', 'ca.barriers': ['unclear'],
       ...together({ 're.status': 'casual', 're.satisfaction': 2 })
+    }
+  },
+  {
+    name: 'Marcos, 25, solteiro, mora com os pais e gasta tudo em jogos',
+    answers: {
+      ...money({
+        'ca.housing': 'family', 'ca.alone': 'tight', 'ca.family_relation': 'tense', 'ca.home_env': ['noise', 'persecution'],
+        'ca.leave_home': 'intention', 'ca.savings': 'none', 'ca.spending': ['games'], 'ca.screen': 3, 'ca.screen_excess': 'some'
+      }),
+      ...identity({}),
+      ...dreams({ 'dr.search': ['tech'] }),
+      'ca.situation': 'working', 'ca.education': 3, 'ca.course_area': 'tech', 'ca.course': 'Informática',
+      'ca.profession': 'Técnico de informática', 'ca.field': 'tech', 'ca.experience': 3, 'ca.bond': 'clt',
+      'ca.income': 2, 'ca.location': 'city', 'ca.mobility': 'maybe', 'ca.income_goal': 3, 'ca.income_min': 2,
+      'ca.deadline': 3, 'ca.move': 'stay', 'ca.mode': 'remote', 'ca.nature': ['analyze'], 'ca.interests': ['gadgets'],
+      'ca.study': 2, 'ca.risk': 'low', 'ca.barriers': ['confidence'],
+      ...single({ 're.children': 'no' })
     }
   },
   {

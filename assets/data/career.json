@@ -154,6 +154,18 @@
       ]
     },
     {
+      "id": "ca.home_env", "type": "multiple", "required": true,
+      "showIf": { "q": "ca.housing", "eq": "family" },
+      "text": "O que incomoda você no ambiente de casa?",
+      "options": [
+        { "value": "noise", "label": "Barulho ou falta de sossego" },
+        { "value": "persecution", "label": "Perseguição, cobranças ou críticas constantes" },
+        { "value": "privacy", "label": "Falta de privacidade ou de espaço" },
+        { "value": "fine", "label": "Nada, gosto do ambiente" },
+        { "value": "skip", "label": "Prefiro não responder" }
+      ]
+    },
+    {
       "id": "ca.leave_home", "type": "single", "required": true,
       "showIf": {"q": "ca.housing", "eq": "family"},
       "text": "Você tem previsão de morar por conta própria?",
@@ -191,6 +203,19 @@
         {"value": "computer", "label": "Computador, videogame ou TV"},
         {"value": "other", "label": "Móveis, viagem, roupas ou outras compras"},
         {"value": "none", "label": "Nenhuma parcela"}
+      ]
+    },
+    {
+      "id": "ca.spending", "type": "multiple", "required": true, "max": 2,
+      "showIf": { "q": "ca.income", "gte": 1 },
+      "text": "Tirando o essencial, para onde vai a maior parte do seu dinheiro? Escolha até dois.",
+      "options": [
+        { "value": "games", "label": "Jogos, computador e outros eletrônicos" },
+        { "value": "going", "label": "Saídas, comida por aplicativo e passeios" },
+        { "value": "looks", "label": "Roupas e aparência" },
+        { "value": "family", "label": "Ajuda à família" },
+        { "value": "study", "label": "Estudo ou profissão" },
+        { "value": "save", "label": "Fica guardado" }
       ]
     },
     {

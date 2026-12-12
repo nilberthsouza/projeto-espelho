@@ -348,6 +348,34 @@
       "when": {"all": [{"q": "ca.income_goal", "minus": "ca.income", "gte": 2}, {"q": "ca.trade", "eq": "no"}, {"any": [{"q": "re.status", "eq": "casual"}, {"q": "re.satisfaction", "lte": 2}]}]},
       "evidence": ["ca.income_goal", "ca.trade", "re.status", "re.satisfaction"],
       "question": "Você sonha com uma renda alta, ainda não tem profissão e a vida afetiva também está sem base firme. É difícil avançar em tudo de uma vez: qual dessas frentes, se andasse, ajudaria as outras?"
+    },
+    {
+      "id": "money-home-vs-savings", "priority": 3, "dimension": "money",
+      "title": "Ambiente que incomoda e nada guardado",
+      "when": {"all": [{"any": [{"q": "ca.home_env", "includes": "noise"}, {"q": "ca.home_env", "includes": "persecution"}, {"q": "ca.home_env", "includes": "privacy"}]}, {"q": "ca.income", "gte": 1}, {"q": "ca.savings", "eq": "none"}, {"q": "ca.leave_home", "neq": "stay"}]},
+      "evidence": ["ca.home_env", "ca.income", "ca.savings", "ca.leave_home"],
+      "question": "O ambiente de casa incomoda você e, mesmo com renda, nada está sendo guardado. Quanto daria para separar por mês a partir de agora, e em quanto tempo isso pagaria uma saída? Se houver ameaça ou agressão em casa, o Disque 100 e o 190 podem ajudar."
+    },
+    {
+      "id": "money-games-vs-savings", "priority": 2, "dimension": "money",
+      "title": "Jogos e eletrônicos antes da reserva",
+      "when": {"all": [{"q": "ca.spending", "includes": "games"}, {"q": "ca.savings", "eq": "none"}]},
+      "evidence": ["ca.spending", "ca.savings"],
+      "question": "Boa parte do seu dinheiro vai para jogos e eletrônicos e não sobra nada guardado. Lazer é legítimo; qual parte desse valor você trocaria por algo que quer mais, como sair de casa, uma profissão ou uma reserva?"
+    },
+    {
+      "id": "health-without-activity", "priority": 2,
+      "title": "Saúde e movimento",
+      "when": {"all": [{"q": "id.health", "gte": 4}, {"q": "id.exercise", "eq": "none"}]},
+      "evidence": ["id.health", "id.exercise"],
+      "question": "Você diz que a saúde é prioridade, mas não pratica nenhuma atividade física. O que caberia na sua semana de verdade, mesmo que pequeno? Se houver alguma limitação de saúde, vale conversar com um profissional antes de começar."
+    },
+    {
+      "id": "health-with-excess", "priority": 2,
+      "title": "Saúde e excesso de treino",
+      "when": {"all": [{"q": "id.health", "gte": 4}, {"q": "id.exercise", "eq": "intense"}, {"q": "id.exercise_cost", "in": ["yes", "some"]}]},
+      "evidence": ["id.health", "id.exercise", "id.exercise_cost"],
+      "question": "Você valoriza a saúde e os treinos já cobraram um preço em lesão, cansaço ou rotina. O que você busca neles, e quanto descanso faz parte desse cuidado? Um médico ou educador físico pode ajudar a dosar."
     }
   ]
 }

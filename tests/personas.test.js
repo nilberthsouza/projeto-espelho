@@ -147,3 +147,25 @@ test('sonho de renda alta é confrontado com o tempo em telas e a base atual', (
   assert.ok(!has({ 'ca.screen': 1 }));
   assert.ok(!has({ 'ca.income_goal': 2 }));
 });
+
+test('quem quer outro ambiente mas não guarda nada vê isso, e estar solteiro não é problema', () => {
+  const found = conflicts('Marcos');
+  assert.ok(found.includes('money-home-vs-savings'));
+  assert.ok(found.includes('money-games-vs-savings'));
+  assert.ok(!found.some((id) => id.startsWith('couple-') || id.startsWith('relationship-')));
+  const has = (changes, id) => buildReport(bank, { answers: { ...person('Marcos').answers, ...changes } }).contradictions.some((c) => c.id === id);
+  assert.ok(!has({ 'ca.savings': 'reserve' }, 'money-home-vs-savings'));
+  assert.ok(!has({ 'ca.home_env': ['fine'] }, 'money-home-vs-savings'));
+  assert.ok(!has({ 'ca.leave_home': 'stay' }, 'money-home-vs-savings'));
+  assert.ok(!has({ 'ca.spending': ['study'] }, 'money-games-vs-savings'));
+});
+
+test('saúde declarada é comparada com os dois extremos de atividade física', () => {
+  const found = (changes) => buildReport(bank, { answers: { ...person('Bruno').answers, ...changes } }).contradictions.map((c) => c.id);
+  assert.ok(found({ 'id.exercise': 'none' }).includes('health-without-activity'));
+  assert.ok(found({ 'id.exercise': 'intense', 'id.exercise_cost': 'yes' }).includes('health-with-excess'));
+  // Treinar muito, sem prejuízo, não é apontado.
+  assert.ok(!found({ 'id.exercise': 'intense', 'id.exercise_cost': 'no' }).some((id) => id.startsWith('health-')));
+  assert.ok(!found({ 'id.exercise': 'none', 'id.health': 2 }).some((id) => id.startsWith('health-')));
+  assert.ok(!found({}).some((id) => id.startsWith('health-')));
+});
