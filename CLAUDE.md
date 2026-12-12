@@ -11,6 +11,7 @@ Questionários adaptativos; tudo processado no navegador. Publicada no GitHub Pa
 ## Última tarefa
 2026-12-12: versões curta/média/completa (`level`, `deepenIf`) e conta do salário (`salary-engine.js`;
 percentuais e fontes em `career.json`, revisar quando o BC publicar novos). Incoerências novas publicadas.
+README com a compatibilidade explicada e imagens do tema atual.
 Pendente: #25, testar com leitor de tela (NVDA ou Narrador) e teclado em todas as telas.
 
 ## Comandos
